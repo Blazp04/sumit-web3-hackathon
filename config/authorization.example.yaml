@@ -1,0 +1,10 @@
+# Explicit authorization for a state-changing action on a NON-sandbox chain.
+# Required by `breachzero respond --execute` (plus an interactive typed confirmation).
+authorized_by: "security-lead@example.org"
+reason: "Incident 2026-11-22-01: pause withdrawals pending investigation"
+chain_id: 1
+contracts:
+  - "0x0000000000000000000000000000000000000000"
+actions:
+  - "pause()"
+expires_at: "2026-11-23T00:00:00+00:00"

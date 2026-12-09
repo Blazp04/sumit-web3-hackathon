@@ -1,0 +1,28 @@
+# Acceptance criteria for `breachzero audit --acceptance config/acceptance.yaml`.
+# A version is accepted only when every required criterion passes. Acceptance means
+# "the defined tests passed", never "the contract is secure".
+
+max_iterations: 3                # remediation rounds before giving up
+
+# Findings that are still confirmed / suspected / unreproduced at or above this
+# severity block acceptance (critical | high | medium | low | informational).
+block_on_severity: low
+
+# Automated tool findings with these impacts must be triaged by the audit agent
+# (linked to a finding, or dismissed with a written justification).
+untriaged_tool_impacts: [High, Medium]
+
+# Intended-behaviour tests (--tests) must exist and pass, so a "fix" cannot remove features.
+require_functional_tests: true
+
+# The final version must get a fresh AI audit pass that records no new open findings.
+require_reaudit: true
+
+fuzzing:
+  echidna: true
+  medusa: true
+  budget_seconds: 60             # per harness, per fuzzer, per iteration
+
+mythril:
+  enabled: true
+  timeout_seconds: 120
