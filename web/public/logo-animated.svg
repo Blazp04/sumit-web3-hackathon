@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" role="img" aria-label="BreachZero Loading">
+  <style>
+    .bz-b-reveal { transform-box: fill-box; transform-origin: bottom center; animation: bzFormB 2.40s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .bz-z-top { stroke-dasharray: 80; stroke-dashoffset: 80; animation: bzCutTop 2.40s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .bz-z-diag { stroke-dasharray: 185; stroke-dashoffset: 185; animation: bzCutDiag 2.40s cubic-bezier(0.25, 0.9, 0.25, 1) infinite; }
+    .bz-z-bot { stroke-dasharray: 82; stroke-dashoffset: 82; animation: bzCutBot 2.40s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .bz-group { transform-box: fill-box; transform-origin: center; animation: bzPulse 2.40s ease-in-out infinite; }
+    @keyframes bzFormB { 0%, 2% { transform: translateY(134px); } 28%, 100% { transform: translateY(0); } }
+    @keyframes bzCutTop { 0%, 30% { stroke-dashoffset: 80; } 39%, 96% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 80; } }
+    @keyframes bzCutDiag { 0%, 39% { stroke-dashoffset: 185; } 53%, 96% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 185; } }
+    @keyframes bzCutBot { 0%, 53% { stroke-dashoffset: 82; } 62%, 96% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 82; } }
+    @keyframes bzPulse {
+      0% { opacity: 0; transform: scale(0.95); filter: drop-shadow(0 0 0 rgba(196,248,41,0)); }
+      8%, 62% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px rgba(196,248,41,0.15)); }
+      73% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 14px rgba(196,248,41,0.48)); }
+      84% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 4px rgba(196,248,41,0.2)); }
+      95%, 100% { opacity: 0; transform: scale(0.94); filter: drop-shadow(0 0 0 rgba(196,248,41,0)); }
+    }
+    .bz-l-top { stroke-dasharray: 24 120; stroke-dashoffset: 24; opacity: 0; animation: bzLTop 2.40s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .bz-l-diag { stroke-dasharray: 52 220; stroke-dashoffset: 52; opacity: 0; animation: bzLDiag 2.40s cubic-bezier(0.25, 0.9, 0.25, 1) infinite; }
+    .bz-l-bot { stroke-dasharray: 24 120; stroke-dashoffset: 24; opacity: 0; animation: bzLBot 2.40s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    @keyframes bzLTop { 0%, 29.5% { stroke-dashoffset: 24; opacity: 0; } 31% { opacity: 1; } 39% { stroke-dashoffset: -74; opacity: 0.9; } 41%, 100% { stroke-dashoffset: -74; opacity: 0; } }
+    @keyframes bzLDiag { 0%, 38.5% { stroke-dashoffset: 52; opacity: 0; } 40.5% { opacity: 1; } 53% { stroke-dashoffset: -175; opacity: 0.95; } 55.5%, 100% { stroke-dashoffset: -175; opacity: 0; } }
+    @keyframes bzLBot { 0%, 52.5% { stroke-dashoffset: 24; opacity: 0; } 54% { opacity: 1; } 62% { stroke-dashoffset: -78; opacity: 0.9; } 64.5%, 100% { stroke-dashoffset: -78; opacity: 0; } }
+  </style>
+  <defs>
+    <clipPath id="bz-b-clip">
+      <rect class="bz-b-reveal" x="40" y="32" width="120" height="136" />
+    </clipPath>
+    <clipPath id="bz-z-top-clip">
+      <path d="M 68 58 L 139.44 58 L 126.12 76 L 68 76 Z" />
+    </clipPath>
+    <clipPath id="bz-z-diag-clip">
+      <path d="M 148.32 36 L 155.72 36 L 138.7 59 L 131.3 59 Z" />
+      <path d="M 117.04 58 L 139.44 58 L 77.28 142 L 54.88 142 Z" />
+      <path d="M 55.62 141 L 63.02 141 L 44.52 166 L 37.12 166 Z" />
+    </clipPath>
+    <clipPath id="bz-z-bot-clip">
+      <path d="M 68.2 124 L 130 124 L 130 142 L 54.88 142 Z" />
+    </clipPath>
+    <filter id="bz-laser-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <mask id="bz-loader-mask">
+      <rect width="200" height="200" fill="#ffffff" />
+      <line class="bz-z-top" x1="68" y1="67" x2="142" y2="67" stroke="#000000" stroke-width="22" clip-path="url(#bz-z-top-clip)" />
+      <line class="bz-z-diag" x1="154" y1="34" x2="36" y2="168" stroke="#000000" stroke-width="34" clip-path="url(#bz-z-diag-clip)" />
+      <line class="bz-z-bot" x1="54" y1="133" x2="132" y2="133" stroke="#000000" stroke-width="22" clip-path="url(#bz-z-bot-clip)" />
+    </mask>
+  </defs>
+  <g class="bz-group">
+    <g clip-path="url(#bz-b-clip)">
+      <path d="M 46 36 L 132 36 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 Z" fill="#c4f829" mask="url(#bz-loader-mask)" />
+    </g>
+    <g filter="url(#bz-laser-glow)">
+      <line class="bz-l-top" x1="68" y1="67" x2="136" y2="67" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+      <line class="bz-l-diag" x1="151" y1="37" x2="40" y2="165" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+      <line class="bz-l-bot" x1="58" y1="133" x2="130" y2="133" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

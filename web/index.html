@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="description" content="BreachZero: autonomous smart-contract security. Sandboxed AI audit, AI remediation loop, on-chain threat monitoring." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>BreachZero</title>
+    <script>
+      // The start-up splash plays once per tab session (or whenever ?intro is in the URL).
+      // Deciding here, before anything paints, keeps the first frame black instead of flashing the app.
+      // Public campaign pages (/c/...) skip it: people arriving from a shared link go straight in.
+      (function () {
+        try {
+          if (/[?&]intro\b/.test(location.search) || (!sessionStorage.getItem("bz-intro-seen") && !/^\/c\//.test(location.pathname))) {
+            document.documentElement.classList.add("bz-boot");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html.bz-boot,
+      html.bz-boot body {
+        background: #0b0b0c;
+      }
+      #root {
+        transition:
+          opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s,
+          transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s,
+          filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+      }
+      html.bz-boot #root {
+        opacity: 0.2;
+        transform: scale(0.96);
+        filter: blur(8px);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,369 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+/*
+  The theme: black, white and one loud pink. Heavy display type, soft white tiles on grey.
+
+  brand   the product's own action: primary buttons, the active nav marker, "live"
+  bad     a threat: an open finding, a critical alert, a failed check
+  ok      resolved or met        warn  unsure
+  on-*    text colour that sits on top of that solid colour
+  side-*  the navigation rail
+*/
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-paper: #eceef0;
+  --color-surface: #ffffff;
+  --color-sunken: #f4f5f6;
+  --color-line: #e2e4e8;
+  --color-line-strong: #c8ccd3;
+  --color-ink: #0b0b0c;
+  --color-ink-2: #2e3136;
+  --color-muted: #696e76;
+  --color-faint: #a3a8b0;
+  --color-on-ink: #ffffff;
+
+  --color-brand: #e2327e;
+  --color-brand-strong: #c22b6c;
+  --color-brand-soft: #fce6f0;
+  --color-brand-bright: #ed80af;
+  --color-brand-deep: #9e2358;
+  --color-brand-side-l: #c72c6f;
+  --color-brand-side-r: #a5255c;
+  --color-on-brand: #ffffff;
+
+  --color-bad: #e5383b;
+  --color-bad-soft: #fdebeb;
+  --color-bad-line: #f5bfc0;
+
+  --color-ok: #15803d;
+  --color-ok-soft: #e7f6eb;
+  --color-ok-line: #b3e0bf;
+  --color-warn: #b45309;
+  --color-warn-soft: #fef3dc;
+  --color-warn-line: #f3d79a;
+  --color-on-status: #ffffff;
+
+  --color-sev-critical: #b91c1c;
+  --color-sev-high: #e5383b;
+  --color-sev-medium: #e08a00;
+  --color-sev-low: #696e76;
+  --color-sev-info: #a3a8b0;
+
+  --color-side: #0b0b0c;
+  --color-side-ink: #ffffff;
+  --color-side-muted: #8d9199;
+  --color-side-line: #222326;
+  --color-side-active: #1e1f22;
+
+  --radius-card: 22px;
+
+  --shadow-card: none;
+  --shadow-lift: 0 1px 2px rgb(11 11 12 / 0.06), 0 10px 24px -14px rgb(11 11 12 / 0.25);
+  --shadow-pop: 0 30px 60px -20px rgb(11 11 12 / 0.35), 0 4px 14px rgb(11 11 12 / 0.08);
+
+  --animate-dash: dash 0.6s linear infinite;
+  --animate-dash-slow: dash 1.4s linear infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-breathe: breathe 1.6s ease-in-out infinite;
+  --animate-bars: bars 0.9s ease-in-out infinite;
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes bars {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+}
+
+/*
+  "fit": the window is wide and tall enough to lay a view out as one fixed screen with
+  nothing to scroll. Below this size the same view falls back to a normal scrolling page.
+*/
+@custom-variant fit {
+  @media (min-width: 80rem) and (min-height: 48rem) {
+    @slot;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-paper text-ink;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-brand) 55%, transparent);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* Small caps label: section names, units, column heads */
+@utility label-micro {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* A panel: one surface, one hairline */
+@utility panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-card);
+}
+
+/* Large figures */
+@utility figure {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-line) 25%, var(--color-sunken) 37%, var(--color-line) 63%);
+  background-size: 400% 100%;
+  animation: var(--animate-shimmer);
+  border-radius: 6px;
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 12%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Ticks around the contract light up one after another while a version is under test */
+@keyframes tick-chase {
+  0% {
+    stroke: var(--color-ink);
+  }
+  22%,
+  100% {
+    stroke: var(--color-line-strong);
+  }
+}
+.tick-chase {
+  animation: tick-chase 2.6s linear infinite;
+}
+
+/* ------------------------------------------------------------------ BreachZero mark animation
+   The B rises, a laser cuts the Z (top bar, diagonal, bottom bar), the mark pulses.
+   Looping by default (a loader); .bz-once plays one pass and holds the finished logo. */
+.bz-anim {
+  --bz-dur: 2.4s;
+}
+.bz-anim .bz-b-reveal {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: bzFormB var(--bz-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.bz-anim .bz-z-top {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: bzCutTop var(--bz-dur) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.bz-anim .bz-z-diag {
+  stroke-dasharray: 185;
+  stroke-dashoffset: 185;
+  animation: bzCutDiag var(--bz-dur) cubic-bezier(0.25, 0.9, 0.25, 1) infinite;
+}
+.bz-anim .bz-z-bot {
+  stroke-dasharray: 82;
+  stroke-dashoffset: 82;
+  animation: bzCutBot var(--bz-dur) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.bz-anim .bz-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bzPulse var(--bz-dur) ease-in-out infinite;
+}
+.bz-anim .bz-l-top {
+  stroke-dasharray: 24 120;
+  stroke-dashoffset: 24;
+  opacity: 0;
+  animation: bzLTop var(--bz-dur) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.bz-anim .bz-l-diag {
+  stroke-dasharray: 52 220;
+  stroke-dashoffset: 52;
+  opacity: 0;
+  animation: bzLDiag var(--bz-dur) cubic-bezier(0.25, 0.9, 0.25, 1) infinite;
+}
+.bz-anim .bz-l-bot {
+  stroke-dasharray: 24 120;
+  stroke-dashoffset: 24;
+  opacity: 0;
+  animation: bzLBot var(--bz-dur) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.bz-once :is(.bz-b-reveal, .bz-z-top, .bz-z-diag, .bz-z-bot, .bz-group, .bz-l-top, .bz-l-diag, .bz-l-bot) {
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.bz-once .bz-z-top {
+  animation-name: bzCutTopOnce;
+}
+.bz-once .bz-z-diag {
+  animation-name: bzCutDiagOnce;
+}
+.bz-once .bz-z-bot {
+  animation-name: bzCutBotOnce;
+}
+.bz-once .bz-group {
+  animation-name: bzPulseOnce;
+}
+
+@keyframes bzFormB {
+  0%, 2% { transform: translateY(134px); }
+  28%, 100% { transform: translateY(0); }
+}
+@keyframes bzCutTop {
+  0%, 30% { stroke-dashoffset: 80; }
+  39%, 96% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 80; }
+}
+@keyframes bzCutDiag {
+  0%, 39% { stroke-dashoffset: 185; }
+  53%, 96% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 185; }
+}
+@keyframes bzCutBot {
+  0%, 53% { stroke-dashoffset: 82; }
+  62%, 96% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 82; }
+}
+@keyframes bzPulse {
+  0% { opacity: 0; transform: scale(0.95); filter: drop-shadow(0 0 0 rgba(196, 248, 41, 0)); }
+  8%, 62% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px rgba(196, 248, 41, 0.15)); }
+  73% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 14px rgba(196, 248, 41, 0.48)); }
+  84% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 4px rgba(196, 248, 41, 0.2)); }
+  95%, 100% { opacity: 0; transform: scale(0.94); filter: drop-shadow(0 0 0 rgba(196, 248, 41, 0)); }
+}
+@keyframes bzLTop {
+  0%, 29.5% { stroke-dashoffset: 24; opacity: 0; }
+  31% { opacity: 1; }
+  39% { stroke-dashoffset: -74; opacity: 0.9; }
+  41%, 100% { stroke-dashoffset: -74; opacity: 0; }
+}
+@keyframes bzLDiag {
+  0%, 38.5% { stroke-dashoffset: 52; opacity: 0; }
+  40.5% { opacity: 1; }
+  53% { stroke-dashoffset: -175; opacity: 0.95; }
+  55.5%, 100% { stroke-dashoffset: -175; opacity: 0; }
+}
+@keyframes bzLBot {
+  0%, 52.5% { stroke-dashoffset: 24; opacity: 0; }
+  54% { opacity: 1; }
+  62% { stroke-dashoffset: -78; opacity: 0.9; }
+  64.5%, 100% { stroke-dashoffset: -78; opacity: 0; }
+}
+@keyframes bzCutTopOnce {
+  0%, 30% { stroke-dashoffset: 80; }
+  39%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes bzCutDiagOnce {
+  0%, 39% { stroke-dashoffset: 185; }
+  53%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes bzCutBotOnce {
+  0%, 53% { stroke-dashoffset: 82; }
+  62%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes bzPulseOnce {
+  0% { opacity: 0; transform: scale(0.95); filter: drop-shadow(0 0 0 rgba(196, 248, 41, 0)); }
+  8%, 62% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px rgba(196, 248, 41, 0.15)); }
+  73% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 16px rgba(196, 248, 41, 0.55)); }
+  86%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 6px rgba(196, 248, 41, 0.28)); }
+}
+
+/*
+  Page-to-page transitions (/launch <-> /c/:id). Elements with the same view-transition name on
+  both pages (logo, headline, line, bar, the chain stage) blend in place; the rest cross-fades.
+*/
+::view-transition-group(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
+::view-transition-old(chain-stage),
+::view-transition-new(chain-stage) {
+  animation-duration: 0.7s;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
