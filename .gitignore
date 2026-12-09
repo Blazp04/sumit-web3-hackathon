@@ -1,0 +1,54 @@
+# --- Secrets ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# Real operator configs. Only the *.example.yaml templates are committed.
+# (authorization files name live chains/contracts; monitor configs may hold RPC URLs with API keys)
+authorization.yaml
+config/authorization.yaml
+config/monitor.yaml
+
+# --- Audit and monitor output -----------------------------------------------
+# Every run writes reports, sandbox workspaces, transcripts and uploads here
+# (hundreds of MB). The app creates the folder on demand.
+/runs/
+
+# --- Foundry / Solidity tool output -----------------------------------------
+out/
+cache/
+broadcast/
+crytic-export/
+corpus/
+crytic-corpus/
+echidna-corpus/
+medusa-corpus/
+
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+
+# --- Front end (web/) --------------------------------------------------------
+node_modules/
+web/dist/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- OS / editor ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log
