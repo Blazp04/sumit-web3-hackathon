@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="{{ v.generator }}">
+<title>{{ r.target }} · BreachZero security assessment</title>
+<style>
+{% if v.fonts.display %}@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,{{ v.fonts.display }}) format("woff2")}
+{% endif %}
+{% if v.fonts.sans %}@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{{ v.fonts.sans }}) format("woff2")}
+{% endif %}
+{% if v.fonts.mono %}@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url(data:font/woff2;base64,{{ v.fonts.mono }}) format("woff2")}
+{% endif %}
+/* The same theme as the BreachZero app: black, white and one loud lime; red only for threats. */
+:root{
+  --paper:#eceef0;--surface:#fff;--sunken:#f4f5f6;--line:#e2e4e8;--line-strong:#c8ccd3;
+  --ink:#0b0b0c;--ink-2:#2e3136;--muted:#696e76;--faint:#a3a8b0;
+  --brand:#c5f82a;--brand-strong:#b3e810;
+  --signal:#e5383b;--signal-soft:#fdebeb;--ok:#15803d;--ok-soft:#e7f6eb;
+  --sev-critical:#b91c1c;--sev-high:#e5383b;--sev-medium:#e08a00;--sev-low:#696e76;--sev-informational:#a3a8b0;
+  --side-muted:#8d9199;--side-line:#222326;--side-active:#1e1f22;
+  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r:22px;--rail:232px;
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font:14.5px/1.55 var(--sans)}
+::selection{background:color-mix(in srgb,var(--brand) 55%,transparent)}
+a{color:inherit}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+h1,h2,h3,h4,.fig{font-family:var(--display);font-weight:700;letter-spacing:-.03em}
+.fig{font-variant-numeric:tabular-nums;line-height:1}
+.micro{font:500 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.tile{background:var(--surface);border-radius:var(--r)}
+.scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+
+/* ---------------------------------------------------------------- rail */
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--ink);color:#fff;display:flex;flex-direction:column;padding:20px 16px}
+.logo{display:flex;align-items:center;gap:10px;height:32px;padding:0 4px;text-decoration:none}
+.logo b{font:700 13px var(--display);letter-spacing:.2em}
+.logo b i{font-style:normal;color:var(--brand)}
+.rail .micro{color:var(--side-muted);margin:30px 10px 10px}
+.rail nav{display:flex;flex-direction:column;gap:2px}
+.rail nav a{position:relative;display:flex;align-items:center;gap:12px;height:36px;padding:0 10px;border-radius:8px;font-size:13.5px;color:var(--side-muted);text-decoration:none;transition:color .15s}
+.rail nav a:hover{color:#fff}
+.rail nav a i{font:500 10.5px var(--mono);font-style:normal;letter-spacing:.04em;opacity:.7}
+.rail nav a em{margin-left:auto;font:500 11.5px var(--mono);font-style:normal}
+.rail nav a.on{background:var(--side-active);color:#fff;font-weight:600}
+.rail nav a.on::before{content:"";position:absolute;left:-16px;top:8px;bottom:8px;width:3px;border-radius:99px;background:var(--brand)}
+.rail nav a em.bad{color:var(--signal)}
+.rail .foot{margin-top:auto}
+.print{display:flex;width:100%;height:36px;padding:0;border:0;border-radius:8px;overflow:hidden;font:600 13.5px var(--sans);color:var(--ink);background:none;cursor:pointer}
+.print span{display:flex;align-items:center;background:var(--brand);transition:background .15s}
+.print span:first-child{flex:1;padding:0 14px}
+.print span:last-child{width:36px;justify-content:center;border-left:1px solid rgb(11 11 12/.2)}
+.print:hover span{background:var(--brand-strong)}
+.rail dl{margin:18px 4px 0;font-size:12px;color:var(--side-muted)}
+.rail dl div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.rail dd{font:500 11.5px var(--mono);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------------------------------------------------------------- page */
+main{margin-left:var(--rail)}
+.page{max-width:1040px;margin:0 auto;padding:44px 36px 72px}
+section{margin-top:56px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 6px 16px}
+.head h2{font-size:28px;line-height:1.15}
+.head span{font-size:13px;color:var(--muted);text-align:right}
+.sub{margin:28px 6px 12px;font-size:17px;letter-spacing:-.02em}
+
+/* cover */
+.cover h1{margin-top:10px;font-size:clamp(34px,5.4vw,60px);line-height:1;letter-spacing:-.045em;overflow-wrap:anywhere}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}
+.cover .meta dt{font-size:12px;color:var(--muted)}
+.cover .meta dd{margin-top:1px;font:500 12.5px var(--mono)}
+
+/* verdict: the score is the headline */
+.verdict{display:flex;align-items:center;gap:30px;margin-top:30px;padding:24px 34px 24px 30px;border-radius:var(--r);background:var(--surface)}
+.verdict .score{flex:none;font-size:92px;letter-spacing:-.06em;line-height:.86;color:var(--signal)}
+.verdict .score small{font-size:42px;letter-spacing:-.03em}
+.verdict .say{flex:1;min-width:0}
+.verdict h2{font-size:25px;line-height:1.15}
+.verdict p{margin-top:7px;max-width:56ch;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.verdict dl{display:flex;flex:none;gap:30px}
+.verdict dt{font-size:12px;font-weight:500;color:var(--muted)}
+.verdict dd{margin-top:3px;font-size:25px;white-space:nowrap}
+.verdict dd small{margin-left:6px;font:600 12px var(--sans);letter-spacing:0;color:var(--ok)}
+.verdict dd small.bad{color:var(--signal)}
+.verdict.ok{background:var(--brand)}
+.verdict.ok .score{color:var(--ink)}
+.verdict.ok p,.verdict.ok dt{color:rgb(11 11 12/.66)}
+.verdict.ok dd small{color:rgb(11 11 12/.7)}
+
+/* severity + statement */
+.bento{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.sevs{padding:24px 30px 26px}
+.sevs .top{display:flex;justify-content:space-between;gap:12px}
+.sevs ol{display:grid;grid-template-columns:repeat(5,1fr);margin-top:20px}
+.sevs li+li{padding-left:18px;border-left:1px solid var(--line)}
+.sevs .fig{font-size:44px;letter-spacing:-.05em}
+.sevs .zero .fig{color:var(--line-strong)}
+.sev{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;white-space:nowrap;color:var(--c)}
+.sev::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--c)}
+.sevs .sev{margin-top:10px}
+.split{display:flex;gap:3px;height:8px;margin-top:22px}
+.split i{border-radius:99px;background:var(--line)}
+.split .resolved{background:var(--ink)}
+.split .open{background:var(--signal)}
+.split .other{background:var(--line-strong)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:11px;font-size:12.5px;color:var(--muted)}
+.legend b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:99px;background:var(--k)}
+.oath{display:flex;flex-direction:column;padding:24px 26px;background:var(--ink);color:#fff}
+.oath h3{margin-top:auto;padding-top:26px;font-size:23px;line-height:1.12}
+.oath p{margin-top:10px;font-size:13px;line-height:1.45;color:var(--side-muted)}
+.oath a{margin-top:16px;font-size:13px;font-weight:600;color:var(--brand);text-decoration:none}
+.oath a:hover{text-decoration:underline}
+
+/* acceptance */
+.accept{display:grid;grid-template-columns:236px minmax(0,1fr);align-items:center;padding:12px 30px 12px 8px}
+.ring{position:relative;width:172px;height:172px;margin:0 auto}
+.ring svg{display:block}
+.ring path{fill:none;stroke-linecap:round;stroke:var(--line)}
+.ring path.pass{stroke:var(--ok)}
+.ring path.fail{stroke:var(--signal)}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .fig{font-size:46px;letter-spacing:-.05em}
+.ring .micro{margin-top:7px}
+.crit li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.crit li:last-child{border:0}
+.crit .what{flex:1;min-width:0;font-weight:500}
+.crit .fail-row .what{font-weight:600}
+.crit .detail{max-width:46%;font:500 11.5px/1.45 var(--mono);color:var(--muted);text-align:right;overflow-wrap:anywhere}
+.crit .fail-row .detail{color:var(--signal)}
+.mark{display:inline-flex;flex:none;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line-strong)}
+.mark svg{width:12px;height:12px;fill:none;stroke:var(--faint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mark.pass{background:var(--ink);border-color:var(--ink)}
+.mark.pass svg{stroke:var(--brand);stroke-width:2.2}
+.mark.fail{background:var(--signal);border-color:var(--signal)}
+.mark.fail svg{stroke:#fff}
+
+/* findings: each one told as a story */
+.finding{margin-top:14px;overflow:hidden}
+.finding header{padding:24px 30px 24px;border-bottom:1px solid var(--line)}
+.finding .tags{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted)}
+.finding .tags .mono{font-weight:500}
+.finding h3{margin-top:9px;font-size:25px;line-height:1.15}
+.life{display:flex;align-items:center;margin-top:18px;max-width:640px}
+.life li{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--faint)}
+.life li.done{color:var(--ink)}
+.life li+li{flex:1;min-width:0}
+.life li+li::before{content:"";flex:1;min-width:12px;height:1px;margin:0 4px;background:var(--line-strong)}
+.life li.done+li.done::before,.life li+li.done::before{background:var(--ink)}
+.life .mark{width:18px;height:18px}
+.life .mark svg{width:11px;height:11px}
+.story{padding:28px 30px 30px}
+.story>li{position:relative;display:flex;gap:18px;padding-bottom:28px}
+.story>li:last-child{padding-bottom:0}
+.story>li:not(:last-child)::before{content:"";position:absolute;left:13.5px;top:34px;bottom:4px;width:1px;background:var(--line)}
+.num{display:flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:600 11px var(--mono)}
+.story>li>div{flex:1;min-width:0}
+.story h4{margin-bottom:7px;font-size:16.5px;line-height:28px;letter-spacing:-.02em}
+.story p{max-width:74ch;font-size:14.5px;line-height:1.62;color:var(--ink-2)}
+.places li{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:4px 0}
+.places code{font:500 13px var(--mono);overflow-wrap:anywhere}
+.places span{flex:none;font:500 12px var(--mono);color:var(--muted)}
+.steps li{display:flex;gap:12px;padding:4px 0;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.steps li>span{display:flex;flex:none;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid var(--line-strong);border-radius:50%;font:600 11px var(--mono)}
+.proof li{padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--sunken)}
+.proof li+li{margin-top:8px}
+.proof div{font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.proof .mono{margin-top:5px;font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.proof .out{color:var(--signal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{display:inline-flex;align-items:center;height:26px;padding:0 11px;border:1px solid var(--line-strong);border-radius:99px;font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.note{margin-top:9px;font-size:12.5px!important;color:var(--muted)!important}
+.empty{padding:34px 30px;font-size:14px;color:var(--muted)}
+
+/* code */
+pre{margin:0;font:12px/1.65 var(--mono);color:var(--ink-2)}
+.raw{padding:13px 16px;border-radius:12px;background:var(--sunken);white-space:pre-wrap;overflow-wrap:anywhere}
+.code{max-height:440px;overflow:auto;padding:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--sunken);counter-reset:l;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.code span{display:block;position:relative;min-width:max-content;padding:0 18px 0 54px;counter-increment:l}
+.code span::before{content:counter(l);position:absolute;left:0;width:40px;text-align:right;color:var(--faint);user-select:none}
+details>summary{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px 0 11px;border:1px solid var(--line-strong);border-radius:99px;font-size:12.5px;font-weight:600;cursor:pointer;list-style:none;user-select:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:6px;height:6px;border-right:1.6px solid;border-bottom:1.6px solid;transform:translateY(-1px) rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
+details>summary:hover{background:var(--sunken)}
+details[open]>summary{margin-bottom:12px}
+
+/* tables */
+.table{padding:8px 30px 12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{padding:14px 14px 10px 0;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;white-space:nowrap}
+td{padding:11px 14px 11px 0;border-top:1px solid var(--line);vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+td.r,th.r{text-align:right}
+td .role{display:block;font-size:12px;color:var(--muted)}
+td b{font-weight:600}
+.tone{display:inline-flex;align-items:baseline;gap:8px;font-weight:500}
+.tone::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--ink);transform:translateY(-1px)}
+.tone.warn{color:var(--sev-medium)}.tone.warn::before{background:var(--sev-medium)}
+.tone.bad{color:var(--signal)}.tone.bad::before{background:var(--signal)}
+.tone.info{color:var(--muted)}.tone.info::before{background:var(--faint)}
+.none{color:var(--line-strong)}
+.id{font:500 12px var(--mono);white-space:nowrap}
+.rule{font:500 12px var(--mono);white-space:nowrap}
+.why{min-width:220px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.triage{font-weight:600;white-space:nowrap}
+.triage.no{font-weight:400;color:var(--faint)}
+.triage.due{color:var(--signal)}
+.more{padding:0 30px 24px}
+.more table{font-size:13px}
+.coverage{margin-top:14px;padding:22px 30px 24px}
+.coverage p{margin-top:8px;max-width:86ch;color:var(--ink-2);line-height:1.6}
+
+/* versions */
+.versions{padding:6px 30px}
+.versions>li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:22px 0;border-bottom:1px solid var(--line)}
+.versions>li:last-child{border:0}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:7px;background:var(--ink);color:#fff;font:600 13px var(--mono)}
+.chip.final{color:var(--brand)}
+.versions .sha{display:block;margin-top:8px;font:500 11px var(--mono);color:var(--faint)}
+.versions dl{display:flex;flex-wrap:wrap;gap:10px 34px}
+.versions dt{font-size:12px;color:var(--muted)}
+.versions dd{margin-top:2px;font-size:22px}
+.versions dd.addr{padding-top:6px;font:500 12px/1.5 var(--mono);letter-spacing:0;overflow-wrap:anywhere}
+.said{margin-top:16px;display:grid;gap:10px}
+.said p{max-width:80ch;color:var(--ink-2);line-height:1.55}
+.said b{display:block;margin-bottom:1px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.versions details{margin-top:16px}
+.tests td{padding:7px 12px 7px 0;font-size:12.5px}
+.tests .name{font:500 12px var(--mono);overflow-wrap:anywhere}
+.tests .reason{font-size:12px;color:var(--signal);overflow-wrap:anywhere}
+
+/* diff */
+.diff{margin-top:14px;overflow:hidden}
+.diff:first-of-type{margin-top:0}
+.diff .file{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 30px;border-bottom:1px solid var(--line)}
+.diff .file b{font:600 13px var(--mono)}
+.diff .file span{font:500 12px var(--mono);color:var(--muted)}
+.diff .file .add{color:var(--ok)}.diff .file .del{color:var(--signal)}
+.diff pre{max-height:640px;overflow:auto;padding:0 0 12px;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.diff pre span{display:block;min-width:max-content;padding:0 30px 0 46px;position:relative}
+.diff pre span::before{position:absolute;left:30px}
+.diff pre .add{background:color-mix(in srgb,var(--ok-soft) 75%,transparent);color:var(--ok)}
+.diff pre .add::before{content:"+"}
+.diff pre .del{background:color-mix(in srgb,var(--signal-soft) 75%,transparent);color:var(--signal)}
+.diff pre .del::before{content:"−"}
+.diff pre .hunk{margin:6px 0;border-block:1px solid var(--line);padding-top:2px;padding-bottom:2px;padding-left:30px;background:var(--sunken);color:var(--faint)}
+.diff pre .hunk:first-child{margin-top:0;border-top:0}
+
+/* firewall guard */
+.replay{padding:26px 30px 28px}
+.replay h3{margin-top:8px;max-width:30ch;font-size:26px;line-height:1.2;letter-spacing:-.02em}
+.replay p{margin-top:12px;max-width:86ch;color:var(--ink-2);line-height:1.6}
+.replay p.stop{color:var(--signal)}
+.guard .tile+.tile{margin-top:14px}
+.guard code{font:500 12px var(--mono);font-variant-ligatures:none;overflow-wrap:anywhere}
+.guard td b{white-space:nowrap}
+.guard td .role{margin-top:3px;line-height:1.45}
+.guard .cond{min-width:240px}
+.guard .caveats{padding:24px 30px 28px}
+.guard .caveats li{display:flex;gap:16px;padding:11px 0;border-top:1px solid var(--line);color:var(--ink-2);line-height:1.55}
+.guard .caveats li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:2px;background:var(--faint)}
+.guard .caveats ul{margin-top:12px}
+
+/* limits */
+.limits{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.limits .tile{padding:24px 30px 28px}
+.limits ol{margin-top:14px;counter-reset:n}
+.limits li{display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--line);color:var(--ink-2);line-height:1.55;counter-increment:n}
+.limits li::before{content:counter(n,decimal-leading-zero);flex:none;padding-top:3px;font:600 11px var(--mono);color:var(--faint)}
+.limits .risk li::before{color:var(--signal)}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin:56px 6px 0;padding-top:18px;border-top:1px solid var(--line-strong);font-size:12px;color:var(--muted)}
+footer .mono{font-size:11.5px}
+.topbar{display:none}
+
+/* ---------------------------------------------------------------- narrow */
+@media (max-width:1180px){
+  .verdict{flex-wrap:wrap;gap:18px 26px}
+  .verdict dl{flex:1 0 100%;padding-top:18px;border-top:1px solid rgb(11 11 12/.12);justify-content:space-between}
+}
+@media screen and (max-width:1000px){
+  .rail{display:none}
+  main{margin-left:0}
+  .topbar{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px;background:var(--ink);color:#fff}
+  .topbar .print{width:auto}
+  .page{padding:30px 16px 56px}
+}
+@media screen and (max-width:760px){
+  .bento,.limits,.accept{grid-template-columns:minmax(0,1fr)}
+  .accept{padding:24px 22px 10px}
+  .verdict{padding:22px}
+  .verdict .score{font-size:72px}
+  .verdict .score small{font-size:34px}
+  .verdict dl{flex-wrap:wrap;justify-content:flex-start}
+  .sevs,.oath,.limits .tile,.coverage{padding-left:22px;padding-right:22px}
+  .sevs ol{grid-template-columns:repeat(3,1fr);row-gap:20px}
+  .sevs li:nth-child(4){padding-left:0;border:0}
+  .finding header,.story,.table,.versions,.more{padding-left:20px;padding-right:20px}
+  .story>li{gap:12px}
+  .crit li{flex-wrap:wrap}
+  .crit .detail{max-width:none;flex:1 0 100%;padding-left:34px;text-align:left}
+  .versions>li{grid-template-columns:minmax(0,1fr)}
+  .life{flex-direction:column;align-items:flex-start;gap:8px}
+  .life li+li::before{display:none}
+  .places li{flex-direction:column;gap:1px}
+}
+
+/* ---------------------------------------------------------------- print */
+@page{margin:13mm 12mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:12.5px}
+  .rail,.topbar{display:none}
+  main{margin:0}
+  .page{max-width:none;padding:0}
+  section{margin-top:34px}
+  .tile:not(.oath){border:1px solid var(--line)}
+  .verdict:not(.ok){border:1px solid var(--line)}
+  .finding,.diff{break-inside:auto}
+  .finding header,.story>li,.crit li,.limits li,tr,.verdict,.bento,.accept{break-inside:avoid}
+  .head,.sub{break-after:avoid}
+  .code,.diff pre{max-height:none;overflow:visible}
+  .code span,.diff pre span{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  details:not([open]){display:none}
+  .scroll{overflow:visible}
+  .rule{white-space:normal}
+  .why{min-width:0}
+  table{font-size:12px}
+  .sevs li+li{padding-left:12px}
+}
+</style>
+</head>
+<body>
+{% macro mark(state) %}<span class="mark {{ state }}"><svg viewBox="0 0 12 12" aria-hidden="true">{% if state == 'pass' %}<path d="M2.6 6.3 5 8.6l4.5-5.1"/>{% elif state == 'fail' %}<path d="M3.3 3.3l5.4 5.4M8.7 3.3 3.3 8.7"/>{% else %}<path d="M3.2 6h5.6"/>{% endif %}</svg></span>{% endmacro %}
+{% macro logo() %}<svg width="21" height="24" viewBox="34 28 128 144" aria-hidden="true"><path d="M 46 36 L 132 36 L 141.38 45.38 L 132.04 58 L 68 58 L 68 76 L 103.72 76 L 46 154 Z M 145.63 49.63 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 L 62.28 142 L 130 142 L 130 124 L 90.6 124 Z" fill="#c4f829"/></svg>{% endmacro %}
+{% macro printer(label) %}<button class="print" type="button" onclick="window.print()"><span>{{ label }}</span><span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.8 7.6 8 10.8l3.2-3.2M3 13.5h10"/></svg></span></button>{% endmacro %}
+{% set n_findings = findings|length %}
+{% set sections = [
+  ('verdict', 'Verdict', '', false),
+  ('acceptance', 'Acceptance', v.passed ~ '/' ~ v.criteria|length, v.passed < v.criteria|length),
+  ('findings', 'Findings', n_findings, v.n_open > 0),
+  ('checks', 'Checks', '', false),
+  ('versions', 'Versions', r.iterations|length, false),
+  ('changes', 'Changes', '', false) if v.diff_files else none,
+  ('guard', 'Firewall guard', guard.count, false) if guard else none,
+  ('limits', 'Limits', '', false),
+]|select|list %}
+
+<aside class="rail">
+  <a class="logo" href="#verdict" aria-label="BreachZero">{{ logo() }}<b>BREACH<i>ZERO</i></b></a>
+  <div class="micro">Security assessment</div>
+  <nav>
+    {% for id, label, count, bad in sections %}
+    <a href="#{{ id }}"{% if loop.first %} class="on"{% endif %}><i>{{ '%02d'|format(loop.index) }}</i>{{ label }}{% if count != '' %}<em{% if bad %} class="bad"{% endif %}>{{ count }}</em>{% endif %}</a>
+    {% endfor %}
+  </nav>
+  <div class="foot">
+    {{ printer('Save as PDF') }}
+    <dl>
+      <div><dt>Run</dt><dd title="{{ r.run_id }}">{{ r.run_id }}</dd></div>
+      <div><dt>Date</dt><dd>{{ v.date }}</dd></div>
+    </dl>
+  </div>
+</aside>
+
+<main>
+<div class="topbar"><a class="logo" href="#verdict" aria-label="BreachZero">{{ logo() }}<b>BREACH<i>ZERO</i></b></a>{{ printer('Save as PDF') }}</div>
+<div class="page">
+
+<header class="cover" id="verdict">
+  <div class="micro">Security assessment · {{ v.date }}</div>
+  <h1>{{ r.target }}</h1>
+  <dl class="meta">
+    <div><dt>Run</dt><dd>{{ r.run_id }}</dd></div>
+    <div><dt>Started</dt><dd>{{ v.started }}</dd></div>
+    <div><dt>Agents</dt><dd>{{ v.agents }}</dd></div>
+    {% if v.tokens %}<div><dt>Tokens</dt><dd>{{ v.tokens }}</dd></div>{% endif %}
+  </dl>
+
+  <div class="verdict{{ ' ok' if r.accepted }}">
+    <div class="score fig" title="{{ v.passed }} of {{ v.criteria|length }} acceptance criteria met">{{ v.passed }}<small>/{{ v.criteria|length }}</small></div>
+    <div class="say">
+      <h2>{{ 'Acceptance criteria met on v' ~ v.version if r.accepted else 'Acceptance criteria not met' }}</h2>
+      <p>{{ r.verdict }}</p>
+    </div>
+    <dl>
+      <div><dt>Findings</dt><dd class="fig">{{ n_findings }}{% if v.n_open %}<small class="bad">{{ v.n_open }} open</small>{% elif v.n_resolved %}<small>{{ v.n_resolved }} resolved</small>{% endif %}</dd></div>
+      <div><dt>Tests</dt><dd class="fig">{{ v.tests }}</dd></div>
+      <div><dt>Versions</dt><dd class="fig">{{ r.iterations|length }}</dd></div>
+      <div><dt>Duration</dt><dd class="fig">{{ v.duration }}</dd></div>
+    </dl>
+  </div>
+
+  <div class="bento">
+    <div class="tile sevs">
+      <div class="top"><span class="micro">Findings by severity</span><span class="micro">{{ n_findings }} total</span></div>
+      <ol>
+        {% for s in v.sev %}
+        <li{% if not s.n %} class="zero"{% endif %}><div class="fig">{{ s.n }}</div><div class="sev" style="--c:var(--sev-{{ s.key }})">{{ s.label }}</div></li>
+        {% endfor %}
+      </ol>
+      <div class="split">
+        {% if n_findings %}
+        {% if v.n_open %}<i class="open" style="flex:{{ v.n_open }}"></i>{% endif %}
+        {% if v.n_resolved %}<i class="resolved" style="flex:{{ v.n_resolved }}"></i>{% endif %}
+        {% if v.n_other %}<i class="other" style="flex:{{ v.n_other }}"></i>{% endif %}
+        {% else %}<i style="flex:1"></i>{% endif %}
+      </div>
+      <div class="legend">
+        <span style="--k:var(--signal)"><b>{{ v.n_open }}</b> open</span>
+        <span style="--k:var(--ink)"><b>{{ v.n_resolved }}</b> resolved</span>
+        {% if v.n_other %}<span style="--k:var(--line-strong)"><b>{{ v.n_other }}</b> dismissed</span>{% endif %}
+      </div>
+    </div>
+    <div class="tile oath">
+      {{ logo() }}
+      <h3>BreachZero never certifies a contract as secure.</h3>
+      <p>A met verdict means the defined checks passed, within the limits listed in this report.</p>
+      <a href="#limits">Read the limits ↓</a>
+    </div>
+  </div>
+</header>
+
+<section id="acceptance">
+  <div class="head"><h2>Acceptance criteria</h2><span>Judged on the final version, v{{ v.version }}</span></div>
+  {% if v.criteria %}
+  <div class="tile accept">
+    <div class="ring">
+      <svg width="{{ v.ring.size }}" height="{{ v.ring.size }}" aria-hidden="true">{% for a in v.ring.arcs %}<path class="{{ a.state }}" d="{{ a.d }}" stroke-width="{{ v.ring.stroke }}"/>{% endfor %}</svg>
+      <div><span class="fig">{{ v.passed }}/{{ v.criteria|length }}</span><span class="micro">criteria met</span></div>
+    </div>
+    <ol class="crit">
+      {% for c in v.criteria %}
+      <li{% if c.state == 'fail' %} class="fail-row"{% endif %}>{{ mark(c.state) }}<span class="what">{{ c.label }}</span>{% if c.detail %}<span class="detail">{{ c.detail }}</span>{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% else %}
+  <div class="tile empty">The run stopped before any version was judged.</div>
+  {% endif %}
+</section>
+
+<section id="findings">
+  <div class="head"><h2>Findings</h2><span>{% if n_findings %}{{ v.n_open }} open · {{ v.n_resolved }} resolved{% if v.n_other %} · {{ v.n_other }} dismissed{% endif %}{% endif %}</span></div>
+  {% for x in v.findings %}
+  {% set f = x.f %}
+  <article class="tile finding" id="{{ f.id }}">
+    <header>
+      <div class="tags"><span class="mono">{{ f.id }}</span><span class="sev" style="--c:var(--sev-{{ x.sev }})">{{ x.sev_label }}</span><span>{{ x.category }}</span></div>
+      <h3>{{ f.title }}</h3>
+      <ol class="life">
+        {% for s in x.life %}<li{% if s.done %} class="done"{% endif %}>{{ mark('pass' if s.done else 'na') }}{{ s.label }}</li>{% endfor %}
+      </ol>
+    </header>
+    {% set ns = namespace(i=0) %}
+    {% macro step(title) %}{% set ns.i = ns.i + 1 %}<span class="num">{{ '%02d'|format(ns.i) }}</span><div><h4>{{ title }}</h4>{{ caller() }}</div>{% endmacro %}
+    <ol class="story">
+      {% if x.places %}
+      <li>{% call step('Where it is') %}<ul class="places">{% for p in x.places %}<li><code>{{ p.what }}</code>{% if p.where %}<span>{{ p.where }}</span>{% endif %}</li>{% endfor %}</ul>{% endcall %}</li>
+      {% endif %}
+      <li>{% call step('What is wrong') %}{% if x.raw %}<pre class="raw">{{ x.description }}</pre>{% else %}<p>{{ x.description }}</p>{% endif %}{% endcall %}</li>
+      {% if x.steps %}
+      <li>{% call step('How it is exploited') %}<ol class="steps">{% for s in x.steps %}<li><span>{{ loop.index }}</span>{{ s }}</li>{% endfor %}</ol>{% endcall %}</li>
+      {% endif %}
+      {% if f.impact %}
+      <li>{% call step('Impact') %}<p>{{ f.impact }}</p>{% endcall %}</li>
+      {% endif %}
+      {% if f.recommendation %}
+      <li>{% call step('Recommended fix') %}<p>{{ f.recommendation }}</p>{% endcall %}</li>
+      {% endif %}
+      {% if f.false_positive_reason %}
+      <li>{% call step('Why it was dismissed') %}<p>{{ f.false_positive_reason }}</p>{% endcall %}</li>
+      {% endif %}
+      {% if f.evidence %}
+      <li>{% call step('Evidence checked by the harness') %}<ol class="proof">{% for e in f.evidence %}<li><div>{{ e.description }}</div>{% if e.test_path %}<div class="mono">{{ e.test_path }}{% if e.test_name %}::{{ e.test_name }}{% endif %}</div>{% endif %}{% if e.output_excerpt %}<div class="mono out">{{ e.output_excerpt }}</div>{% endif %}</li>{% endfor %}</ol>{% endcall %}</li>
+      {% endif %}
+      {% if x.test_lines %}
+      <li>{% call step('Regression test') %}<details><summary>{{ f.regression_test.split('/')|last }} · {{ x.test_lines|length }} lines</summary><pre class="code">{% for l in x.test_lines %}<span>{{ l or ' ' }}</span>{% endfor %}</pre></details><p class="note">The test asserts the safe behaviour, so it fails while the bug exists and passes once it is fixed.</p>{% endcall %}</li>
+      {% endif %}
+      {% if x.tools %}
+      <li>{% call step('Found with') %}<div class="chips">{% for t in x.tools %}<span>{{ t }}</span>{% endfor %}</div>{% endcall %}</li>
+      {% endif %}
+    </ol>
+  </article>
+  {% else %}
+  <div class="tile empty">No findings were recorded in this run.</div>
+  {% endfor %}
+</section>
+
+<section id="checks">
+  <div class="head"><h2>Checks that ran</h2><span>{{ all_runs|length }} tool runs · {{ v.tool_seconds }} of tool time</span></div>
+  <div class="tile">
+    <div class="table scroll">
+      <table>
+        <tr><th>Check</th>{% for x in v.versions %}<th>v{{ x.it.iteration }}</th>{% endfor %}<th class="r">Time</th></tr>
+        {% for c in v.checks %}
+        <tr>
+          <td><b>{{ c.name }}</b><span class="role">{{ c.role }}</span></td>
+          {% for cell in c.cells %}<td>{% if cell %}<span class="tone {{ cell.tone }}">{{ cell.text }}</span>{% else %}<span class="none">—</span>{% endif %}</td>{% endfor %}
+          <td class="r mono muted">{{ c.time or '—' }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% if all_runs %}
+    <div class="more">
+      <details><summary>Every tool run, in order</summary>
+        <div class="scroll"><table>
+          <tr><th>Tool</th><th>Result</th><th class="r">Time</th></tr>
+          {% for tr in all_runs %}<tr><td class="id">{{ tr.tool }}</td><td>{{ tr.summary or ('ok' if tr.ok else 'failed') }}</td><td class="r mono muted">{{ tr.duration_s }}s</td></tr>{% endfor %}
+        </table></div>
+      </details>
+    </div>
+    {% endif %}
+  </div>
+
+  <h3 class="sub">What the tools flagged</h3>
+  {% if tool_findings %}
+  <div class="tile"><div class="table scroll">
+    <table>
+      <tr><th>ID</th><th>Tool</th><th>Impact</th><th>Check</th><th>Triage</th><th>Justification</th></tr>
+      {% for t in tool_findings %}
+      {% set must = t.severity in ('Critical', 'High', 'Medium') %}
+      <tr>
+        <td class="id">{{ t.id }}</td>
+        <td>{{ t.tool|capitalize }}</td>
+        <td><span class="sev" style="--c:var(--sev-{{ t.severity|lower }}, var(--muted))">{{ 'Info' if t.severity == 'Informational' else t.severity }}</span></td>
+        <td class="rule">{{ t.title }}</td>
+        <td>{% if t.triage == 'true_positive' %}<span class="triage">Real{% if t.linked_finding %} → {{ t.linked_finding }}{% endif %}</span>{% elif t.triage %}<span class="triage">{{ t.triage|replace('_', ' ')|capitalize }}</span>{% elif must %}<span class="triage due">Not triaged</span>{% else %}<span class="triage no">Not required</span>{% endif %}</td>
+        <td class="why">{{ t.justification or '' }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div></div>
+  {% else %}
+  <div class="tile empty">The automated tools flagged nothing.</div>
+  {% endif %}
+
+  {% if coverage %}
+  <div class="tile coverage"><div class="micro">Coverage notes from the audit agent</div><p>{{ coverage }}</p></div>
+  {% endif %}
+</section>
+
+<section id="versions">
+  <div class="head"><h2>Versions</h2><span>Each version was built, deployed to a fresh sandbox and tested</span></div>
+  <ol class="tile versions">
+    {% for x in v.versions %}
+    {% set it = x.it %}
+    <li>
+      <div><span class="chip{{ ' final' if loop.last }}">v{{ it.iteration }}</span><span class="sha" title="{{ it.contract_sha256 }}">{{ it.contract_sha256[:12] }}</span></div>
+      <div>
+        <dl>
+          <div><dt>Tests passed</dt><dd class="fig">{{ x.tests_passed }}/{{ it.test_outcomes|length }}</dd></div>
+          <div><dt>Criteria met</dt><dd class="fig">{{ x.criteria_passed }}/{{ it.criteria|length }}</dd></div>
+          <div><dt>Findings raised</dt><dd class="fig">{{ x.found }}</dd></div>
+          {% if x.fixed %}<div><dt>Findings fixed</dt><dd class="fig">{{ x.fixed }}</dd></div>{% endif %}
+          {% for name, addr in x.deployed %}<div><dt>Sandbox address{% if name %} · {{ name }}{% endif %}</dt><dd class="addr">{{ addr }}</dd></div>{% endfor %}
+        </dl>
+        {% if it.agent_summary or it.remediation_summary %}
+        <div class="said">
+          {% if it.agent_summary %}<p><b>Audit agent</b>{{ it.agent_summary }}</p>{% endif %}
+          {% if it.remediation_summary %}<p><b>Remediation</b>{{ it.remediation_summary }}</p>{% endif %}
+        </div>
+        {% endif %}
+        {% if it.test_outcomes %}
+        <details><summary>{{ it.test_outcomes|length }} test results</summary>
+          <table class="tests">
+            {% for o in it.test_outcomes %}<tr><td>{{ mark('pass' if o.passed else 'fail') }}</td><td class="name">{{ o.path.split('/')|last }}::{{ o.name }}{% if o.reason %}<div class="reason">{{ o.reason[:300] }}</div>{% endif %}</td></tr>{% endfor %}
+          </table>
+        </details>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% if v.diff_files %}
+<section id="changes">
+  <div class="head"><h2>Changes to the contract</h2><span>From the original to the final version</span></div>
+  {% for d in v.diff_files %}
+  <div class="tile diff">
+    <div class="file"><b>{{ d.name }}</b><span>{{ d.a.split('/')[0] }} → {{ d.b.split('/')[0] }} &nbsp; <span class="add">+{{ d.adds }}</span> <span class="del">−{{ d.dels }}</span></span></div>
+    <pre>{% for kind, text in d.lines %}<span class="{{ kind }}">{{ text or ' ' }}</span>{% endfor %}</pre>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if guard %}
+{% set g = guard.g %}
+{% set m = guard.m %}
+<section id="guard" class="guard">
+  <div class="head"><h2>Firewall guard</h2><span>The audit as an on-chain guard, measured on the original v0</span></div>
+  <div class="tile replay">
+    <div class="micro">Replay of the audit's own tests against the guarded, still-vulnerable contract</div>
+    {% if m %}
+    <h3>{{ m.summary }}</h3>
+    <p>{{ m.measured }}</p>
+    {% else %}
+    <h3>{{ 'The contract was not instrumented' if g.status == 'refused' else 'The guard was not generated' }}</h3>
+    <p class="stop">{{ g.reason }}</p>
+    <p>Nothing was replayed against a guarded contract.</p>
+    {% endif %}
+    {% if g.contract %}<p class="note">{{ g.contract.name }} · {{ g.contract.file }} · version {{ g.contract.version }} · sha256 {{ g.contract.source_sha256[:12] }}{% if g.artifacts %} · files: {{ g.artifacts.values()|join(', ') }}{% endif %}</p>{% endif %}
+  </div>
+
+  {% if m %}
+  <div class="tile"><div class="table scroll">
+    <table>
+      <tr><th>Finding</th><th>Exploit test</th><th>With the guard on</th><th>What happened</th></tr>
+      {% for x in guard.exploits %}
+      <tr>
+        <td class="id">{% if x.finding %}{{ x.finding }}{% else %}<span class="none">—</span>{% endif %}</td>
+        <td class="rule">{{ x.short.split('::')|last }}<span class="role">{{ x.short.split('::')|first }}</span></td>
+        <td><span class="tone {{ x.tone }}">{{ x.label }}</span></td>
+        <td class="why">{{ x.how }}{% if x.covered_by %}<span class="role">Which layer would cover it: {{ x.covered_by }}</span>{% endif %}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="why">No exploit test was replayed: the audit confirmed no finding with a regression test.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="more">
+    <details><summary>Intended-behaviour tests with the guard on · {{ m.functional.passes }}/{{ m.functional.total }} pass</summary>
+      <div class="scroll"><table>
+        <tr><th>Test</th><th>Result</th><th>Detail</th></tr>
+        {% for x in guard.functional %}<tr><td class="id">{{ x.short }}</td><td><span class="tone {{ x.tone }}">{{ x.label }}</span></td><td class="why">{{ x.detail or '' }}</td></tr>{% endfor %}
+      </table></div>
+    </details>
+    {% if guard.others %}
+    <details><summary>Other security tests · listed, not counted</summary>
+      <div class="scroll"><table>
+        <tr><th>Test</th><th>Without the guard</th><th>With the guard</th></tr>
+        {% for x in guard.others %}<tr><td class="id">{{ x.short }}</td><td class="why">{{ x.without_guard }}</td><td class="why">{{ x.with_guard }}</td></tr>{% endfor %}
+      </table></div>
+    </details>
+    {% endif %}
+    {% if m.gas %}
+    <details><summary>Gas, original against guarded</summary>
+      <div class="scroll"><table>
+        <tr><th>Function</th><th class="r">Original</th><th class="r">Guarded</th><th class="r">Overhead</th></tr>
+        {% for x in m.gas.functions %}<tr><td class="id">{{ x.function }}</td><td class="r mono">{{ '{:,}'.format(x.original) }}</td><td class="r mono">{{ '{:,}'.format(x.guarded) }}</td><td class="r mono muted">{{ '{:+,}'.format(x.overhead) }}</td></tr>{% endfor %}
+      </table></div>
+      <p class="note">{{ m.gas.note }}{% if m.gas.runtime_size_guarded %} Runtime code: {{ '{:,}'.format(m.gas.runtime_size_original) }} bytes originally, {{ '{:,}'.format(m.gas.runtime_size_guarded) }} bytes guarded.{% endif %}</p>
+    </details>
+    {% endif %}
+  </div></div>
+
+  <div class="tile caveats">
+    <div class="micro">What this replay does not say</div>
+    <ul>{% for c in m.caveats %}<li>{{ c }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  <h3 class="sub">How the guard treats each function</h3>
+  <div class="tile"><div class="table scroll">
+    <table>
+      <tr><th>Function</th><th>Class</th><th>Scope</th><th>Guard</th><th>Why</th></tr>
+      {% for f in g.functions %}
+      <tr>
+        <td class="rule">{{ f.signature }}</td>
+        <td>{{ f.class|capitalize }}</td>
+        <td>{% if f.scope %}{{ f.scope }}{% else %}<span class="none">—</span>{% endif %}</td>
+        <td>{% if f.guarded %}<span class="tone ok">Guarded</span>{% if f.attestation_gated %}<span class="role">attestation in production</span>{% endif %}{% else %}<span class="tone info">Not guarded</span>{% endif %}</td>
+        <td class="why">{{ f.reason }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div></div>
+
+  <h3 class="sub">Limits</h3>
+  <div class="tile"><div class="table scroll">
+    <table>
+      <tr><th>Limit</th><th>Value</th><th>How it was chosen</th></tr>
+      {% for l in guard.limits %}<tr><td class="rule">{{ l.field }}</td><td><b>{{ l.shown }}</b></td><td class="why">{{ l.how }}</td></tr>{% endfor %}
+    </table>
+    <p class="note">{{ g.limits.calibration }}</p>
+  </div></div>
+
+  <h3 class="sub">Invariants</h3>
+  {% if guard.invariants %}
+  <div class="tile"><div class="table scroll">
+    <table>
+      <tr><th>Id</th><th>Status</th><th>Condition after the call</th><th>Proposed by</th></tr>
+      {% for i in guard.invariants %}
+      <tr>
+        <td class="id">{{ i.id }}</td>
+        <td><span class="tone {{ i.tone }}">{{ i.label }}</span></td>
+        <td class="cond"><code>{{ i.condition }}</code><span class="role">{{ i.description }}{% if i.captures %} Captured before the call: {% for c in i.captures %}{{ c.name }} = {{ c.expression }}{{ ', ' if not loop.last }}{% endfor %}.{% endif %}</span>{% if i.reason %}<span class="role">{{ 'Rejected' if i.status == 'rejected' else 'Not validated' }}: {{ i.reason }}.</span>{% endif %}</td>
+        <td class="why">{{ i.proposed_by|join(', ') }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div></div>
+  {% else %}
+  <div class="tile empty">No candidate invariant was proposed.</div>
+  {% endif %}
+
+  <div class="tile caveats">
+    <div class="micro">Notes on the spec</div>
+    <ul>
+      {% for f in g.findings %}<li>{{ f.id }} ({{ f.category }}): {{ f.treatment }}</li>{% endfor %}
+      <li>{{ g.hold_path.note }}</li>
+      {% for n in g.notes %}<li>{{ n }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<section id="limits">
+  <div class="head"><h2>Limits of this assessment</h2><span>What the result does not cover</span></div>
+  <div class="limits">
+    <div class="tile">
+      <div class="micro">Limitations</div>
+      <ol>{% for l in r.limitations %}<li>{{ l }}</li>{% endfor %}</ol>
+    </div>
+    <div class="tile risk">
+      <div class="micro">Residual risks</div>
+      <ol>{% for l in r.residual_risks %}<li>{{ l }}</li>{% else %}<li>None recorded beyond the limitations listed here.</li>{% endfor %}</ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Generated by BreachZero · {{ v.started }}</span>
+  <span class="mono">{{ r.run_id }}</span>
+</footer>
+
+</div>
+</main>
+<script>
+// Mark the section being read in the rail.
+(function () {
+  var links = [].slice.call(document.querySelectorAll(".rail nav a"));
+  if (!links.length) return;
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function sync() {
+    var line = window.innerHeight * 0.3, now = 0;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) now = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) now = links.length - 1;
+    links.forEach(function (a, i) { a.classList.toggle("on", i === now); });
+  }
+  addEventListener("scroll", sync, { passive: true });
+  addEventListener("resize", sync);
+  sync();
+})();
+</script>
+</body>
+</html>
