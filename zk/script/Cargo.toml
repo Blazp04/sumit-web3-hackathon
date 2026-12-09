@@ -1,0 +1,37 @@
+[package]
+name = "bzprove"
+description = "BreachZero proof CLI: execute, prove (mock | groth16) and verify invariant-violation proofs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "bzprove"
+path = "src/main.rs"
+
+[dependencies]
+bz-zk-lib = { workspace = true, features = ["serde"] }
+sp1-sdk = { workspace = true }
+sp1-verifier = { workspace = true }
+alloy-primitives = { workspace = true, features = ["std"] }
+alloy-sol-types = { workspace = true, features = ["std"] }
+serde = { workspace = true, features = ["std"] }
+serde_json = { workspace = true }
+hex = { workspace = true }
+clap = { workspace = true }
+getrandom = { workspace = true }
+thiserror = { workspace = true }
+libc = "0.2"
+sha2 = "0.10"
+
+[features]
+default = []
+# Run the Groth16 wrap with a natively built gnark (needs Go) instead of the Docker image.
+native-gnark = ["sp1-sdk/native-gnark"]
+
+[dev-dependencies]
+bz-zk-lib = { workspace = true, features = ["serde"] }
+
+[build-dependencies]
+sp1-build = { workspace = true }

@@ -1,0 +1,11 @@
+[package]
+name = "bz-zk-program"
+description = "BreachZero SP1 guest: proves that a registered invariant goes from true to false"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+sp1-zkvm = { workspace = true }
+bz-zk-lib = { workspace = true, default-features = false }

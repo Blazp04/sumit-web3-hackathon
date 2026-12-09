@@ -1,0 +1,23 @@
+[package]
+name = "bz-zk-lib"
+description = "BreachZero ZK statement: request types, hashing and the revm scenario executor shared by the SP1 guest and the host CLI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+revm = { workspace = true }
+alloy-primitives = { workspace = true }
+alloy-sol-types = { workspace = true }
+serde = { workspace = true, optional = true, features = ["std"] }
+thiserror = { workspace = true }
+
+[features]
+default = ["serde"]
+# JSON (de)serialisation of proof requests. The guest builds without default features.
+serde = ["dep:serde"]
+
+[dev-dependencies]
+serde_json = { workspace = true }
+hex = { workspace = true }

@@ -1,0 +1,52 @@
+# BreachZero ZK workspace: SP1 guest (program), shared statement library (lib) and the
+# `bzprove` host CLI (script).
+#
+# Dependency pins follow succinctlabs/rsp `main` (Cargo.toml checked 2026-11-28), the reference
+# integration of revm inside SP1 6.10.0. Do not bump revm or the SP1 crates independently: the
+# precompile patches below are tagged for exactly this SP1 release.
+[workspace]
+members = ["lib", "program", "script"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+bz-zk-lib = { path = "lib", default-features = false }
+
+# SP1 (exact pins)
+sp1-zkvm = "=6.10.0"
+sp1-sdk = { version = "=6.10.0", features = ["blocking"] }
+sp1-build = "=6.10.0"
+sp1-verifier = "=6.10.0"
+
+# EVM (same versions and feature set as RSP: no C dependencies, pure-Rust bn254)
+revm = { version = "=38.0.0", default-features = false, features = ["serde", "bn"] }
+
+# alloy
+alloy-primitives = { version = "1.5.6", default-features = false, features = ["serde", "map-foldhash"] }
+alloy-sol-types = { version = "1.5.6", default-features = false }
+
+serde = { version = "1.0", default-features = false, features = ["derive", "alloc"] }
+serde_json = "1.0"
+thiserror = { version = "2", default-features = false }
+hex = "0.4"
+clap = { version = "4", features = ["derive"] }
+getrandom = "0.3"
+
+[profile.release]
+# Keep the on-disk footprint and link time of the (large) SP1 SDK build reasonable.
+debug = false
+strip = "debuginfo"
+
+[patch.crates-io]
+# SP1 precompile patches, copied from RSP for SP1 6.10.0. They are no-ops on the host and route
+# hashing / curve arithmetic to SP1 syscalls inside the guest.
+sha2 = { git = "https://github.com/sp1-patches/RustCrypto-hashes", tag = "patch-sha2-0.10.9-sp1-6.10.0", package = "sha2" }
+substrate-bn = { git = "https://github.com/sp1-patches/bn", tag = "patch-0.6.0-sp1-6.10.0-substrate-bn-r1" }
+sha3 = { git = "https://github.com/sp1-patches/RustCrypto-hashes", tag = "patch-sha3-0.11.0-sp1-6.0.0" }
+k256 = { git = "https://github.com/sp1-patches/elliptic-curves", tag = "patch-k256-13.4-sp1-6.10.0" }
+p256 = { git = "https://github.com/sp1-patches/elliptic-curves", tag = "patch-p256-13.2-sp1-6.10.0" }

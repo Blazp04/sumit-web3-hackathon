@@ -1,0 +1,5 @@
+/target
+/program/target
+/.tools/
+/artifacts/
+*.witness.json
