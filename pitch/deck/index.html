@@ -17,7 +17,7 @@
 @font-face { font-family: "JetBrains"; font-weight: 100 800; font-display: block; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "JetBrains"; font-weight: 100 800; font-display: block; src: url(fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
-/* The theme from web/src/index.css: black, white and one loud lime. Heavy display type, white tiles on grey. */
+/* The theme from web/src/index.css: black, white and one loud pink. Heavy display type, white tiles on grey. */
 :root {
   --sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --display: "Bricolage", "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -27,7 +27,7 @@
   --line: #e2e4e8; --line-strong: #c8ccd3;
   --ink: #0b0b0c; --ink-2: #2e3136; --muted: #696e76; --faint: #a3a8b0;
 
-  --brand: #c5f82a; --brand-strong: #b3e810; --brand-soft: #f0fdc4; --on-brand: #0b0b0c;
+  --brand: #e2327e; --brand-strong: #c22b6c; --brand-soft: #fce6f0; --on-brand: #ffffff; --brand-bright: #ed80af;
   --signal: #e5383b; --signal-soft: #fdebeb; --signal-line: #f5bfc0;
   --ok: #15803d; --ok-soft: #e7f6eb; --ok-line: #b3e0bf;
   --warn: #b45309; --warn-soft: #fef3dc; --warn-line: #f3d79a;
@@ -44,7 +44,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: var(--ink); overflow: hidden; }
 body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-::selection { background: rgb(197 248 42 / 0.55); }
+::selection { background: rgb(226 50 126 / 0.55); }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 svg { display: block; }
 
@@ -113,7 +113,7 @@ body.idle, body.idle * { cursor: none !important; }
 .pill.idle { background: var(--sunken); color: var(--muted); border-color: var(--line); }
 .pill.dk { background: rgb(255 255 255 / 0.06); color: #d7d9dd; border-color: #2c2e33; }
 .pill.dk-red { background: rgb(229 56 59 / 0.14); color: #ff8a8c; border-color: rgb(229 56 59 / 0.45); }
-.pill.dk-lime { background: rgb(197 248 42 / 0.1); color: var(--brand); border-color: rgb(197 248 42 / 0.4); }
+.pill.dk-lime { background: rgb(226 50 126 / 0.1); color: var(--brand-bright); border-color: rgb(226 50 126 / 0.4); }
 .ping { position: relative; display: inline-flex; width: 8px; height: 8px; }
 .ping::before, .ping::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; }
 .ping::before { animation: ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite; opacity: 0.6; }
@@ -300,10 +300,10 @@ body.idle, body.idle * { cursor: none !important; }
 @keyframes bzCutDiag { 0%, 39% { stroke-dashoffset: 185; } 53%, 100% { stroke-dashoffset: 0; } }
 @keyframes bzCutBot { 0%, 53% { stroke-dashoffset: 82; } 62%, 100% { stroke-dashoffset: 0; } }
 @keyframes bzPulse {
-  0% { opacity: 0; transform: scale(0.95); filter: drop-shadow(0 0 0 rgba(196, 248, 41, 0)); }
-  8%, 62% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px rgba(196, 248, 41, 0.15)); }
-  73% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 22px rgba(196, 248, 41, 0.55)); }
-  86%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 10px rgba(196, 248, 41, 0.3)); }
+  0% { opacity: 0; transform: scale(0.95); filter: drop-shadow(0 0 0 rgba(226, 50, 126, 0)); }
+  8%, 62% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px rgba(226, 50, 126, 0.15)); }
+  73% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 22px rgba(226, 50, 126, 0.55)); }
+  86%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 10px rgba(226, 50, 126, 0.3)); }
 }
 @keyframes bzLTop { 0%, 29.5% { stroke-dashoffset: 24; opacity: 0; } 31% { opacity: 1; } 39% { stroke-dashoffset: -74; opacity: 0.9; } 41%, 100% { stroke-dashoffset: -74; opacity: 0; } }
 @keyframes bzLDiag { 0%, 38.5% { stroke-dashoffset: 52; opacity: 0; } 40.5% { opacity: 1; } 53% { stroke-dashoffset: -175; opacity: 0.95; } 55.5%, 100% { stroke-dashoffset: -175; opacity: 0; } }
@@ -350,14 +350,14 @@ body.idle, body.idle * { cursor: none !important; }
 .orbit { position: relative; width: 560px; height: 560px; margin: auto; }
 .orbit-ring { position: absolute; inset: 0; }
 .orbit-spin { position: absolute; inset: 0; animation: spin 6s linear infinite; }
-.orbit-spin i { position: absolute; left: 273px; top: 73px; width: 14px; height: 14px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 18px rgb(197 248 42 / 0.7); }
+.orbit-spin i { position: absolute; left: 273px; top: 73px; width: 14px; height: 14px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 18px rgb(226 50 126 / 0.7); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .orbit-c { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
 .orbit-c b { display: block; font-family: var(--display); font-size: 36px; line-height: 1.04; letter-spacing: -0.03em; }
 .orbit-c span { display: block; margin-top: 14px; font-family: var(--mono); font-size: 13.5px; color: var(--side-muted); white-space: nowrap; }
 .onode { position: absolute; z-index: 1; width: 0; height: 0; }
 .onode .ring { position: absolute; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--panel-d); border: 2px solid #2c2e33; color: #d7d9dd; animation: nodeOn 6s linear infinite; animation-delay: calc(var(--i) * 1.5s); }
-@keyframes nodeOn { 0%, 22% { background: var(--brand); border-color: var(--brand); color: var(--ink); box-shadow: 0 0 30px rgb(197 248 42 / 0.4); } 27%, 100% { background: var(--panel-d); border-color: #2c2e33; color: #d7d9dd; box-shadow: none; } }
+@keyframes nodeOn { 0%, 22% { background: var(--brand); border-color: var(--brand); color: var(--on-brand); box-shadow: 0 0 30px rgb(226 50 126 / 0.4); } 27%, 100% { background: var(--panel-d); border-color: #2c2e33; color: #d7d9dd; box-shadow: none; } }
 .onode > span { position: absolute; font-size: 21px; font-weight: 600; white-space: nowrap; }
 .onode em { display: block; margin-top: 6px; font-style: normal; font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--brand); }
 .n0 { left: 280px; top: 80px; } .n0 > span { left: 0; top: -84px; transform: translateX(-50%); }
@@ -460,7 +460,7 @@ body.idle, body.idle * { cursor: none !important; }
 .person { padding: 16px 16px 30px; }
 .photo { position: relative; aspect-ratio: 1.25; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .photo.k { background: var(--ink); color: var(--brand); }
-.photo.l { background: var(--brand); color: var(--ink); }
+.photo.l { background: var(--brand); color: var(--on-brand); }
 .photo .ini { font-family: var(--display); font-weight: 800; font-size: 120px; letter-spacing: -0.05em; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .person .who { padding: 0 16px; }
@@ -835,16 +835,16 @@ body.idle, body.idle * { cursor: none !important; }
       </header>
       <div class="grid" style="align-content: start">
         <div class="tile person r" style="grid-column: span 4; --d: 150">
-          <div class="photo k"><span class="ini">O</span><img src="team/oliver.jpg" alt="Oliver" onerror="this.remove()"></div>
-          <div class="who"><div class="nm">Oliver</div><div class="rl">DevOps inženjer, zadužen za sigurnost infrastrukture</div><span class="pill idle">Spot Radar</span></div>
+          <div class="photo k"><span class="ini">OV</span><img src="team/oliver.jpg" alt="Oliver Vujica" onerror="this.remove()"></div>
+          <div class="who"><div class="nm">Oliver Vujica</div><div class="rl">DevOps inženjer, zadužen za sigurnost infrastrukture</div><span class="pill idle">Sportradar</span></div>
         </div>
         <div class="tile person r" style="grid-column: span 4; --d: 300">
-          <div class="photo l"><span class="ini">AC</span><img src="team/antonio.jpg" alt="Antonio Cojul" onerror="this.remove()"></div>
-          <div class="who"><div class="nm">Antonio Cojul</div><div class="rl">Inženjer za strojno učenje i AI</div><span class="pill idle">ML · AI</span></div>
+          <div class="photo l"><span class="ini">AK</span><img src="team/antonija.jpg" alt="Antonija Kožul" onerror="this.remove()"></div>
+          <div class="who"><div class="nm">Antonija Kožul</div><div class="rl">AI inženjerka, strojno učenje i AI agenti</div><span class="pill idle">Sportradar</span></div>
         </div>
         <div class="tile person r" style="grid-column: span 4; --d: 450">
           <div class="photo k"><span class="ini">BP</span><img src="team/blaz.jpg" alt="Blaž Perić" onerror="this.remove()"></div>
-          <div class="who"><div class="nm">Blaž Perić</div><div class="rl">Team lead</div><span class="pill idle">ITO</span></div>
+          <div class="who"><div class="nm">Blaž Perić</div><div class="rl">Team lead</div><span class="pill idle">IT.O</span></div>
         </div>
       </div>
     </section>
@@ -855,7 +855,7 @@ body.idle, body.idle * { cursor: none !important; }
       <div class="mark-anim" data-id="h2" data-size="230"></div>
       <div class="hero-wm r" style="--d: 1000">Breach<span>Zero</span>.</div>
       <div class="close-line r" style="--d: 1400">Zadnji napad prije produkcije.</div>
-      <div class="close-team r" style="--d: 1900">Oliver · Antonio Cojul · Blaž Perić</div>
+      <div class="close-team r" style="--d: 1900">Oliver Vujica · Antonija Kožul · Blaž Perić</div>
     </section>
 
   </main>
@@ -887,7 +887,7 @@ if (/(^|\.)localhost$|^127\.0\.0\.1$/.test(location.hostname) && /[?&]variant=/.
   /* ---------------------------------------------------------------- the mark (web/src/components/Brand.tsx) */
   const B_PATH = "M 46 36 L 132 36 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 Z";
   const MARK_PATH = "M 46 36 L 132 36 L 141.38 45.38 L 132.04 58 L 68 58 L 68 76 L 103.72 76 L 46 154 Z M 145.63 49.63 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 L 62.28 142 L 130 142 L 130 124 L 90.6 124 Z";
-  const staticMark = (h) => `<svg viewBox="34 28 128 144" width="${h * 128 / 144}" height="${h}" aria-hidden="true"><path d="${MARK_PATH}" fill="#c5f82a"/></svg>`;
+  const staticMark = (h) => `<svg viewBox="34 28 128 144" width="${h * 128 / 144}" height="${h}" aria-hidden="true"><path d="${MARK_PATH}" fill="#e2327e"/></svg>`;
   const animMark = (p, size) => `
 <svg class="bzm" viewBox="0 0 200 200" width="${size}" height="${size}" fill="none" role="img" aria-label="BreachZero" style="overflow:visible">
   <defs>
@@ -904,7 +904,7 @@ if (/(^|\.)localhost$|^127\.0\.0\.1$/.test(location.hostname) && /[?&]variant=/.
     </mask>
   </defs>
   <g class="bz-group">
-    <g clip-path="url(#${p}b)"><path d="${B_PATH}" fill="#c4f829" mask="url(#${p}m)"/></g>
+    <g clip-path="url(#${p}b)"><path d="${B_PATH}" fill="#e2327e" mask="url(#${p}m)"/></g>
     <g filter="url(#${p}g)">
       <line class="bz-l-top" x1="68" y1="67" x2="136" y2="67" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
       <line class="bz-l-diag" x1="151" y1="37" x2="40" y2="165" stroke="#fff" stroke-width="3" stroke-linecap="round"/>

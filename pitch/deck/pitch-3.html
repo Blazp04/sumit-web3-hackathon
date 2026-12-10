@@ -1,0 +1,1670 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0b0c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>BreachZero · pitch 3 · Guard</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%230b0b0c'/%3E%3Cpath transform='translate(100 100) scale(0.74) translate(-96 -100)' d='M 46 36 L 132 36 L 141.38 45.38 L 132.04 58 L 68 58 L 68 76 L 103.72 76 L 46 154 Z M 145.63 49.63 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 L 62.28 142 L 130 142 L 130 124 L 90.6 124 Z' fill='%23c4f829'/%3E%3C/svg%3E" />
+<style>
+/* Pitch 3: the Guard. Built on pitch-2min.html (same fonts, tokens, slide system and problem slides); the story after the problem is the firewall only. */
+@font-face { font-family: "Bricolage"; font-weight: 200 800; font-display: block; src: url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Bricolage"; font-weight: 200 800; font-display: block; src: url(fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: block; src: url(fonts/inter-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: block; src: url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains"; font-weight: 100 800; font-display: block; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains"; font-weight: 100 800; font-display: block; src: url(fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --display: "Bricolage", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --paper: #eceef0; --surface: #ffffff; --sunken: #f4f5f6;
+  --line: #e2e4e8; --line-strong: #c8ccd3;
+  --ink: #0b0b0c; --ink-2: #2e3136; --muted: #696e76; --faint: #a3a8b0;
+
+  --brand: #e2327e; --brand-strong: #c22b6c; --brand-soft: #fce6f0; --on-brand: #ffffff; --brand-bright: #ed80af;
+  --signal: #e5383b; --signal-soft: #fdebeb; --signal-line: #f5bfc0;
+  --ok: #15803d; --ok-soft: #e7f6eb; --ok-line: #b3e0bf;
+
+  --side-muted: #8d9199; --side-line: #222326;
+  --panel-d: #141518;
+
+  --radius: 22px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--ink); overflow: hidden; }
+body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: rgb(226 50 126 / 0.55); }
+svg { display: block; }
+
+#stage {
+  position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+  background: var(--paper); overflow: hidden;
+}
+body.idle, body.idle * { cursor: none !important; }
+
+/* ------------------------------------------------------------------ slides */
+.deck { position: absolute; inset: 0; }
+.slide {
+  position: absolute; inset: 0; display: flex; flex-direction: column; padding: 64px 100px 58px;
+  opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+.slide.active { opacity: 1; visibility: visible; transition: opacity 0.45s ease, visibility 0s; }
+.slide.ink { background: var(--ink); color: #fff; }
+.slide > * { position: relative; }
+.slide .r { opacity: 0; }
+.slide.active .r { animation: rise 0.8s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.slide [data-step] { opacity: 0; transform: translateY(24px); transition: opacity 0.55s var(--ease), transform 0.7s var(--ease); }
+.slide [data-step].shown { opacity: 1; transform: none; }
+.note { display: none; }
+
+.dots-bg { position: absolute !important; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 72%); mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 72%); }
+
+.h1 { margin-top: 14px; font-family: var(--display); font-weight: 700; font-size: 76px; line-height: 0.98; letter-spacing: -0.04em; }
+.h1 .f { display: block; color: var(--faint); }
+.h1 .f.s { color: var(--ink); }
+.ink .h1 .f { color: #55595f; }
+.h1.xl { font-size: 110px; line-height: 0.96; letter-spacing: -0.045em; }
+.grid { margin-top: 40px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+
+.tile { position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 30px 34px; border-radius: var(--radius); background: var(--surface); }
+.tile.k { background: var(--ink); color: #fff; }
+.tile.l { background: var(--brand); color: var(--on-brand); }
+.th { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--display); font-weight: 700; font-size: 27px; letter-spacing: -0.02em; }
+.fig { font-family: var(--display); font-weight: 700; letter-spacing: -0.05em; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.micro { font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.k .micro, .ink .micro { color: var(--side-muted); }
+.mono { font-family: var(--mono); }
+.sig { color: var(--signal); } .lime { color: var(--brand); }
+
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid; border-radius: 8px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); }
+.pill.bad { background: var(--signal-soft); color: var(--signal); border-color: var(--signal-line); }
+.pill.dk { background: rgb(255 255 255 / 0.06); color: #d7d9dd; border-color: #2c2e33; }
+.pill.dk-red { background: rgb(229 56 59 / 0.14); color: #ff8a8c; border-color: rgb(229 56 59 / 0.45); }
+.pill.dk-lime { background: rgb(226 50 126 / 0.1); color: var(--brand-bright); border-color: rgb(226 50 126 / 0.4); }
+.ping { position: relative; display: inline-flex; width: 8px; height: 8px; }
+.ping::before, .ping::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; }
+.ping::before { animation: ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite; opacity: 0.6; }
+@keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------------------------ hero (title, reveal, close) */
+.slide.center { align-items: center; justify-content: center; text-align: center; }
+.hero-wm { font-family: var(--display); font-weight: 800; font-size: 148px; line-height: 1; letter-spacing: -0.045em; margin-top: 6px; }
+.hero-wm span { color: var(--brand); }
+.hero-tag { margin-top: 26px; font-size: 38px; line-height: 1.3; color: rgb(255 255 255 / 0.55); max-width: 1200px; font-weight: 500; text-wrap: balance; }
+.hero-tag b { color: #fff; font-weight: 600; }
+.sol-stmt { font-family: var(--display); font-weight: 800; font-size: 112px; line-height: 1.02; letter-spacing: -0.04em; color: #fff; max-width: 1500px; text-wrap: balance; }
+.sol-stmt b { color: var(--brand); font-weight: 800; }
+.sol-lock { display: flex; align-items: center; gap: 22px; margin-top: 90px; }
+.sol-wm { font-family: var(--display); font-weight: 800; font-size: 60px; line-height: 1; letter-spacing: -0.045em; }
+.sol-wm span { color: var(--brand); }
+.close-line { margin-top: 20px; font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: -0.04em; color: var(--brand); }
+/* 1 · title: the line is the hero, the lockup sits small in the corner */
+.t0-lock { position: absolute !important; top: 64px; left: 100px; display: flex; align-items: center; gap: 8px; }
+.t0-wm { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: -0.04em; }
+.t0-wm span { color: var(--brand); }
+.t0-tag { font-family: var(--display); font-weight: 800; font-size: 104px; line-height: 1.02; letter-spacing: -0.045em; color: #fff; text-wrap: balance; }
+.t0-tag span { color: var(--brand); }
+.close-team { margin-top: 70px; font-family: var(--mono); font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: #5d6168; }
+
+.bzm .bz-b-reveal { transform-box: fill-box; transform-origin: bottom center; transform: translateY(134px); }
+.bzm .bz-z-top { stroke-dasharray: 80; stroke-dashoffset: 80; }
+.bzm .bz-z-diag { stroke-dasharray: 185; stroke-dashoffset: 185; }
+.bzm .bz-z-bot { stroke-dasharray: 82; stroke-dashoffset: 82; }
+.bzm .bz-group { transform-box: fill-box; transform-origin: center; opacity: 0; }
+.bzm .bz-l-top { stroke-dasharray: 24 120; stroke-dashoffset: 24; opacity: 0; }
+.bzm .bz-l-diag { stroke-dasharray: 52 220; stroke-dashoffset: 52; opacity: 0; }
+.bzm .bz-l-bot { stroke-dasharray: 24 120; stroke-dashoffset: 24; opacity: 0; }
+.slide.active .bzm .bz-b-reveal { animation: bzFormB 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+.slide.active .bzm .bz-z-top { animation: bzCutTop 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both; }
+.slide.active .bzm .bz-z-diag { animation: bzCutDiag 2.4s cubic-bezier(0.25, 0.9, 0.25, 1) 0.2s both; }
+.slide.active .bzm .bz-z-bot { animation: bzCutBot 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both; }
+.slide.active .bzm .bz-group { animation: bzPulse 2.4s ease-in-out 0.2s both; }
+.slide.active .bzm .bz-l-top { animation: bzLTop 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both; }
+.slide.active .bzm .bz-l-diag { animation: bzLDiag 2.4s cubic-bezier(0.25, 0.9, 0.25, 1) 0.2s both; }
+.slide.active .bzm .bz-l-bot { animation: bzLBot 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both; }
+@keyframes bzFormB { 0%, 2% { transform: translateY(134px); } 28%, 100% { transform: translateY(0); } }
+@keyframes bzCutTop { 0%, 30% { stroke-dashoffset: 80; } 39%, 100% { stroke-dashoffset: 0; } }
+@keyframes bzCutDiag { 0%, 39% { stroke-dashoffset: 185; } 53%, 100% { stroke-dashoffset: 0; } }
+@keyframes bzCutBot { 0%, 53% { stroke-dashoffset: 82; } 62%, 100% { stroke-dashoffset: 0; } }
+@keyframes bzPulse {
+  0% { opacity: 0; transform: scale(0.95); filter: drop-shadow(0 0 0 rgba(226, 50, 126, 0)); }
+  8%, 62% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px rgba(226, 50, 126, 0.15)); }
+  73% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 22px rgba(226, 50, 126, 0.55)); }
+  86%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 10px rgba(226, 50, 126, 0.3)); }
+}
+@keyframes bzLTop { 0%, 29.5% { stroke-dashoffset: 24; opacity: 0; } 31% { opacity: 1; } 39% { stroke-dashoffset: -74; opacity: 0.9; } 41%, 100% { stroke-dashoffset: -74; opacity: 0; } }
+@keyframes bzLDiag { 0%, 38.5% { stroke-dashoffset: 52; opacity: 0; } 40.5% { opacity: 1; } 53% { stroke-dashoffset: -175; opacity: 0.95; } 55.5%, 100% { stroke-dashoffset: -175; opacity: 0; } }
+@keyframes bzLBot { 0%, 52.5% { stroke-dashoffset: 24; opacity: 0; } 54% { opacity: 1; } 62% { stroke-dashoffset: -78; opacity: 0.9; } 64.5%, 100% { stroke-dashoffset: -78; opacity: 0; } }
+
+/* ------------------------------------------------------------------ 3 · the number: the dates fly in, move up, the counter runs, then it turns into euros */
+.hk-date { position: absolute !important; left: 100px; top: 430px; transform-origin: 0 0; white-space: nowrap; transition: top 0.9s var(--ease), transform 0.9s var(--ease); }
+.hk-date span { display: block; font-family: var(--display); font-weight: 800; font-size: 208px; line-height: 0.9; letter-spacing: -0.05em; color: #fff; transition: color 0.9s; }
+html[lang="en"] .hk-date span { font-size: 188px; }
+.slide.active .hk-date span { animation: flyIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+@keyframes flyIn { from { opacity: 0; transform: translateX(-320px) scale(1.12); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
+.st1 .hk-date { top: 62px; transform: scale(0.17); }
+.st1 .hk-date span { color: var(--side-muted); }
+.hk-body { margin-top: 60px; opacity: 0; transform: translateY(40px); transition: opacity 0.5s ease, transform 0.7s var(--ease); }
+.st1 .hk-body { opacity: 1; transform: none; transition-delay: 0.3s; }
+.hook-num { display: flex; align-items: flex-end; gap: 26px; font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.8; font-variant-numeric: tabular-nums; }
+.hook-num .ap { font-size: 130px; color: #55595f; padding-bottom: 28px; }
+.hook-num .n { font-size: 330px; }
+.hook-num .u { font-size: 130px; color: var(--signal); padding-bottom: 12px; letter-spacing: -0.04em; white-space: nowrap; }
+.hk-roll { position: relative; display: flex; }
+.hk-val { display: flex; align-items: flex-end; gap: 26px; white-space: nowrap; transition: opacity 0.4s ease, transform 0.6s var(--ease), filter 0.4s; }
+.hk-eur { position: absolute; left: 0; bottom: 0; opacity: 0; transform: translateY(80px); filter: blur(10px); }
+.st2 .hk-eth { opacity: 0; transform: translateY(-80px); filter: blur(10px); }
+.st2 .hk-eur { opacity: 1; transform: none; filter: none; transition-delay: 0.12s; }
+.hook-h { margin-top: 30px; }
+.hook-h .f { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.7s var(--ease); }
+.hook.done .hook-h .f { opacity: 1; transform: none; }
+.tl { position: absolute !important; left: 100px; right: 100px; bottom: 104px; height: 230px; opacity: 0; transition: opacity 0.5s ease; }
+.st1 .tl { opacity: 1; transition-delay: 0.4s; }
+.tl-base { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: #26282d; }
+.tl-sq { position: absolute; width: 22px; height: 22px; border-radius: 5px; background: var(--signal); opacity: 0; transform: scale(0.2); }
+.tl-sq.on { animation: sqPop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.tl-sq:hover { box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px #fff; }
+@keyframes sqPop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
+.tl-mo { position: absolute; bottom: -38px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: #5d6168; }
+.tl-tick { position: absolute; bottom: -10px; width: 2px; height: 10px; background: #26282d; }
+.tl-tip { position: absolute; z-index: 5; pointer-events: none; padding: 10px 14px; border-radius: 10px; background: #fff; color: var(--ink); white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s; }
+.tl-tip.on { opacity: 1; transform: none; }
+.tl-tip b { display: block; font-size: 16px; }
+.tl-tip span { display: block; margin-top: 2px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+
+/* ------------------------------------------------------------------ 2 · one transaction: the clock from the 3-minute deck, now 12 seconds long */
+.bigclock { margin-top: 56px; display: flex; align-items: flex-end; gap: 44px; }
+.odo { display: flex; font-family: var(--display); font-weight: 700; font-size: 420px; line-height: 0.78; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--ink); transition: color 0.5s; }
+.odo.hot { color: var(--signal); }
+/* a barely-there beat on the clock as each step of the attack lands (Glasovi, Prijedlog, Isplata) */
+.odo.beat { transform-origin: left bottom; animation: odoBeat 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
+@keyframes odoBeat { 0% { transform: none; } 35% { transform: translateY(-3px) scale(1.012); } 100% { transform: none; } }
+.odo .dg { display: inline-block; height: 0.78em; overflow: hidden; }
+.odo .strip { display: block; transition: transform 0.22s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.odo .strip b { display: block; height: 0.78em; line-height: 0.78em; font-weight: 700; }
+.odo .sym { display: inline-block; }
+.odo-side { padding-bottom: 20px; display: flex; flex-direction: column; gap: 18px; }
+/* the payout: once the clock stops it gives way to "Ukradeno." and the status line spins up the real loss (X100), with a burst of $ */
+.bigclock { position: relative; }
+.odo, .odo-side { transition: opacity 0.4s ease, transform 0.5s var(--ease), color 0.5s; }
+.bigclock.gone .odo, .bigclock.gone .odo-side { opacity: 0; transform: translateY(-24px); }
+.stolen { position: absolute; left: 0; bottom: 0; font-family: var(--display); font-weight: 700; font-size: 300px; line-height: 0.78; letter-spacing: -0.04em; color: var(--signal); opacity: 0; transform: translateY(30px) scale(0.96); transform-origin: left bottom; transition: opacity 0.3s ease, transform 0.55s cubic-bezier(0.3, 1.4, 0.5, 1); pointer-events: none; }
+.bigclock.gone .stolen { opacity: 1; transform: none; }
+.st.loot { display: block; }
+.st.loot b { font-variant-numeric: tabular-nums; }
+.st.loot > span { display: block; color: var(--faint); }
+/* confetti: a full-slide layer, two cannons from the bottom corners plus a burst out of "Ukradeno." */
+.slide > .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
+.confetti i { position: absolute; left: 0; top: 0; display: block; border-radius: 2px; will-change: transform; }
+.confetti i.coin { border-radius: 50%; }
+.confetti b { position: absolute; left: 0; top: 0; font-family: var(--display); font-weight: 700; line-height: 1; will-change: transform; }
+.bigclock.gone .stolen.pump { animation: stolenPump 0.26s cubic-bezier(0.3, 1.6, 0.5, 1) 6; }
+@keyframes stolenPump { 0% { transform: scale(1); } 40% { transform: scale(1.07); } 100% { transform: scale(1); } }
+.odo-unit { font-family: var(--mono); font-size: 18px; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.status { position: relative; margin-top: 56px; height: 160px; }
+.st { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 24px; font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1.05; letter-spacing: -0.035em; white-space: nowrap; opacity: 0; transform: translateY(16px); transition: opacity 0.3s ease, transform 0.4s var(--ease); }
+.st.on { opacity: 1; transform: none; }
+.st.fin { display: block; }
+.st.fin span { display: block; color: var(--faint); }
+.track { position: relative; margin: auto 18px 86px; height: 14px; border-radius: 99px; background: #dfe2e6; }
+.seg { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 99px; background: var(--signal); transform: scaleX(0); transform-origin: left; }
+.mk { position: absolute; top: 50%; opacity: 0; transform: translateY(10px); transition: opacity 0.35s ease, transform 0.45s var(--ease); }
+.mk.on { opacity: 1; transform: none; }
+.mk > b { position: absolute; left: 0; top: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--paper); border: 4px solid var(--signal); }
+.mk .lb { position: absolute; top: 36px; left: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+.mk em { display: block; font-style: normal; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+.mk strong { display: block; margin-top: 4px; font-size: 22px; font-weight: 700; }
+.mk.first .lb { left: -18px; transform: none; text-align: left; }
+.mk.last .lb { left: 18px; transform: translateX(-100%); text-align: right; }
+.mk.last > b { background: var(--signal); }
+
+/* ------------------------------------------------------------------ 4 · AI attackers */
+.ai-body { margin-top: 30px; flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; padding-bottom: 30px; }
+.ai-fig { font-size: 330px; }
+.ai-fig .of { font-size: 120px; color: #55595f; }
+.ai-p { margin-top: 30px; max-width: 700px; font-size: 36px; line-height: 1.28; font-weight: 500; color: rgb(255 255 255 / 0.6); }
+.ai-p b { color: #fff; font-weight: 600; }
+.ai-dots { flex: none; width: 880px; display: grid; grid-template-columns: repeat(27, minmax(0, 1fr)); gap: 8px; padding-bottom: 6px; }
+.ai-dots i { aspect-ratio: 1; border-radius: 50%; background: #1e1f22; transition: background 0.35s; }
+.ai2.st1 .ai-dots .on { background: color-mix(in srgb, var(--signal) 55%, #1e1f22); transition-delay: calc(0.8s + var(--k) * 6ms); }
+.ai-h { position: absolute !important; left: 100px; top: 440px; margin: 0; white-space: nowrap; transition: top 0.9s var(--ease); }
+.slide.active .ai-h { animation: flyIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.ai2.st1 .ai-h { top: 78px; }
+.slide .ai-body[data-step] { transition-delay: 0.4s; }
+
+/* ------------------------------------------------------------------ 4 · half of the hacked projects had a security audit: one big ½, its line, and a bar that fills to half */
+.au-body { margin: auto 0; }
+.au-row { display: flex; align-items: flex-end; gap: 64px; }
+.au-fig { flex: none; width: 360px; font-size: 420px; line-height: 0.74; color: #fff; }
+.au-col { flex: 1; min-width: 0; padding-bottom: 6px; }
+.au-cap { font-size: 64px; line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; color: rgb(255 255 255 / 0.6); }
+.au-cap b { color: #fff; font-weight: 600; }
+.au-bar { margin-top: 34px; height: 52px; border-radius: 12px; background: #1e1f22; overflow: hidden; }
+.au-bar i { display: block; height: 100%; width: calc(var(--p) * 100%); border-radius: 12px; background: #fff; transform-origin: left; transform: scaleX(0); }
+.slide.active .au-bar i { animation: auFill 1.3s cubic-bezier(0.5, 0, 0.2, 1) 0.9s both; }
+@keyframes auFill { from { transform: scaleX(0); } to { transform: none; } }
+
+@keyframes nodeShake { 0% { transform: translate(-7px, 2px); } 25% { transform: translate(6px, -2px); } 50% { transform: translate(-4px, 1px); } 75% { transform: translate(2px, 0); } 100% { transform: none; } }
+
+/* ------------------------------------------------------------------ 3b · the increase on last year: one number and its line */
+.vs-body { margin: auto 0; }
+.vs-fig { font-size: 400px; line-height: 0.74; color: var(--signal); white-space: nowrap; }
+.vs-cap { margin-top: 70px; font-size: 54px; line-height: 1.15; font-weight: 500; color: rgb(255 255 255 / 0.6); }
+.vs-cap b { color: #fff; font-weight: 600; }
+
+/* ------------------------------------------------------------------ 7 · the turn: a pipeline goes green, one check every half second, in step with the spoken words.
+   All green, the list is pushed up and out by the trouble, which lands centred on the whole screen. */
+.tr-list { margin: auto; display: flex; flex-direction: column; gap: 26px; }
+.tr-w { display: flex; align-items: center; gap: 44px; font-family: var(--display); font-weight: 700; font-size: 132px; line-height: 1; letter-spacing: -0.045em; color: #55595f; opacity: 0; }
+.tr-ck { flex: none; width: 112px; height: 112px; overflow: visible; }   /* the pop overshoots the box */
+.tr-ck circle { fill: none; stroke: #2a2d31; stroke-width: 6; }
+.tr-ck .ok { fill: var(--brand); stroke: none; transform-origin: 56px 56px; transform: scale(0); }
+.tr-ck path { fill: none; stroke: var(--on-brand); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.slide.active .tr-w { animation: trIn 0.32s var(--ease) both, trLit 0.2s ease forwards; animation-delay: calc(0.12s + var(--i) * 0.5s), calc(0.34s + var(--i) * 0.5s); }
+.slide.active .tr-ck .ok { animation: trPop 0.26s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; animation-delay: calc(0.3s + var(--i) * 0.5s); }
+.slide.active .tr-ck path { animation: trTick 0.18s ease-out forwards; animation-delay: calc(0.38s + var(--i) * 0.5s); }
+@keyframes trIn { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@keyframes trLit { to { color: #fff; } }
+/* the word answers its check: a quick swell and back */
+.tr-w span { display: inline-block; transform-origin: 0 55%; }
+.slide.active .tr-w span { animation: trBump 0.42s cubic-bezier(0.3, 0, 0.3, 1) both; animation-delay: calc(0.34s + var(--i) * 0.5s); }
+@keyframes trBump { 0% { transform: none; } 35% { transform: scale(1.09); } 100% { transform: none; } }
+@keyframes trPop { to { transform: scale(1); } }
+@keyframes trTick { to { stroke-dashoffset: 0; } }
+/* all green, a beat, then one push: the list goes up and out while the line rises into its place, same curve, same time */
+.slide.active .tr-list { animation: trOut 0.6s cubic-bezier(0.75, 0, 0.15, 1) 1.9s forwards; }
+@keyframes trOut { to { opacity: 0; transform: translateY(-420px); } }
+.tr-q { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; text-align: center; font-family: var(--display); font-weight: 700; font-size: 210px; line-height: 1; letter-spacing: -0.05em; color: #fff; opacity: 0; }
+.tr-q b { font-weight: 700; color: var(--signal); }
+html[lang="en"] .tr-q { font-size: 196px; }   /* the English line is longer */
+.slide.active .tr-q { animation: trRise 0.7s var(--ease) 0.2s both; }
+@keyframes trRise { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+@keyframes trPush { from { opacity: 0; transform: translateY(420px); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+/* the crack: once the line has landed (2.5s) one crack runs from the text up and down through the middle of the screen.
+   ENTER.crack builds two halves (the line + the crack, each clipped to its side of the crack); on the click EXIT.crack splits them apart over the next slide. */
+.tr-q.src { visibility: hidden; }
+/* until the crack starts the whole line shows, so no seam between the two clipped halves runs through it */
+.slide.active .tr-q.src { animation: trRise 0.7s var(--ease) 0.2s both, trSrc 0.7s step-end 0.2s; }
+@keyframes trSrc { from, to { visibility: visible; } }
+.slide.active .split { animation: trSplitOn 0s 1.4s both; }
+@keyframes trSplitOn { from { visibility: hidden; } to { visibility: visible; } }
+.split, .split .half, .split .pane { position: absolute; inset: 0; pointer-events: none; }
+.crack { position: absolute; inset: 0; width: 100%; height: 100%; }
+.split .pane { inset: -60px; }   /* 60px of bleed, so no edge shows while the halves turn */
+.split .pane > .tr-q, .split .pane > .crack { inset: auto; left: 60px; top: 60px; width: 1920px; height: 1080px; }
+.crack line { stroke: #fff; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+.slide.active .crack line { animation-name: crackDraw; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes crackDraw { to { stroke-dashoffset: 0; } }
+.slide.active .tr-q > span { animation: crackJolt 0.26s ease-out 1.4s; }
+@keyframes crackJolt { 0%, 100% { transform: none; } 18% { transform: translate(-5px, 2px); } 42% { transform: translate(4px, -2px); } 70% { transform: translate(-2px, 1px); } }
+.split .half-l { --nx: -2px; --ny: 0px; }
+.split .half-r { --nx: 2px; --ny: 1px; }
+.slide.active .split .half { animation: crackNudge 0.3s ease-out 1.62s forwards; }   /* the two sides settle a hair apart: it is broken */
+@keyframes crackNudge { to { transform: translate(var(--nx), var(--ny)); } }
+/* the split: this slide stays on top of the next one, frozen at its final frame, and the halves fall apart */
+.slide.splitting { opacity: 1; visibility: visible; transition: none; z-index: 5; background: transparent; }
+.splitting .tr-list { opacity: 0; }
+.splitting .tr-q, .splitting .tr-q > span { animation: none; opacity: 1; transform: none; }
+.splitting .crack line { animation: none; stroke-dashoffset: 0; }
+.splitting .pane { background: var(--ink); }
+.splitting .half { filter: drop-shadow(0 24px 60px rgb(0 0 0 / 0.45)); will-change: transform; }
+.splitting .half-l { transform-origin: 0 100%; animation: splitL 0.95s cubic-bezier(0.55, 0, 0.8, 0.3) forwards; }
+.splitting .half-r { transform-origin: 100% 100%; animation: splitR 0.95s cubic-bezier(0.55, 0, 0.8, 0.3) forwards; }
+@keyframes splitL { 0% { transform: translate(-2px, 0); } 14% { transform: translate(-18px, 2px) rotate(-0.6deg); } 100% { transform: translate(-64%, 10%) rotate(-8deg); } }
+@keyframes splitR { 0% { transform: translate(2px, 1px); } 14% { transform: translate(18px, 3px) rotate(0.6deg); } 100% { transform: translate(64%, 10%) rotate(8deg); } }
+
+/* ------------------------------------------------------------------ 8, 9 · one lane per slide: the web has a middleman; your contract stands alone, then the Guard (particles on a canvas) */
+.swap-h { position: relative; height: 150px; margin-top: 14px; }
+.swap-h.one { height: 106px; }
+.swap-h .h1 { position: absolute; left: 0; top: 0; margin: 0; white-space: nowrap; transition: opacity 0.45s ease, transform 0.6s var(--ease); }
+.swap-h .hb { opacity: 0; transform: translateY(18px); }
+.st1 .swap-h .ha { opacity: 0; transform: translateY(-18px); }
+.st1 .swap-h .hb { opacity: 1; transform: none; transition-delay: 0.25s; }
+.lanes { margin-top: 40px; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.lane { position: relative; flex: 1; border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.lane.b { background: var(--panel-d); color: #fff; }
+.lane canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; }
+.lane-line { position: absolute; left: 300px; right: 300px; top: 50%; height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 10px, transparent 10px 24px); }
+.lane.b .lane-line { background: repeating-linear-gradient(90deg, #34363b 0 10px, transparent 10px 24px); }
+.lane-safe { position: absolute; left: 946px; right: 296px; top: 50%; height: 4px; margin-top: -2px; z-index: 1; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease) 0.3s; }
+.st1 .lane-safe { transform: scaleX(1); }
+.node { position: absolute; top: 50%; z-index: 2; width: 172px; height: 172px; margin: -86px 0 0 -86px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--sunken); color: var(--ink); }
+.lane.b .node { background: #222429; color: #d7d9dd; box-shadow: inset 0 0 0 1.5px #34363b; transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+.node.mid { background: var(--ink); color: #fff; }
+.lane.a .node.mid { background: #f38020; color: #fff; } /* Cloudflare orange */
+.node-l { position: absolute; top: calc(50% + 106px); z-index: 2; transform: translateX(-50%); font-size: 32px; font-weight: 600; white-space: nowrap; }
+.x0 { left: 210px; } .x1 { left: 860px; } .x2 { left: 1510px; }
+.node.shake { animation: nodeShake 0.35s steps(1); }
+.lane.b .node.tg.hurt { background: rgb(229 56 59 / 0.2); color: #ff8a8c; box-shadow: inset 0 0 0 3px var(--signal); }
+.st1 .lane.b .node.tg { background: #222429; color: var(--brand); box-shadow: inset 0 0 0 3px var(--brand); transition-delay: 0.5s; }
+.tvl { position: absolute; left: 1510px; top: calc(50% + 152px); z-index: 2; transform: translateX(-50%); font-family: var(--display); font-weight: 700; font-size: 60px; letter-spacing: -0.04em; white-space: nowrap; font-variant-numeric: tabular-nums; color: #fff; transition: color 0.3s; }
+.tvl.hurt { color: var(--signal); }
+.st1 .tvl { color: var(--brand); transition-delay: 0.5s; }
+.node.gap { background: transparent !important; box-shadow: none !important; border: 3px dashed #3a3d43; color: #5d6168 !important; font-family: var(--display); font-weight: 700; font-size: 72px; transition: opacity 0.3s; }
+.node.guard { background: var(--brand) !important; color: var(--on-brand) !important; box-shadow: 0 0 0 14px rgb(226 50 126 / 0.14) !important; transform: scale(0); transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.1s; }
+.st1 .node.gap { opacity: 0; }
+.st1 .node.guard { transform: none; }
+.node-l.swap span { display: block; transition: opacity 0.4s; }
+.node-l.swap .lb2 { position: absolute; left: 50%; top: 0; transform: translateX(-50%); opacity: 0; color: var(--brand); }
+.node-l.swap .lb1 { color: #5d6168; }
+.st1 .node-l.swap .lb1 { opacity: 0; }
+.st1 .node-l.swap .lb2 { opacity: 1; transition-delay: 0.4s; }
+
+/* ------------------------------------------------------------------ 9 · the Guard does the same for transactions: two tiles (the Q&A tile style), one big line each */
+.g3 .qt { padding: 44px 48px 48px; }
+.g3 .qt .big { font-size: 84px; line-height: 1; letter-spacing: -0.04em; }
+.qt code.rv { align-self: flex-start; margin-top: 24px; font-family: var(--mono); font-size: 22px; font-weight: 600; line-height: 1; padding: 10px 14px; border-radius: 10px; background: var(--sunken); color: var(--ink-2); }
+.qt.k code.rv { background: rgb(226 50 126 / 0.12); color: var(--brand); }
+.qt.l code.rv { background: rgb(11 11 12 / 0.1); color: var(--ink); }
+
+/* ------------------------------------------------------------------ 10 · the drill: the same three exploits against two identical vaults, one with the Guard.
+   A row comes in, the open twin's balance runs down in red, the guarded twin stays at 0 and stamps the revert the guard contract gave. Step 1: ordinary traffic, 20 of 20 on both */
+.tw-t { margin-top: 34px; flex: 1; min-height: 0; display: grid; grid-template-columns: 420px 1fr 1fr; grid-template-rows: 56px repeat(4, minmax(0, 1fr)); gap: 14px 18px; }
+.tw-hd { display: flex; align-items: center; gap: 14px; padding: 0 32px; font-family: var(--display); font-weight: 700; font-size: 32px; letter-spacing: -0.02em; color: var(--side-muted); }
+.tw-hd.g { color: var(--brand); }
+.tw-row { display: contents; }
+.tw-row > div { position: relative; display: flex; align-items: center; gap: 24px; padding: 0 32px; border-radius: var(--radius); background: var(--panel-d); opacity: 0; transform: translateY(16px);
+  transition: opacity 0.4s ease, transform 0.55s var(--ease), background 0.35s, box-shadow 0.35s; }
+.tw-row.on > div { opacity: 1; transform: none; }
+.tw-row.on > div:nth-child(2) { transition-delay: 0.08s; }
+.tw-row.on > div:nth-child(3) { transition-delay: 0.16s; }
+.tw-at code { font-family: var(--mono); font-size: 30px; font-weight: 600; padding: 12px 18px; border-radius: 12px; background: rgb(229 56 59 / 0.16); color: #ff8a8c; }
+.tw-row.legit .tw-at { font-family: var(--display); font-weight: 700; font-size: 36px; letter-spacing: -0.02em; color: #d7d9dd; }
+.tw-row b { display: inline-block; font-family: var(--display); font-weight: 800; font-size: 78px; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; color: #3a3d43; transition: color 0.3s; }
+.tw-row.hit .tw-open { background: rgb(229 56 59 / 0.12); box-shadow: inset 0 0 0 2.5px var(--signal); }
+.tw-row.hit .tw-open b { color: var(--signal); animation: nodeShake 0.35s steps(1); }
+.tw-row.hit .tw-g { box-shadow: inset 0 0 0 2.5px var(--brand); }
+.tw-row.hit .tw-g b { color: var(--brand); }
+.tw-row.legit.hit .tw-open { background: var(--panel-d); box-shadow: inset 0 0 0 2.5px #3a3d43; }
+.tw-row.legit.hit .tw-open b { color: #d7d9dd; animation: none; }
+.tw-err { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; padding: 8px 14px 9px; border: 3px solid var(--brand); border-radius: 12px; font-family: var(--mono); font-size: 28px; font-weight: 700; letter-spacing: 0.06em; line-height: 1; color: var(--brand);
+  opacity: 0; transform: rotate(-4deg) scale(1.6); transition: opacity 0.2s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.tw-err small { font-size: 17px; font-weight: 600; letter-spacing: 0; }
+.tw-row.hit .tw-err { opacity: 1; transform: rotate(-4deg); transition-delay: 0.15s; }
+.tw-ok { margin-left: auto; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--brand); color: var(--ink); transform: scale(0); transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.tw-row.hit .tw-ok { transform: none; transition-delay: 0.5s; }
+
+/* ------------------------------------------------------------------ team */
+/* dark card: the photo's black backdrop runs into the card, the name sits on the fade */
+.person { padding: 0; background: var(--ink); color: #fff; }
+.photo { position: relative; aspect-ratio: 1.23; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.photo.k { background: var(--ink); color: var(--brand); }
+.photo.l { background: var(--brand); color: var(--on-brand); }
+.photo .ini { font-family: var(--display); font-weight: 800; font-size: 210px; letter-spacing: -0.05em; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+/* Antonija's portrait is shot closer: a smaller image box (not transform, the focus zoom owns it) puts the three faces at the same size and eye line; the edges fade into the card */
+.team .photo img.zoom-out { inset: auto; left: 8%; top: -13%; width: 84%; height: auto; object-fit: initial; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 55%, rgb(11 11 12 / 0.75) 82%, var(--ink) 100%); }
+.person .who { position: relative; z-index: 1; margin-top: -58px; padding: 0 44px 42px; }
+.person .nm { font-family: var(--display); font-weight: 700; font-size: 64px; letter-spacing: -0.04em; line-height: 1; }
+.person .xp { margin-top: 20px; font-family: var(--display); font-weight: 700; font-size: 40px; letter-spacing: -0.03em; line-height: 1; color: #fff; }
+.person .xp b { color: var(--brand); font-weight: 800; }
+.person .rl { margin-top: 18px; display: flex; align-items: center; gap: 16px; font-size: 26px; line-height: 1.3; font-weight: 500; color: #c9ccd1; }
+.person .rl .pill { height: 34px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
+/* three cards in a row: a little smaller type, the role and the company pill may wrap */
+.team .person .who { padding: 0 36px 38px; }
+.team .person .nm { font-size: 54px; }
+.team .person .xp { font-size: 34px; }
+.team .person .rl { flex-wrap: wrap; gap: 12px 14px; font-size: 23px; }
+/* focus: step 0 is Oliver, step 1 Antonija, step 2 Blaž; the other cards go grey and dark (ENTER.team / STEP.team set .off) */
+.team .photo img { transform-origin: 50% 30%; transform: scale(1.03); transition: filter 0.9s var(--ease), transform 1.4s var(--ease); }
+.team .who, .team .rl .pill { transition: opacity 0.9s var(--ease), filter 0.9s var(--ease); }
+.team .person.off .photo img { filter: grayscale(1) brightness(0.45); transform: none; }
+.team .person.off .who { opacity: 0.35; }
+.team .person.off .rl .pill { filter: grayscale(1); }
+.team.intro .person.off .photo img, .team.intro .person.off .who, .team.intro .person.off .rl .pill { transition-delay: 1s; }
+.team.snap .photo img, .team.snap .who, .team.snap .rl .pill { transition: none; }
+
+/* ------------------------------------------------------------------ appendix: answers for the jury (keys 1 to 9) */
+.apx .h1 { font-size: 70px; }
+.qt { padding: 36px 38px 38px; }
+.qt .ic { width: 92px; height: 92px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: var(--sunken); }
+.qt .ic.num { width: auto; height: auto; background: none !important; justify-content: flex-start; font-family: var(--display); font-weight: 800; font-size: 200px; line-height: 0.8; letter-spacing: -0.05em; }
+.qt.k .ic.num { color: var(--brand); }
+.qt.k .ic { background: #1c1d21; color: var(--brand); }
+.qt.l .ic { background: rgb(11 11 12 / 0.1); }
+.qt .big { margin-top: auto; font-family: var(--display); font-weight: 700; font-size: 54px; line-height: 1.02; letter-spacing: -0.035em; }
+.qt p { margin-top: 20px; font-size: 29px; line-height: 1.36; color: var(--ink-2); }
+.qt.k p { color: rgb(255 255 255 / 0.7); }
+.qt.l p { color: rgb(11 11 12 / 0.8); }
+.qt p b { font-weight: 700; }
+.qt.sm .big { font-size: 42px; }
+.qt.sm p { font-size: 24.5px; }
+.qarrow { position: absolute; right: -27px; top: 50%; z-index: 3; width: 36px; height: 36px; margin-top: -18px; border-radius: 50%; background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; }
+.grid.gates .tile { overflow: visible; }
+.qfoot { margin-top: 18px; padding: 24px 32px; border-radius: var(--radius); background: var(--surface); font-size: 27px; line-height: 1.4; color: var(--ink-2); }
+.qfoot b { color: var(--ink); }
+.qa-t { display: grid; padding: 6px 12px 12px; }
+.qa-t > div { display: flex; align-items: center; padding: 15px 20px; border-top: 1px solid var(--line); font-size: 20px; line-height: 1.34; color: var(--ink-2); }
+.qa-t > .hd { border-top: 0; padding-top: 20px; padding-bottom: 12px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sources { grid-template-columns: 600px 1fr; }
+.sources b { font-weight: 700; font-size: 21px; color: var(--ink); }
+/* Q1 · the stack: one tile on-chain, one off-chain; each a list of technology and what it does */
+.tk { padding: 34px 38px 30px; }
+.tk-h { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 20px; }
+.tk-h .big { font-family: var(--display); font-weight: 700; font-size: 50px; line-height: 1; letter-spacing: -0.035em; }
+.tk.k .tk-h .big { color: var(--brand); }
+.tk-p { font-family: var(--mono); font-size: 16px; letter-spacing: 0.02em; color: var(--muted); }
+.tk.k .tk-p { color: var(--side-muted); }
+.tk-l { display: grid; grid-template-columns: auto 1fr; column-gap: 28px; align-content: start; }
+.tk-l > * { padding: 16px 0; border-top: 1px solid var(--line); }
+.tk.k .tk-l > * { border-top-color: #26282c; }
+.tk-l b { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; }
+.tk-l span { font-size: 24px; line-height: 1.38; color: var(--ink-2); }
+.tk.k .tk-l span { color: rgb(255 255 255 / 0.72); }
+.tk-l code { display: inline-block; margin: 0 4px 4px 0; padding: 1px 9px; border-radius: 7px; font-family: var(--mono); font-size: 19px; background: var(--sunken); color: var(--ink); }
+.tk.k .tk-l code { background: #1c1d21; color: var(--brand); }
+
+/* ------------------------------------------------------------------ rehearsal aids: timer (T), notes (N), toast */
+#hud { position: absolute; right: 28px; top: 22px; z-index: 50; display: none; padding: 8px 14px; border-radius: 10px; font-family: var(--mono); font-size: 18px; background: rgb(11 11 12 / 0.85); color: #fff; border: 1px solid #2c2e33; }
+body.hud #hud { display: block; }
+#hud.late { color: #ff8a8c; border-color: rgb(229 56 59 / 0.6); }
+#notes { position: absolute; left: 100px; right: 100px; bottom: 24px; z-index: 50; display: none; padding: 18px 26px; border-radius: 16px; font-size: 25px; line-height: 1.4; background: rgb(11 11 12 / 0.94); color: #e9ebee; border: 1px solid #2c2e33; }
+body.notes #notes { display: block; }
+#notes small { display: block; margin-top: 10px; font-family: var(--mono); font-size: 13px; color: #696e76; }
+#toast { position: absolute; left: 50%; top: 26px; z-index: 60; transform: translate(-50%, -12px); padding: 10px 18px; border-radius: 10px; font-family: var(--mono); font-size: 16px; background: #fff; color: var(--ink); box-shadow: 0 10px 30px rgb(0 0 0 / 0.3); opacity: 0; transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+/* ------------------------------------------------------------------ 10 · demo: the recorded demo (media/demo.mp4) fills the stage from the start; the click plays it with sound, ENTER.demo pauses it when the slide leaves */
+.demo .demo-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; z-index: 5; pointer-events: none; }
+
+/* ------------------------------------------------------------------ 11 · business model: three tiers, the rules free, the checks paid */
+.tiers { margin-top: 48px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.tiers.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tier { display: flex; flex-direction: column; padding: 44px 48px 48px; border-radius: var(--radius); background: var(--surface); }
+.tier.l { background: var(--brand); color: var(--on-brand); }
+.tier.k { background: var(--ink); color: #fff; }
+.tier .tn { font-family: var(--display); font-weight: 700; font-size: 40px; letter-spacing: -0.03em; }
+.tier .tp { margin-top: auto; display: flex; align-items: flex-end; gap: 12px; font-family: var(--display); font-weight: 800; font-size: 150px; line-height: 0.8; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tier .tp small { font-size: 44px; letter-spacing: -0.03em; padding-bottom: 8px; opacity: 0.6; }
+.tier .tw { margin-top: 30px; font-size: 30px; line-height: 1.3; font-weight: 500; opacity: 0.72; }
+.tier .cr { margin: auto 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; padding-top: 24px; }
+.tier .cr i { aspect-ratio: 1.6; border-radius: 8px; background: rgb(255 255 255 / 0.18); }
+.slide.active .tier .cr i.s { animation: spend 0.35s var(--ease) both; animation-delay: calc(900ms + var(--i) * 110ms); }
+.tier .tp.pg { font-size: 120px; line-height: 0.9; white-space: normal; }
+@keyframes spend { to { background: rgb(255 255 255 / 0.92); } }
+
+/* ------------------------------------------------------------------ 12 · competition: a table of who covers which stage; the stages light one by one, BreachZero the only row lit end to end */
+.cv { --t0: 500ms; --dw: 750ms; --tr: 280ms; --step: calc(var(--dw) + var(--tr)); position: relative; display: grid; grid-template-columns: 300px repeat(5, minmax(0, 1fr)); grid-template-rows: auto repeat(6, 80px) 112px; align-items: center; padding: 26px 40px 26px; }
+.cv > * { position: relative; z-index: 1; }
+.cv-h { grid-row: 1; white-space: nowrap; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; padding: 0 6px 18px; border-bottom: 2px solid var(--ink); text-align: center; font-size: 22px; font-weight: 600; color: var(--ink-2); }
+.cv-h em { font-style: normal; font-size: 16px; font-weight: 400; color: var(--muted); }
+.cv-h small.hk { padding: 3px 8px; border-radius: 6px; background: var(--signal-soft); color: var(--signal); box-shadow: inset 0 0 0 1px var(--signal-line); font-weight: 600; }
+.cv-h small { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.cv-h.c0 { align-items: flex-start; text-align: left; }
+.cv-r { grid-column: 1 / -1; align-self: stretch; border-top: 1px solid var(--line); z-index: 0; }
+.cv-nm { grid-column: 1; display: flex; flex-direction: column; justify-content: center; }
+.cv-nm b { font-family: var(--display); font-weight: 700; font-size: 32px; letter-spacing: -0.025em; line-height: 1; }
+.cv-nm small { margin-top: 7px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.cv-m { justify-self: center; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.cv-m.y { background: var(--ink); color: #fff; }
+.cv-m.p { width: auto; height: 32px; padding: 0 14px; border-radius: 16px; background: var(--sunken); box-shadow: inset 0 0 0 1.5px var(--line-strong); font-size: 16px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.cv-m.n { width: 22px; height: 4px; border-radius: 3px; background: var(--line); }
+.cv-ln { height: 4px; margin: 0 calc(25% + 17px); border-radius: 2px; background: var(--ink); transform-origin: left center; }
+.cv-ln.d { background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 12px); }
+.cv-dep { grid-column: 5; grid-row: 1 / -1; align-self: stretch; justify-self: start; width: 0; margin-left: -1px; border-left: 2px dashed var(--line-strong); pointer-events: none; z-index: 1; }
+.cv-dep span { position: absolute; top: -12px; left: 0; transform: translateX(-50%); padding: 5px 10px; border-radius: 7px; background: var(--ink); color: #fff; font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+/* BreachZero: a soft pink highlighted row, not a black card */
+.cv-hl { grid-column: 1 / -1; grid-row: -2; align-self: stretch; margin: 10px -20px -6px; border-radius: 20px; background: var(--brand-soft); z-index: 0; }
+.cv-bz.cv-nm b { display: flex; align-items: center; gap: 10px; font-size: 32px; }
+.cv-bz.cv-nm small { color: var(--brand-strong); }
+.cv-bz.cv-m { width: 46px; height: 46px; background: var(--brand); color: #fff; box-shadow: 0 6px 18px rgb(226 50 126 / 0.4); }
+.cv-bz.cv-ln { height: 8px; border-radius: 4px; margin: 0 calc(25% + 22px); background: var(--brand); }
+.cv-m, .cv-ln { opacity: 0; }
+/* stepped focus: dwell (--dw) on a stage, then a quick move (--tr) to the next; ENTER.compete mirrors these in JS */
+.slide.active .cv-m { animation: pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both; animation-delay: calc(var(--t0) + var(--c) * var(--step)); }
+.slide.active .cv-ln { animation: grow var(--tr) cubic-bezier(0.65, 0, 0.35, 1) both; animation-delay: calc(var(--t0) + var(--c) * var(--step) + var(--dw) - 40ms); }
+@keyframes grow { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: none; } }
+/* idle rows fade as the playhead passes their empty stages; at the end every competitor stays muted (ENTER.compete); filter, so it never fights the pop/grow animations */
+.cv [data-r] { transition: filter 0.3s var(--ease); }
+.cv-h { transition: opacity 0.25s var(--ease); }
+.cv-h.dim { opacity: 0.3; }
+/* greyed by pulling contrast toward light grey instead of opacity, so marks stay opaque and the lines never show through them */
+.cv [data-r].idle { filter: grayscale(1) contrast(0.2) brightness(1.9); }
+.cv [data-r].done { filter: grayscale(1) contrast(0.32) brightness(1.55); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <main class="deck" id="deck">
+
+    <!-- ============================================================ 1 · Title (holding slide) -->
+    <section class="slide ink center t0" data-t="0">
+      <div class="dots-bg"></div>
+      <div class="t0-lock"><div class="mark-anim" data-id="h0" data-size="64"></div><div class="t0-wm r" style="--d: 900">Breach<span>Zero</span></div></div>
+      <div class="t0-tag r" style="--d: 600" data-en="A firewall for your smart contract.<br><span>The attack stops before the money leaves.</span>">Firewall za tvoj smart contract.<br><span>Napad staje prije nego novac izađe.</span></div>
+      <aside class="note" data-en="It takes me twelve seconds to figure out how this clicker works. [CLICK]">Treba mi dvanaest sekundi da shvatim kako se ovaj kliker koristi. [KLIK]</aside>
+    </section>
+
+    <!-- ============================================================ 2 · Problem: how (a flash loan, one transaction). The deck opens with it -->
+    <section class="slide clk" data-enter="flash" data-t="13">
+      <div class="bigclock r" style="--d: 120">
+        <div class="odo">+00:00</div>
+        <div class="odo-side"><span class="odo-unit" data-en="seconds<br>one block">sekundi<br>jedan blok</span></div>
+        <div class="stolen" data-en="Stolen.">Ukradeno.</div>
+      </div>
+      <div class="status">
+        <div class="st"><span data-en="Borrow two million. No collateral.">Posudi dva milijuna. Bez pologa.</span></div>
+        <div class="st"><span data-en="Buy the majority of votes.">Kupi većinu glasova.</span></div>
+        <div class="st"><span data-en="Vote yourself a payout.">Izglasaj si isplatu.</span></div>
+        <div class="st"><span data-en="Pull the money out of the treasury.">Izvuci novac iz riznice.</span></div>
+        <div class="st"><span data-en="Repay the loan.">Vrati zajam.</span></div>
+        <div class="st fin" data-en="All in a single transaction.<span>Nobody has time to react.</span>">Sve u jednoj transakciji.<span>Nitko ne stigne reagirati.</span></div>
+        <div class="st loot"><b class="jp-sum">0,00</b> <em class="jp-unit" style="font-style: normal" data-en="million $">mil. $</em><span data-en="X100 · Oct 24, 2026">X100 · 24. 10. 2026.</span></div>
+      </div>
+      <div class="track">
+        <i class="seg"></i>
+        <span class="mk first" style="left: 0"><b></b><span class="lb"><em>+00:00</em><strong data-en="Flash loan">Flash loan</strong></span></span>
+        <span class="mk" style="left: 25%"><b></b><span class="lb"><strong data-en="Votes">Glasovi</strong></span></span>
+        <span class="mk" style="left: 50%"><b></b><span class="lb"><strong data-en="Proposal">Prijedlog</strong></span></span>
+        <span class="mk" style="left: 75%"><b></b><span class="lb"><strong data-en="Payout">Isplata</strong></span></span>
+        <span class="mk last" style="left: 100%"><b></b><span class="lb"><em>+00:12</em><strong data-en="Loan repaid">Zajam vraćen</strong></span></span>
+      </div>
+      <aside class="note" data-en="In those twelve seconds an attacker has already robbed a smart contract. He borrowed two million with no collateral, bought the majority of votes, voted himself a payout, pulled the money out of the treasury and repaid the loan. All in a single transaction. That is how X100 lost 4.75 million dollars a month ago.">U tih dvanaest sekundi napadač je već opljačkao pametni ugovor. Posudio je dva milijuna bez pologa, kupio većinu glasova, izglasao si isplatu, izvukao novac iz riznice i vratio zajam. Sve u jednoj transakciji. Tako je X100 prije mjesec dana ostao bez 4,75 milijuna dolara.</aside>
+    </section>
+
+    <!-- ============================================================ 3 · Problem: the dates, then the number, then the same number in euros -->
+    <section class="slide ink hook" data-enter="hook" data-steps="2" data-t="15">
+      <div class="hk-date"><span data-en="Oct 1 – Dec 9, 2026">1. 10. – 9. 12. 2026.</span></div>
+      <div class="hk-body">
+        <div class="hook-num">
+          <div class="hk-roll">
+            <div class="hk-val hk-eth"><span class="n" id="ethNum">13.637</span><span class="u">ETH</span></div>
+            <div class="hk-val hk-eur"><span class="n" id="eurNum">27,1</span><span class="u" data-en="M €">mil. €</span></div>
+          </div>
+        </div>
+        <h1 class="h1 hook-h" data-en="stolen through bugs in code.<span class='f'>Every other day, a new exploit.</span>">ukradeno kroz greške u kodu.<span class="f">Svaki drugi dan novi exploit.</span></h1>
+      </div>
+      <div class="tl" id="tl"></div>
+      <aside class="note" data-en="And these are not small amounts. In the last two months [CLICK] 13,637 ether was stolen through bugs in code. [CLICK] That is 27.1 million euros.">I to nisu mali iznosi. U zadnja dva mjeseca [KLIK] kroz greške u kodu ukradeno je 13.637 ethera. [KLIK] To je 27,1 milijun eura.</aside>
+    </section>
+
+    <!-- ============================================================ 3b · Problem: the increase on last year, one number (code exploits of DeFi protocols, Jan 1 – Nov 27: 78 in 2025, 219 in 2026; DefiLlama's own classification for both years) -->
+    <section class="slide ink vs" data-t="6">
+      <div class="vs-body">
+        <div class="fig vs-fig r" style="--d: 150">+181&nbsp;%</div>
+        <p class="vs-cap r" style="--d: 600" data-en="more attacks on smart contracts <b>than this time last year.</b>">više napada na pametne ugovore <b>nego lani u isto vrijeme.</b></p>
+      </div>
+      <aside class="note" data-en="And there are more and more of them: since the start of the year, 181 percent more attacks than this time last year.">I sve ih je više: od početka godine 181 posto više napada nego lani u isto vrijeme.</aside>
+    </section>
+
+    <!-- ============================================================ 4 · Problem: half of the hacked projects had a security audit (one figure, one bar, no headline) -->
+    <section class="slide ink au" data-t="6">
+      <div class="au-body">
+        <div class="au-row">
+          <div class="fig au-fig r" style="--d: 150">½</div>
+          <div class="au-col r" style="--d: 350">
+            <p class="au-cap" data-en="of the hacked projects <b>had a security audit.</b>">hakiranih projekata <b>imala je security audit.</b></p>
+            <div class="au-bar"><i style="--p: 0.504"></i></div>
+          </div>
+        </div>
+      </div>
+      <aside class="note" data-en="And these were not unprotected projects: half of the hacked ones had a security audit.">I to nisu bili nezaštićeni projekti: polovica hakiranih imala je security audit.</aside>
+    </section>
+
+    <!-- ============================================================ 5 · Problem: agents have learned to hack. The sentence alone -->
+    <section class="slide ink ai2" data-t="4">
+      <h1 class="h1 xl ai-h" data-en="Agents have learned to hack.">Agenti su naučili hakirati.</h1>
+      <aside class="note" data-en="So what changed? Agents have learned to hack.">Što se onda promijenilo? Agenti su naučili hakirati.</aside>
+    </section>
+
+    <!-- ============================================================ 6 · The turn: "Što se događa nakon deploya?" alone; the screen cracks from it into the web -->
+    <section class="slide ink" data-enter="crack" data-t="4">
+      <div class="tr-q"><span data-en="What happens<br><b>after you deploy?</b>">Što se događa<br><b>nakon deploya?</b></span></div>
+      <aside class="note" data-en="What happens after you deploy?">Što se događa nakon deploya?</aside>
+    </section>
+
+    <!-- ============================================================ 7 · The web has a middleman: requests go through Cloudflare, the bad ones bounce off with their reason -->
+    <section class="slide" data-enter="lanes" data-t="10">
+      <h1 class="h1 xl r" data-en="The web has Cloudflare.">Web ima Cloudflare.</h1>
+      <div class="lanes">
+        <div class="lane a r" style="--d: 250">
+          <i class="lane-line"></i>
+          <canvas></canvas>
+          <div class="node x0"><i data-i="users" data-s="70"></i></div><span class="node-l x0" data-en="Requests">Zahtjevi</span>
+          <div class="node mid x1"><svg width="108" height="108" viewBox="0 0 24 24" fill="currentColor" aria-label="Cloudflare" style="margin-top:-6px"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></div><span class="node-l x1">Cloudflare</span>
+          <div class="node x2"><i data-i="server" data-s="68"></i></div><span class="node-l x2" data-en="Your app">Vaša aplikacija</span>
+        </div>
+      </div>
+      <aside class="note" data-en="In the normal world we know this. Nobody reaches a web app directly: there is always a middleman in front of it, Cloudflare or FortiGate. It blocks traffic that looks suspicious, known attacks, and addresses known to belong to attackers.">U normalnom svijetu to znamo. Web aplikaciji nitko ne pristupa izravno: ispred nje uvijek stoji posrednik, Cloudflare ili FortiGate. On blokira promet koji izgleda sumnjivo, poznate napade i adrese za koje se zna da pripadaju napadačima.</aside>
+    </section>
+
+    <!-- ============================================================ 8 · Your contract stands alone; on the click, the Guard (calls instead of requests) -->
+    <section class="slide ink cf" data-enter="lanes" data-steps="1" data-t="11">
+      <div class="swap-h one r">
+        <h1 class="h1 xl ha" data-en="Your contract stands alone.">Vaš ugovor stoji sam.</h1>
+        <h1 class="h1 xl hb" data-en="Not any more. <span class='lime'>BreachZero Guard.</span>">Više ne. <span class="lime">BreachZero Guard.</span></h1>
+      </div>
+      <div class="lanes">
+        <div class="lane b r" style="--d: 250">
+          <i class="lane-line"></i><i class="lane-safe"></i>
+          <canvas></canvas>
+          <div class="node x0"><i data-i="tx" data-s="68"></i></div><span class="node-l x0" data-en="Transactions">Transakcije</span>
+          <div class="node gap x1">?</div><div class="node guard x1" id="guardNode"></div>
+          <span class="node-l swap x1"><span class="lb1" data-en="nothing">ništa</span><span class="lb2">BreachZero Guard</span></span>
+          <div class="node tg x2"><i data-i="code" data-s="70"></i></div><span class="node-l x2" data-en="Your contract">Vaš ugovor</span>
+          <span class="tvl" id="tvl">1.240 ETH</span>
+        </div>
+      </div>
+      <aside class="note" data-en="In crypto we do not have that. The contract stands alone and anyone can call any of its functions. And every day we discover new vulnerabilities, while a deployed contract can no longer be patched. [CLICK] That is why we built BreachZero Guard: a smart contract on the blockchain that guards your contract.">U kriptu toga nemamo. Ugovor stoji sam i svatko može pozvati bilo koju njegovu funkciju. A svaki dan otkrivamo nove ranjivosti, dok se deployani ugovor više ne može zakrpati. [KLIK] Zato smo napravili BreachZero Guard: pametni ugovor na blockchainu koji čuva vaš ugovor.</aside>
+    </section>
+
+    <!-- ============================================================ 9 · How: the Guard does the same for transactions. Two tiles: known attacks are blocked, suspicious transactions simulated first -->
+    <section class="slide g3" data-t="12">
+      <h1 class="h1 r" data-en="The Guard does the same for transactions.<span class='f'>From inside the contract.</span>">Guard radi isto, za transakcije.<span class="f">Iznutra, iz samog ugovora.</span></h1>
+      <div class="grid">
+        <div class="tile k qt r" style="grid-column: span 6; --d: 200">
+          <div class="ic"><i data-i="crosshair" data-s="42"></i></div>
+          <div class="big" data-en="We block known attacks.">Poznate napade blokiramo.</div>
+        </div>
+        <div class="tile l qt r" style="grid-column: span 6; --d: 500">
+          <div class="ic"><i data-i="flask" data-s="42"></i></div>
+          <div class="big" data-en="We simulate suspicious transactions before they run.">Sumnjive transakcije simuliramo prije izvođenja.</div>
+        </div>
+      </div>
+      <aside class="note" data-en="You build it into your contract before deploy, and from then on every call that pays money out goes through the Guard first, in the same transaction. The Guard does what Cloudflare does, only for transactions. We block known attacks, and we simulate suspicious transactions before they run. If a call fails a check: revert, and not a cent leaves.">Ugradite ga u svoj ugovor prije deploya, i od tada svaki poziv koji isplaćuje novac prvo prolazi kroz Guard, u istoj transakciji. Guard radi isto što i Cloudflare, samo za transakcije. Poznate napade blokiramo, a sumnjive transakcije simuliramo prije nego se izvrše. Ne prođe li provjeru: revert, i ne izađe ni cent.</aside>
+    </section>
+
+    <!-- ============================================================ 10 · Demo: the recorded demo full screen from the start (media/demo.mp4, 2:00, with sound); it waits at its first frame and the click plays it -->
+    <section class="slide ink demo" data-enter="demo" data-steps="1" data-t="120">
+      <video class="demo-vid" src="media/demo.mp4" poster="media/demo.jpg" preload="auto" playsinline></video>
+      <aside class="note" data-en="[CLICK: demo video, 2:00]">[KLIK: demo video, 2:00]</aside>
+    </section>
+
+    <!-- ============================================================ 10b · Business model: pay as you go, no subscription and no prepayment. We keep attacking the contract on every release and bill per scan; no price on the slide: the price per scan is not set yet (LLM tokens + compute, see src/breachzero/llm/pricing.py, plus a margin). The meter lights a square per scan billed (illustration, not real numbers). Plus the Guard's gas on every transaction (<1 cent on Base, ~24k gas, test/firewall/Gas.t.sol; goes to the network, not to us) -->
+    <section class="slide" data-t="14">
+      <h1 class="h1 r" data-en="Pay per scan.<span class='f'>No subscription.</span>">Plaćaš po scanu.<span class="f">Bez pretplate.</span></h1>
+      <div class="tiers two">
+        <div class="tier l r" style="--d: 200"><div class="tn" data-en="Pentest">Pentest</div><div class="cr" aria-hidden="true"><i class="s" style="--i: 0"></i><i class="s" style="--i: 1"></i><i class="s" style="--i: 2"></i><i class="s" style="--i: 3"></i><i class="s" style="--i: 4"></i><i class="s" style="--i: 5"></i><i class="s" style="--i: 6"></i><i class="s" style="--i: 7"></i><i class="s" style="--i: 8"></i><i class="s" style="--i: 9"></i><i class="s" style="--i: 10"></i><i class="s" style="--i: 11"></i><i class="s" style="--i: 12"></i><i class="s" style="--i: 13"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tp pg">Pay as<br>you go.</div><div class="tw" data-en="We test nonstop. You pay only for scans.">Testiramo stalno. Plaćaš samo scanove.</div></div>
+        <div class="tier r" style="--d: 400"><div class="tn" data-en="Gas">Gas</div><div class="tp">0.01<small data-en="$ per tx">$ po transakciji</small></div><div class="tw" data-en="~24k gas on Base. Goes to the network, not to us.">~24k gasa na Baseu. Ide mreži, ne nama.</div></div>
+      </div>
+      <aside class="note" data-en="No subscription, nothing upfront. We keep attacking your contract nonstop, on every release, and you pay per scan, only for what actually ran. The Guard itself costs only gas: about 24 thousand extra on every transaction, small change. A manual audit costs 40 to 100 thousand, once.">Nema pretplate, ništa unaprijed. Stalno napadamo tvoj ugovor, na svakom releaseu, a plaćaš po scanu, samo ono što se stvarno izvrtilo. Sam Guard košta samo gas: oko 24 tisuće više na svakoj transakciji, sitnica. Ručni audit košta 40 do 100 tisuća, jednom.</aside>
+    </section>
+
+    <!-- ============================================================ 10c · Competition: real competitors on the stages of a contract's life (research/04 §3); built in JS from CV, ENTER.compete greys out whoever is idle in the column being revealed -->
+    <section class="slide" data-enter="compete" data-t="14">
+      <h1 class="h1 r" data-en="A firewall that knows where the holes are.<span class='f'>Because it found them itself.</span>">Firewall koji zna gdje su rupe.<span class="f">Jer ih je sam pronašao.</span></h1>
+      <div class="grid" style="align-content: center">
+        <div class="tile r" style="grid-column: span 12; --d: 150; padding: 0; overflow: visible"><div class="cv" id="cv"></div></div>
+      </div>
+      <aside class="note" data-en="OpenZeppelin and CertiK audit by hand: weeks of waiting, and the re-audit is manual. V12 and Olympix attack with AI and prove it with an exploit, but they do not fix and do not attack again. Hypernative and Forta guard after deploy, but they never saw your code. Everyone does one part. We do the whole loop: attack, prove, fix, attack again, and the Guard stops the transaction.">OpenZeppelin i CertiK rade ručne audite: tjedni čekanja, a re-audit je ručni. V12 i Olympix napadaju AI-jem i dokazuju exploitom, ali ne popravljaju i ne napadaju ponovno. Hypernative i Forta čuvaju nakon deploya, ali vaš kod nikad nisu vidjeli. Svatko radi jedan dio. Mi radimo cijelu petlju: napad, dokaz, popravak, ponovni napad, a Guard zaustavi transakciju.</aside>
+    </section>
+
+    <!-- ============================================================ 11 · Team (photos in team/; each click moves the focus: Oliver, Antonija, Blaž) -->
+    <section class="slide team" data-enter="team" data-steps="2" data-t="7">
+      <h1 class="h1 r" data-en="We are building BreachZero.">Mi gradimo BreachZero.</h1>
+      <div class="grid" style="align-content: start">
+        <div class="tile person r" style="grid-column: span 4; --d: 150">
+          <div class="photo k"><span class="ini">OV</span><img src="team/oliver.jpg" alt="Oliver Vujica" onerror="this.remove()"></div>
+          <div class="who"><div class="nm">Oliver Vujica</div><div class="xp" data-en="DevOps engineer">DevOps inženjer</div><div class="rl"><span class="pill dk-lime">Sportradar</span></div></div>
+        </div>
+        <div class="tile person r" style="grid-column: span 4; --d: 300">
+          <div class="photo k"><span class="ini">AK</span><img class="zoom-out" src="team/antonija.jpg" alt="Antonija Kožul" onerror="this.remove()"></div>
+          <div class="who"><div class="nm">Antonija Kožul</div><div class="xp" data-en="<b>AI</b> engineer"><b>AI</b> inženjerka</div><div class="rl"><span class="pill dk-lime">Sportradar</span></div></div>
+        </div>
+        <div class="tile person r" style="grid-column: span 4; --d: 450">
+          <div class="photo k"><span class="ini">BP</span><img src="team/blaz.jpg" alt="Blaž Perić" onerror="this.remove()"></div>
+          <div class="who"><div class="nm">Blaž Perić</div><div class="xp" data-en="Software engineer">Software inženjer</div><div class="rl"><span class="pill dk-lime">IT.O</span></div></div>
+        </div>
+      </div>
+      <aside class="note" data-en="We are Oliver Vujica [CLICK], Antonija Kožul [CLICK] and Blaž Perić.">Mi smo Oliver Vujica [KLIK], Antonija Kožul [KLIK] i Blaž Perić.</aside>
+    </section>
+
+    <!-- ============================================================ 12 · Close -->
+    <section class="slide ink center" data-t="6">
+      <div class="dots-bg"></div>
+      <div class="mark-anim" data-id="h2" data-size="230"></div>
+      <div class="hero-wm r" style="--d: 1000">Breach<span>Zero</span>.</div>
+      <div class="close-line r" style="--d: 1400" data-en="The web has Cloudflare.<br>Smart contracts have us.">Web ima Cloudflare.<br>Pametni ugovori imaju nas.</div>
+      <aside class="note" data-en="BreachZero. The web has Cloudflare. Smart contracts now have us. Thank you.">BreachZero. Web ima Cloudflare. Pametni ugovori sada imaju nas. Hvala.</aside>
+    </section>
+
+    <!-- ============================================================ Q1 · What is it built with? On-chain: the guard contract. Off-chain: the screener, verdict service and guardian -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="What it is built with.<span class='f'>Rules in the contract, checks outside it.</span>">Na čemu radi.<span class="f">Pravila u ugovoru, provjere izvan njega.</span></h1>
+      <div class="grid">
+        <div class="tile k tk r" style="grid-column: span 7; --d: 150">
+          <div class="tk-h"><span class="big">On-chain</span><span class="tk-p">contracts/src/firewall/</span></div>
+          <div class="tk-l">
+            <b>Solidity 0.8.39</b><span>EVM Prague, Foundry (forge, anvil)</span>
+            <b>EIP-1153</b><span data-en="Transient storage for per-transaction state (the lock, the outflow total), so it needs a chain with the Cancun opcodes.">Transient storage za stanje unutar transakcije (brava, zbroj odljeva). Zato treba lanac s Cancun opcodeovima.</span>
+            <b>ERC-7201</b><span data-en="Namespaced storage, so the Guard never collides with the contract's storage and also works behind a proxy.">Namespaced storage, pa se Guard ne sudara sa storageom ugovora i radi i iza proxyja.</span>
+            <b>EIP-712</b><span data-en="Attestation signatures: bound to the account, the contract, the selector, the calldata hash, a nonce and a deadline of about 2 minutes. A quorum of several attesters is supported.">Potpisi za attestation: vezani uz račun, ugovor, selector, hash calldate, nonce i rok od oko 2 minute. Podržan je quorum više attestera.</span>
+            <b data-en="Custom errors">Custom errori</b><span data-en="<code>GuardReentrancy</code> <code>AttestationRequired</code> <code>HoldRequired</code>… so the reason for a refusal is in the revert data."><code>GuardReentrancy</code> <code>AttestationRequired</code> <code>HoldRequired</code>… pa je razlog odbijanja u revert podacima.</span>
+            <b>Timelock</b><span data-en="Every configuration change goes through a timelock (1 day in the demo).">Svaka promjena konfiguracije ide kroz timelock (u demu 1 dan).</span>
+          </div>
+        </div>
+        <div class="tile tk r" style="grid-column: span 5; --d: 300">
+          <div class="tk-h"><span class="big">Off-chain</span><span class="tk-p">src/breachzero/firewall/</span></div>
+          <div class="tk-l">
+            <b>Python</b><span>web3.py</span>
+            <b>Anvil fork</b><span data-en="The screener simulates on it: about 0.1 s for the fork, 208 to 277 ms per answer.">Screener simulira na njemu: oko 0,1 s za fork, 208 do 277 ms po odgovoru.</span>
+            <b data-en="Detectors">Detektori</b><span data-en="The verdict service and the guardian use the monitor's detectors.">Verdict servis i guardian koriste detektore iz monitora.</span>
+            <b>API · CLI</b><span><code>/api/firewall</code> <code>breachzero firewall drill</code></span>
+          </div>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 1: what is the Guard built with?">Pitanje 1: na kojim tehnologijama Guard radi?</aside>
+    </section>
+
+    <!-- ============================================================ Q2 · How does the Guard stop a transaction, and why does it not stand in front like Cloudflare? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="A hook, not a gateway.<span class='f'>On a chain nothing stands in front: the check is in the contract.</span>">Hook, a ne gateway.<span class="f">Na blockchainu ništa ne stoji ispred: provjera je u ugovoru.</span></h1>
+      <div class="grid gates">
+        <div class="tile k qt r" style="grid-column: span 4; --d: 150">
+          <div class="ic num">1</div>
+          <div class="big" data-en="Rules inside the contract">Pravila u ugovoru</div>
+          <p data-en="A reentrancy lock, outflow caps per transaction, block and hour, no money in and out in the same block, the protocol's own invariants. <b>They work even when we are offline.</b>">Reentrancy lock, limiti odljeva po transakciji, bloku i satu, zabrana ulaza i izlaza u istom bloku, invarijante protokola. <b>Rade i kad nas nema.</b></p>
+          <span class="qarrow"><i data-i="arrow" data-s="20" data-w="2.5"></i></span>
+        </div>
+        <div class="tile qt r" style="grid-column: span 4; --d: 300">
+          <div class="ic num">2</div>
+          <div class="big" data-en="A signature above the threshold">Potpis iznad praga</div>
+          <p data-en="For large amounts and admin functions our screener simulates the transaction and signs it. <b>The contract verifies the signature.</b>">Za velike iznose i admin funkcije naš screener simulira transakciju i potpiše je. <b>Ugovor provjeri potpis.</b></p>
+          <span class="qarrow"><i data-i="arrow" data-s="20" data-w="2.5"></i></span>
+        </div>
+        <div class="tile l qt r" style="grid-column: span 4; --d: 450">
+          <div class="ic num">3</div>
+          <div class="big" data-en="A hold on the largest payouts">Odgoda najvećih isplata</div>
+          <p data-en="The payout waits for a verdict. After the deadline anyone can finalize it, so <b>money can never stay locked.</b>">Isplata čeka presudu. Nakon roka svatko je može dovršiti, pa <b>novac ne može ostati zarobljen.</b></p>
+        </div>
+      </div>
+      <div class="qfoot r" style="--d: 600" data-en="Fails a check: <b>revert, in the same transaction.</b> The contract trusts no argument: it measures what comes in and what goes out from its own balance. The monitor can also pause one part of the contract, for a bounded time.">Ne prođe provjeru: <b>revert, u istoj transakciji.</b> Ugovor ne vjeruje argumentima: ulaz i izlaz mjeri iz vlastitog stanja. Monitor uz to može pauzirati jedan dio ugovora, na ograničeno vrijeme.</div>
+      <aside class="note" data-en="Question 2: how does the Guard actually stop a transaction, and why does it not stand in front like Cloudflare?">Pitanje 2: kako Guard zapravo zaustavi transakciju i zašto ne stoji ispred, kao Cloudflare?</aside>
+    </section>
+
+    <!-- ============================================================ Q3 · What if BreachZero itself is hacked or down? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="The Guard can block or delay.<span class='f'>It can never move money.</span>">Guard može blokirati ili odgoditi.<span class="f">Nikad ne može pomaknuti novac.</span></h1>
+      <div class="grid">
+        <div class="tile k qt r" style="grid-column: span 4; --d: 150">
+          <div class="ic"><i data-i="lock" data-s="42"></i></div>
+          <div class="big" data-en="If someone steals our key">Ako nam ukradu ključ</div>
+          <p data-en="They can approve only what your contract would allow anyway. No role can move funds or change who gets paid.">Mogu odobriti samo ono što bi vaš ugovor ionako dopustio. Nijedna uloga ne može pomaknuti sredstva ni promijeniti primatelja.</p>
+        </div>
+        <div class="tile qt r" style="grid-column: span 4; --d: 300">
+          <div class="ic"><i data-i="clock" data-s="42"></i></div>
+          <div class="big" data-en="If our service goes down">Ako nam servis padne</div>
+          <p data-en="Small amounts keep flowing: the on-chain rules need nothing from us. Large ones go into a hold with a deadline, then anyone can finalize them. Admin functions wait in the meantime.">Mali iznosi prolaze dalje: pravila u ugovoru ne trebaju ništa od nas. Veliki idu na odgodu s rokom, a zatim ih svatko može dovršiti. Admin funkcije za to vrijeme čekaju.</p>
+        </div>
+        <div class="tile l qt r" style="grid-column: span 4; --d: 450">
+          <div class="ic"><i data-i="key" data-s="42"></i></div>
+          <div class="big" data-en="Who controls the settings">Tko upravlja postavkama</div>
+          <p data-en="You do. Every change of limits and roles goes through your own timelock. One switch turns the Guard off completely.">Vi. Svaka promjena limita i uloga ide kroz vaš timelock. Jedan prekidač potpuno isključuje Guard.</p>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 3: what if BreachZero itself is hacked, or goes down?">Pitanje 3: što ako hakiraju ili sruše sam BreachZero?</aside>
+    </section>
+
+    <!-- ============================================================ Q4 · Will it block ordinary users? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="Ordinary users feel nothing.<span class='f'>It is strict only with large amounts.</span>">Obični korisnici ne osjete ništa.<span class="f">Strog je samo prema velikim iznosima.</span></h1>
+      <div class="grid">
+        <div class="tile k qt r" style="grid-column: span 4; --d: 150">
+          <div class="ic"><i data-i="users" data-s="42"></i></div>
+          <div class="big" data-en="Small transactions">Male transakcije</div>
+          <p data-en="Pass with no signature and none of our services. In the drill <b>20 of 20</b> ordinary calls went through the Guard.">Prolaze bez potpisa i bez ijednog našeg servisa. U drillu je <b>20 od 20</b> običnih poziva prošlo kroz Guard.</p>
+        </div>
+        <div class="tile qt r" style="grid-column: span 4; --d: 300">
+          <div class="ic"><i data-i="zap" data-s="42"></i></div>
+          <div class="big" data-en="Large payouts">Velike isplate</div>
+          <p data-en="The screener simulates that exact call and signs it: <b>208 to 277 ms</b> per answer, on a local fork.">Screener simulira baš taj poziv i potpiše ga: <b>208 do 277 ms</b> po odgovoru, na lokalnom forku.</p>
+        </div>
+        <div class="tile l qt r" style="grid-column: span 4; --d: 450">
+          <div class="ic"><i data-i="clock" data-s="42"></i></div>
+          <div class="big" data-en="The largest payouts">Najveće isplate</div>
+          <p data-en="They wait in the contract. The worst case is bounded and tested: with the demo settings the payout arrives <b>within 10 hours</b>, even with our services working against you.">Čekaju u ugovoru. Najgori slučaj je ograničen i testiran: s demo postavkama isplata stigne <b>najkasnije za 10 sati</b>, čak i kad naši servisi rade protiv vas.</p>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 4: will the Guard block ordinary users too?">Pitanje 4: neće li Guard blokirati i obične korisnike?</aside>
+    </section>
+
+    <!-- ============================================================ Q5 · What does it cost? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="The price is gas.<span class='f'>About 24 thousand on an ordinary withdrawal.</span>">Cijena je gas.<span class="f">Oko 24 tisuće na običnoj isplati.</span></h1>
+      <div class="grid">
+        <div class="tile k qt r" style="grid-column: span 4; --d: 150">
+          <div class="ic num" style="font-size: 160px">+24k</div>
+          <div class="big" data-en="Ordinary withdrawal">Obična isplata</div>
+          <p data-en="1 ETH out: 54,048 gas without the Guard, 78,459 with it.">Isplata 1 ETH: 54.048 gasa bez Guarda, 78.459 s Guardom.</p>
+        </div>
+        <div class="tile qt r" style="grid-column: span 4; --d: 300">
+          <div class="ic num" style="font-size: 160px">+69k</div>
+          <div class="big" data-en="Signed withdrawal">Potpisana isplata</div>
+          <p data-en="6 ETH with the screener's signature: 122,652 gas. Only for amounts above the threshold.">6 ETH s potpisom screenera: 122.652 gasa. Samo za iznose iznad praga.</p>
+        </div>
+        <div class="tile l qt r" style="grid-column: span 4; --d: 450">
+          <div class="ic num" style="font-size: 160px">20 KB</div>
+          <div class="big" data-en="Code in the contract">Kod u ugovoru</div>
+          <p data-en="The guarded vault is 20,638 bytes; the EIP-170 limit is 24,576. A contract with a large body of its own may not fit.">Zaštićeni vault ima 20.638 bajtova, a limit EIP-170 je 24.576. Ugovor s puno vlastitog koda možda neće stati.</p>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 5: what does the Guard cost?">Pitanje 5: koliko Guard košta?</aside>
+    </section>
+
+    <!-- ============================================================ Q6 · What do you not solve? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="We never say a contract is secure.<span class='f'>Here is where the limits are.</span>">Nikad ne kažemo da je ugovor siguran.<span class="f">Evo gdje su granice.</span></h1>
+      <div class="grid">
+        <div class="tile qt sm r" style="grid-column: span 3; --d: 150">
+          <div class="ic"><i data-i="key" data-s="42"></i></div>
+          <div class="big" data-en="Keys and infrastructure">Ključevi i infrastruktura</div>
+          <p data-en="Binance, Oct 29: about <b>$6.3B</b>. A breach of infrastructure, not a contract bug. We do not solve that.">Binance, 29. 10.: oko <b>6,3 mlrd $</b>. Proboj infrastrukture, a ne greška u ugovoru. To ne rješavamo.</p>
+        </div>
+        <div class="tile qt sm r" style="grid-column: span 3; --d: 250">
+          <div class="ic"><i data-i="code" data-s="42"></i></div>
+          <div class="big" data-en="Contracts already live">Već deployani ugovori</div>
+          <p data-en="The team adds the Guard to its own contract before deploy. A contract that is already live cannot get it.">Tim sam ugrađuje Guard u svoj ugovor prije deploya. Ugovor koji je već vani ne može ga dobiti.</p>
+        </div>
+        <div class="tile qt sm r" style="grid-column: span 3; --d: 350">
+          <div class="ic"><i data-i="layers" data-s="42"></i></div>
+          <div class="big" data-en="Our reach">Naš doseg</div>
+          <p data-en="Code exploits are <b>59% of incidents</b> but about <b>11.5% of the money</b>. CertiK, first half of 2026.">Exploiti koda su <b>59 % incidenata</b>, ali oko <b>11,5 % novca</b>. CertiK, prva polovica 2026.</p>
+        </div>
+        <div class="tile k qt sm r" style="grid-column: span 3; --d: 450">
+          <div class="ic"><i data-i="zap" data-s="42"></i></div>
+          <div class="big" data-en="The Guard is a prototype">Guard je prototip</div>
+          <p data-en="The drill passed <b>40 of 40</b> steps, on a local chain with demo contracts. It has not run on a public network yet, and the Guard has had no external audit.">Drill je prošao <b>40 od 40</b> koraka, na lokalnom chainu s demo ugovorima. Na javnoj mreži još nije radio, a vanjskog audita Guarda nema.</p>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 6: what does BreachZero not solve?">Pitanje 6: što BreachZero ne rješava?</aside>
+    </section>
+
+    <!-- ============================================================ Q7 · Who is the competition? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="A firewall in the contract is not a new idea.<span class='f'>Our goal: rules for that exact contract.</span>">Firewall u ugovoru nije nova ideja.<span class="f">Naš cilj: pravila za baš taj ugovor.</span></h1>
+      <div class="grid">
+        <div class="tile qt r" style="grid-column: span 4; --d: 150">
+          <div class="ic"><i data-i="shield" data-s="42"></i></div>
+          <div class="big">Forta Firewall</div>
+          <p data-en="The contract asks for Forta's attestation before it runs a transaction; a risky one does not get it and reverts. The risk comes from their model, FORTRESS.">Ugovor prije izvršenja traži Fortinu atestaciju; rizična transakcija je ne dobije i revertira. Rizik ocjenjuje njihov model, FORTRESS.</p>
+        </div>
+        <div class="tile qt r" style="grid-column: span 4; --d: 300">
+          <div class="ic"><i data-i="layers" data-s="42"></i></div>
+          <div class="big">Venn · Immunefi Firewall</div>
+          <p data-en="Modifiers in the contract and policies approved by operators. We found no independently verified case of an in-contract firewall stopping an exploit on mainnet.">Modifikatori u ugovoru i politike koje odobravaju operateri. Nismo pronašli neovisno potvrđen slučaj da je firewall u ugovoru zaustavio exploit na mainnetu.</p>
+        </div>
+        <div class="tile k qt r" style="grid-column: span 4; --d: 450">
+          <div class="ic" id="qMark"></div>
+          <div class="big">BreachZero</div>
+          <p data-en="Caps and invariants set for that exact contract and checked by replaying real exploits against it before deploy. Small transactions need nobody, and none of our roles can move money.">Limiti i invarijante postavljeni za baš taj ugovor i provjereni ponavljanjem stvarnih exploita prije deploya. Male transakcije ne trebaju nikoga, a nijedna naša uloga ne može pomaknuti novac.</p>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 7: who is the competition, and how are you different?">Pitanje 7: tko je konkurencija i po čemu ste drugačiji?</aside>
+    </section>
+
+    <!-- ============================================================ Q8 · Where do the numbers come from? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="Every number has a source.">Svaka brojka ima izvor.</h1>
+      <div class="grid">
+        <div class="tile r" style="grid-column: span 12; --d: 150; padding: 0">
+          <div class="qa-t sources">
+            <div class="hd" data-en="Claim">Tvrdnja</div><div class="hd" data-en="Source">Izvor</div>
+            <div><b data-en="13,637 ETH · €27.1M · 37 exploits">13.637 ETH · 27,1 mil. € · 37 exploita</b></div><div data-en="DefiLlama Hacks, Oct 1 – Nov 27, 2026: code exploits of DeFi protocols with a known cause and loss (no stolen keys, no infrastructure), $29.6M. ETH at the price on the day of each theft (CoinGecko). By DefiLlama's classification without that clean-up: 45 exploits, $34.5M.">DefiLlama Hacks, 1. 10. – 27. 11. 2026.: exploiti koda DeFi protokola s poznatim uzrokom i gubitkom (bez ukradenih ključeva i infrastrukture), 29,6 mil. $. ETH po cijeni na dan svake krađe (CoinGecko). Po DefiLlaminoj klasifikaciji bez tog čišćenja: 45 exploita, 34,5 mil. $.</div>
+            <div><b data-en="Every other day">Svaki drugi dan</b></div><div data-en="Same data: an exploit on 30 of the 58 days.">Isti podaci: exploit na 30 od 58 dana.</div>
+            <div><b data-en="X100 · $4.75M · one transaction">X100 · 4,75 mil. $ · jedna transakcija</b></div><div data-en="DefiLlama, Oct 24, 2026: with a flash loan of about 1.94M USDT the attacker won two of three Senate seats and passed a treasury proposal in the same transaction.">DefiLlama, 24. 10. 2026.: flash loanom od oko 1,94 mil. USDT napadač je osvojio dva od tri mjesta u Senatu i u istoj transakciji izglasao prijedlog nad riznicom.</div>
+            <div><b data-en="+181% on last year (78 → 219)">+181 % u odnosu na lani (78 → 219)</b></div><div data-en="DefiLlama Hacks, Jan 1 – Nov 27 of 2025 and 2026, DefiLlama's own classification for both (code exploits of DeFi protocols, no stolen keys or infrastructure, without our manual clean-up): 78 and 219. Money: $582.6M → $1,006.1M (+73%). The same period in 2021–2024: 79 to 107 a year.">DefiLlama Hacks, 1. 1. – 27. 11. 2025. i 2026., DefiLlamina klasifikacija za obje godine (exploiti koda na DeFi protokolima, bez ukradenih ključeva i infrastrukture, bez našeg ručnog čišćenja): 78 i 219. Novac: 582,6 → 1.006,1 mil. $ (+73 %). Isto razdoblje 2021.–2024.: od 79 do 107 godišnje.</div>
+            <div><b data-en="½ had a public audit">½ s javnim auditom</b></div><div data-en="ack3 and CTU Prague, arXiv preprint 2608.13792 (CryptoSlate, Sep 13, 2026): in the first half of 2026, 68 of 135 incidents hit projects with a public audit. The authors say it is not a measure of how well audits work.">ack3 i ČVUT u Pragu, preprint arXiv 2608.13792 (CryptoSlate, 13. 9. 2026.): u prvoj polovici 2026. 68 od 135 incidenata pogodilo je projekte s javnim auditom. Autori kažu da to nije mjera učinkovitosti audita.</div>
+            <div><b data-en="Agents have learned to hack: 56% of the 2025 attacks · 207 of 405">Agenti su naučili hakirati: 56 % napada iz 2025. · 207 od 405</b></div><div data-en="Anthropic, SCONE-bench, Dec 1, 2025: on vulnerabilities exploited after the models' knowledge cutoff, the share AI agents exploited on their own went from 2% to 55.88% in one year ($5,000 to $4.6M in simulated funds); that value doubled roughly every 1.3 months. 207 of 405: ten models together on contracts already hacked. Anthropic: more than half of the blockchain exploits carried out in 2025 could have been executed autonomously by current AI agents. No hack has yet been publicly confirmed as carried out by an AI agent.">Anthropic, SCONE-bench, 1. 12. 2025.: na ranjivostima iskorištenima nakon granice znanja modela udio koji su AI agenti sami iskoristili porastao je u godinu dana s 2 % na 55,88 % (s 5.000 $ na 4,6 mil. $ simuliranih sredstava); ta se vrijednost udvostručavala otprilike svakih 1,3 mjeseca. 207 od 405: deset modela zajedno, na već hakiranim ugovorima. Anthropic: više od polovice exploita izvedenih 2025. današnji AI agenti mogli su izvesti sami. Nijedan hak još nije javno potvrđen kao djelo AI agenta.</div>
+            <div><b data-en="−200 · −48.9 · −20 ETH against 0 · 20 of 20">−200 · −48,9 · −20 ETH naspram 0 · 20 od 20</b></div><div data-en="Our drill (breachzero firewall drill), Nov 29, 2026: a local Anvil chain, demo contracts with defects left in on purpose, 40 of 40 steps. One run on one machine, not a measure for a real protocol.">Naš drill (breachzero firewall drill), 29. 11. 2026.: lokalni Anvil chain, demo ugovori s namjerno ostavljenim greškama, 40 od 40 koraka. Jedno pokretanje na jednom računalu, ne mjera za stvarni protokol.</div>
+            <div><b data-en="+24k · +69k gas · 20 KB">+24k · +69k gasa · 20 KB</b></div><div data-en="test/firewall/Gas.t.sol: single transactions on two identical vaults, without and with the Guard; not a benchmark. Runtime size from the full build.">test/firewall/Gas.t.sol: pojedinačne transakcije na dva ista vaulta, bez i s Guardom; nije benchmark. Veličina koda iz punog builda.</div>
+            <div><b data-en="59% of incidents · 11.5% of the money">59 % incidenata · 11,5 % novca</b></div><div data-en="CertiK Hack3d, H1 2026: 204 of 344 incidents were code vulnerabilities, $151.6M of $1.316B.">CertiK Hack3d, prva polovica 2026.: 204 od 344 incidenta bile su ranjivosti koda, 151,6 mil. $ od 1,316 mlrd $.</div>
+          </div>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 8: where do the numbers come from?">Pitanje 8: odakle brojke?</aside>
+    </section>
+
+    <!-- ============================================================ Q9 · Does it work? The firewall drill: the same three exploits against two identical vaults, one with the Guard; on the click, ordinary traffic -->
+    <section class="slide ink tw apx" data-enter="twins" data-steps="1">
+      <div class="swap-h r">
+        <h1 class="h1 ha" data-en="Tested in our drill.<span class='f'>Without the Guard, a loss. With it, a revert.</span>">Testirano u našem drillu.<span class="f">Bez Guarda gubitak, s Guardom revert.</span></h1>
+        <h1 class="h1 hb" data-en="Ordinary transactions go through.<span class='f'>All 20 out of 20.</span>">Obične transakcije prolaze.<span class="f">Svih 20 od 20.</span></h1>
+      </div>
+      <div class="tw-t r" style="--d: 150">
+        <div class="tw-hd"></div>
+        <div class="tw-hd" data-en="Without the Guard">Bez Guarda</div>
+        <div class="tw-hd g"><span id="twMark" style="display: inline-flex"></span><span data-en="With the Guard">S Guardom</span></div>
+        <div class="tw-row" data-v="200"><div class="tw-at"><code>reentrancy</code></div><div class="tw-open"><b></b></div><div class="tw-g"><b></b><span class="tw-err">REVERT<small>GuardReentrancy</small></span></div></div>
+        <div class="tw-row" data-v="48.865"><div class="tw-at"><code>flash loan</code></div><div class="tw-open"><b></b></div><div class="tw-g"><b></b><span class="tw-err">REVERT<small>OracleDeviation</small></span></div></div>
+        <div class="tw-row" data-v="20"><div class="tw-at"><code>rebate drain</code></div><div class="tw-open"><b></b></div><div class="tw-g"><b></b><span class="tw-err">REVERT<small>InvariantViolated</small></span></div></div>
+        <div class="tw-row legit" data-v="20"><div class="tw-at" data-en="ordinary transactions">obične transakcije</div><div class="tw-open"><b></b></div><div class="tw-g"><b></b><span class="tw-ok"><i data-i="check" data-s="34" data-w="3"></i></span></div></div>
+      </div>
+      <aside class="note" data-en="Question 9: does it actually work? Our drill on a local chain with demo contracts: the same exploits against two identical vaults. [CLICK] Ordinary traffic.">Pitanje 9: radi li to stvarno? Naš drill na lokalnom chainu s demo ugovorima: isti exploiti na dva ista vaulta. [KLIK] Obične transakcije.</aside>
+    </section>
+
+  </main>
+
+  <div id="hud"></div>
+  <div id="notes"></div>
+  <div id="toast"></div>
+</div>
+
+
+<script>
+(() => {
+  /* ---------------------------------------------------------------- icons (lucide, 24px grid) */
+  const I = {
+    lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    rotate: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+    flask: '<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+    crosshair: '<circle cx="12" cy="12" r="10"/><path d="M22 12h-4"/><path d="M6 12H2"/><path d="M12 6V2"/><path d="M12 22v-4"/>',
+    code: '<path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    server: '<rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/>',
+    cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+    bot: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
+    eyeoff: '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    layers: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>',
+    key: '<path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    tx: '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+    arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  };
+  const icon = (n, s = 20, w = 1.75) =>
+    `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+
+  /* ---------------------------------------------------------------- the mark (web/src/components/Brand.tsx) */
+  const B_PATH = "M 46 36 L 132 36 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 Z";
+  const MARK_PATH = "M 46 36 L 132 36 L 141.38 45.38 L 132.04 58 L 68 58 L 68 76 L 103.72 76 L 46 154 Z M 145.63 49.63 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 L 62.28 142 L 130 142 L 130 124 L 90.6 124 Z";
+  const staticMark = (h, fill = "#e2327e") => `<svg viewBox="34 28 128 144" width="${h * 128 / 144}" height="${h}" aria-hidden="true"><path d="${MARK_PATH}" fill="${fill}"/></svg>`;
+  const animMark = (p, size) => `
+<svg class="bzm" viewBox="0 0 200 200" width="${size}" height="${size}" fill="none" role="img" aria-label="BreachZero" style="overflow:visible">
+  <defs>
+    <clipPath id="${p}b"><rect class="bz-b-reveal" x="40" y="32" width="120" height="136"/></clipPath>
+    <clipPath id="${p}zt"><path d="M 68 58 L 139.44 58 L 126.12 76 L 68 76 Z"/></clipPath>
+    <clipPath id="${p}zd"><path d="M 148.32 36 L 155.72 36 L 138.7 59 L 131.3 59 Z"/><path d="M 117.04 58 L 139.44 58 L 77.28 142 L 54.88 142 Z"/><path d="M 55.62 141 L 63.02 141 L 44.52 166 L 37.12 166 Z"/></clipPath>
+    <clipPath id="${p}zb"><path d="M 68.2 124 L 130 124 L 130 142 L 54.88 142 Z"/></clipPath>
+    <filter id="${p}g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <mask id="${p}m">
+      <rect width="200" height="200" fill="#fff"/>
+      <line class="bz-z-top" x1="68" y1="67" x2="142" y2="67" stroke="#000" stroke-width="22" clip-path="url(#${p}zt)"/>
+      <line class="bz-z-diag" x1="154" y1="34" x2="36" y2="168" stroke="#000" stroke-width="34" clip-path="url(#${p}zd)"/>
+      <line class="bz-z-bot" x1="54" y1="133" x2="132" y2="133" stroke="#000" stroke-width="22" clip-path="url(#${p}zb)"/>
+    </mask>
+  </defs>
+  <g class="bz-group">
+    <g clip-path="url(#${p}b)"><path d="${B_PATH}" fill="#e2327e" mask="url(#${p}m)"/></g>
+    <g filter="url(#${p}g)">
+      <line class="bz-l-top" x1="68" y1="67" x2="136" y2="67" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      <line class="bz-l-diag" x1="151" y1="37" x2="40" y2="165" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <line class="bz-l-bot" x1="58" y1="133" x2="130" y2="133" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>`;
+
+  /* ---------------------------------------------------------------- language (L): Croatian in the markup, English in data-en */
+  const qs = new URLSearchParams(location.search);
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  let lang = qs.get("lang") || store.get("bz3.lang") || "hr";
+  const tr = (hr, en) => (lang === "en" ? en : hr);
+  const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "en" ? "," : ".");
+  const money = (usd) => {
+    if (!usd) return tr("iznos nepoznat", "amount undisclosed");
+    if (usd >= 1e6) { const m = (usd / 1e6).toFixed(2).replace(/0$/, ""); return lang === "en" ? `$${m}M` : `${m.replace(".", ",")} mil. $`; }
+    return lang === "en" ? `$${fmt(usd)}` : `${fmt(usd)} $`;
+  };
+
+  /* ---------------------------------------------------------------- data: DefiLlama Hacks (api.llama.fi/hacks), 1 Oct – 27 Nov 2026
+     Code exploits of DeFi protocols: classification in Protocol Logic, Access Control, Token & Share Accounting, Oracle
+     Manipulation, Governance, Input Validation, Bridge & Cross-Chain; target type "DeFi Protocol"; minus eight entries whose
+     own description does not support a code bug with a loss (a stolen key, an off-chain pricing module, causes not yet known).
+     Key compromises and front-end or infrastructure attacks are left out. ETH is each loss at the average ETH price of its own
+     day (CoinGecko), not at today's price. [day since 1 Oct, name, USD, technique, ETH] */
+  const ETH_SHOWN = 13637, EUR_M = 27.1;   // 37 exploits, $29.6M, 13,637 ETH at the day's price, EUR 27.1M: the slide shows the exact figures
+  const HACKS = [[0,"FlashLoopAdapter",305000,"Improper Access Control",113.2],[0,"NEAR Intents",3800000,"Bridge Logic Flaw",1410.5],[1,"GoldPesa",114900,"Incorrect Share Accounting",42.4],[5,"Set Protocol",21873,"Rounding Error",8.1],[5,"MakerDAO ETH-A Keeper Bot",538000,"Improper Access Control",198.9],[7,"BitBay",14838,"Withdrawal Logic Flaw",5.9],[7,"Ethervista",18600,"Arithmetic Error",7.4],[9,"Papertrade",1280000,"Spot Price Manipulation",512.4],[13,"UNCX Network V2",86000,"Incorrect Share Accounting",34.8],[15,"Affluent",1053000,"Unbacked Mint",431.9],[17,"Coffer",1,"Rounding Error",0.0],[18,"Vara Bridge",12776,"Proof Verifier Bug",5.3],[18,"AlpsCon AI Trade Hub",152809,"Incorrect Share Accounting",63.3],[21,"WAX Multi-Chain Bridge",90500,"Missing Input Validation",37.5],[23,"X100",4750000,"Flashloan Governance Attack",2014.7],[24,"Yapeswap",21900,"Malicious Proposal",9.3],[26,"Fence Finance",1010000,"Incorrect Share Accounting",434.3],[27,"zkLink Nova",783100,"Cross-Chain Message Spoofing",333.0],[30,"Sovryn Lend",914000,"Unknown",406.9],[30,"Troves",666935,"Improper Access Control",296.9],[31,"Sovryn Dex",538749,"Unknown",237.9],[31,"Premia V3",437000,"Withdrawal Logic Flaw",192.9],[35,"TENDRIL",550000,"Swap Logic Flaw",233.3],[38,"ACryptoS",665429,"Missing Input Validation",299.1],[39,"Ankr Bridge",304500,"Cross-Chain Message Spoofing",143.2],[40,"Curve Finance (CowSwapBurner)",38206,"Signature Verification Flaw",18.3],[40,"Arcus Perps",2234391,"Withdrawal Logic Flaw",1071.7],[41,"Rujira AMM Strategies",200000,"Swap Logic Flaw",97.0],[43,"Pennysia",5131,"Arbitrary External Call",2.6],[44,"Kava Lend",3700000,"Arithmetic Error",1976.9],[45,"Chain Games",20000,"Reward Logic Flaw",11.1],[46,"MORE Markets",308000,"Unknown",169.5],[47,"B18 TimeBank",404540,"Unknown",223.4],[48,"K3 Capital",3428800,"Missing Input Validation",1916.4],[52,"Endurance Bridge",1040000,"Unbacked Cross-Chain Mint",613.6],[54,"Biswap V3",51000,"Incorrect Share Accounting",30.2],[56,"SVT",56800,"Swap Logic Flaw",33.5]];
+  const TECH_HR = { "Improper Access Control": "kontrola pristupa", "Bridge Logic Flaw": "greška u logici mosta", "Incorrect Share Accounting": "greška u obračunu udjela", "Rounding Error": "greška zaokruživanja", "Withdrawal Logic Flaw": "greška u isplati", "Arithmetic Error": "aritmetička greška", "Spot Price Manipulation": "manipulacija cijene", "Unbacked Mint": "mint bez pokrića", "Proof Verifier Bug": "greška verifikatora dokaza", "Missing Input Validation": "nema validacije ulaza", "Flashloan Governance Attack": "flash loan napad na upravljanje", "Malicious Proposal": "zlonamjerni prijedlog", "Cross-Chain Message Spoofing": "lažne cross-chain poruke", "Unknown": "tehnika nepoznata", "Swap Logic Flaw": "greška u zamjeni", "Signature Verification Flaw": "greška provjere potpisa", "Arbitrary External Call": "proizvoljni vanjski poziv", "Reward Logic Flaw": "greška u nagradama", "Oracle Misconfiguration": "kriva konfiguracija oraclea", "Unbacked Cross-Chain Mint": "cross-chain mint bez pokrića" };
+  const DAYS = 58, MON_EN = ["Oct", "Nov"];
+  const dayLabel = (d) => { const nov = d >= 31, n = nov ? d - 30 : d + 1; return lang === "en" ? `${MON_EN[+nov]} ${n}` : `${n}. ${nov ? 11 : 10}.`; };
+
+  /* ---------------------------------------------------------------- static content built in JS */
+  document.querySelectorAll(".mark-anim").forEach((el) => (el.innerHTML = animMark(el.dataset.id, +el.dataset.size)));
+  document.getElementById("guardNode").innerHTML = staticMark(90, "#0b0b0c");
+  document.getElementById("qMark").innerHTML = staticMark(44);
+  document.getElementById("twMark").innerHTML = staticMark(34);
+
+  // Competition (research/04 §3): five stages of a contract's life; y = does it, p = partly, n = no. 
+  const CV = {
+    stages: [
+      [["Napad na kod", "Attack the code"], ["prije hakera", "before hackers"]],
+      [["Dokaz", "Proof"], ["rupa stvarno radi", "the hole is real"]],
+      [["Popravak", "Fix"], ["i ponovni napad", "and attack again"]],
+      [["Nadzor", "Monitor"], ["uživo", "live"]],
+      [["Blokada", "Block"], ["prije isplate", "before the payout"]],
+    ],
+    rows: [
+      ["OpenZeppelin", ["Ručni audit", "Manual audit"], "ypppn", [["ručno", "manual"], ["ručno", "manual"], ["djelomično", "partly"]]],
+      ["CertiK", ["Audit + AI", "Audit + AI"], "ynpyn", [["ručno", "manual"]]],
+      ["V12", ["AI auditor", "AI auditor"], "yynnn"],
+      ["Olympix", ["AI auditor", "AI auditor"], "yypnn", [["prijedlozi", "suggestions"]]],
+      ["Hypernative", ["Monitoring", "Monitoring"], "nnnyy"],
+      ["Forta Firewall", ["Firewall", "Firewall"], "nnnyy"],
+      ["BreachZero", ["Pentest + Guard", "Pentest + Guard"], "yyyyy"],
+    ],
+  };
+  const cvT = ([hr, en], tag = "span", cls = "", st = "") => `<${tag}${cls ? ` class="${cls}"` : ""}${st ? ` style="${st}"` : ""} data-en="${en}">${hr}</${tag}>`;
+  let cv = `<div class="cv-h c0" style="grid-column: 1"></div>` +
+    CV.stages.map(([t, sub], c) => `<div class="cv-h" data-hc="${c}" style="grid-column: ${c + 2}">${c === 4 ? cvT(["napad hakera", "hacker attacks"], "small", "hk") : "<small>&nbsp;</small>"}${cvT(t)}${cvT(sub, "em")}</div>`).join("")  +
+    `<div class="cv-hl"></div>`;
+  CV.rows.forEach(([name, cat, k, notes = []], r) => {
+    let pi = 0;
+    const row = r + 2, bz = name === "BreachZero" ? " cv-bz" : "";
+    const dr = bz ? "" : ` data-r="${r}"`;
+    if (!bz) cv += `<i class="cv-r" style="grid-row: ${row}"></i>`;
+    cv += `<div class="cv-nm${bz}"${dr} style="grid-row: ${row}"><b>${bz ? staticMark(36) : ""}${name}</b>${bz ? "" : cvT(cat, "small")}</div>`;
+    [...k].forEach((m, c) => {
+      cv += `<span class="cv-m ${m}${bz}"${dr} style="grid-row: ${row}; grid-column: ${c + 2}; --c: ${c}">${m === "y" ? icon("check", bz ? 26 : 20, 3) : m === "p" ? cvT(notes[pi++] || ["djelomično", "partly"]) : ""}</span>`;
+      if (c < 4 && m !== "n" && k[c + 1] !== "n") cv += `<i class="cv-ln${m === "y" && k[c + 1] === "y" ? "" : " d"}${bz}"${dr} style="grid-row: ${row}; grid-column: ${c + 2} / ${c + 4}; --c: ${c}"></i>`;
+    });
+  });
+  cv += `<div class="cv-dep"><span>deploy</span></div>`;
+  document.getElementById("cv").innerHTML = cv;
+
+  // 2 · the timeline: one square per exploit, stacked on its day; a tooltip on hover names it.
+  (function timeline(el) {
+    const W = 1720, slot = W / DAYS, level = {};
+    let h = `<i class="tl-base"></i><i class="tl-tick" style="left:0"></i><i class="tl-tick" style="left:${(31 * slot).toFixed(1)}px"></i>` +
+      `<span class="tl-mo" style="left:0" data-en="October">Listopad</span><span class="tl-mo" style="left:${(31 * slot).toFixed(1)}px" data-en="November">Studeni</span>`;
+    HACKS.forEach(([d], i) => {
+      const lv = level[d] = (level[d] || 0) + 1;
+      h += `<i class="tl-sq" data-i2="${i}" style="left:${(d * slot + (slot - 22) / 2).toFixed(1)}px;bottom:${12 + (lv - 1) * 28}px"></i>`;
+    });
+    el.innerHTML = h + `<div class="tl-tip"></div>`;
+    const tip = el.querySelector(".tl-tip");
+    el.addEventListener("mouseover", (e) => {
+      const sq = e.target.closest(".tl-sq");
+      if (!sq) return tip.classList.remove("on");
+      const [day, name, usd, tech] = HACKS[+sq.dataset.i2];
+      tip.innerHTML = `<b>${name}</b><span>${dayLabel(day)} · ${tr(TECH_HR[tech] || tech, tech.toLowerCase())} · ${money(usd)}</span>`;
+      tip.style.left = Math.min(W - tip.offsetWidth, Math.max(0, parseFloat(sq.style.left) - 20)) + "px";
+      tip.style.bottom = parseFloat(sq.style.bottom) + 34 + "px";
+      tip.classList.add("on");
+    });
+    el.addEventListener("mouseleave", () => tip.classList.remove("on"));
+  })(document.getElementById("tl"));
+
+
+  lang = qs.get("lang") || store.get("bz3.lang") || "hr";
+
+  document.querySelectorAll("i[data-i]").forEach((el) => {
+    const span = document.createElement("span");
+    span.style.display = "inline-flex";
+    span.innerHTML = icon(el.dataset.i, +(el.dataset.s || 20), +(el.dataset.w || 1.75));
+    el.replaceWith(span);
+  });
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-en]").forEach((el) => {
+      if (el.dataset.hr === undefined) el.dataset.hr = el.innerHTML;
+      el.innerHTML = lang === "en" ? el.dataset.en : el.dataset.hr;
+    });
+  }
+  applyLang();
+
+  const all = [...document.querySelectorAll(".slide")];
+  let optOn = (qs.get("community") ?? store.get("bz3.opt") ?? "0") === "1";
+  let slides = [];
+  const rebuild = () => (slides = all.filter((s) => !s.hasAttribute("data-optional") || optOn));
+  rebuild();
+
+  /* ---------------------------------------------------------------- per-slide behaviour */
+  function countUp(el) {
+    const target = +el.dataset.count, t1 = performance.now(), dur = 1300;
+    cancelAnimationFrame(el._raf);
+    const f = (t) => {
+      const p = Math.min(1, (t - t1) / dur);
+      el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) el._raf = requestAnimationFrame(f);
+    };
+    el.textContent = fmt(0);
+    el._raf = requestAnimationFrame(f);
+  }
+
+  const strip = () => `<span class="dg"><span class="strip">${Array.from({ length: 10 }, (_, d) => `<b>${d}</b>`).join("")}</span></span>`;
+  document.querySelectorAll(".odo").forEach((el) => {
+    el.innerHTML = el.classList.contains("z-odo") ? strip() : `<span class="sym">+</span>${strip()}${strip()}<span class="sym">:</span>${strip()}${strip()}`;
+  });
+  function setOdo(el, sec) {
+    sec = Math.max(0, Math.round(sec));
+    const m = Math.floor(sec / 60), x = sec % 60;
+    [Math.floor(m / 10), m % 10, Math.floor(x / 10), x % 10].forEach((d, i) => (el.querySelectorAll(".strip")[i].style.transform = `translateY(${-d * 10}%)`));
+  }
+
+  // ENTER[name](slide) runs when its slide opens and returns a stop function; STEP[name](slide, step, entered) runs on every step.
+  const ENTER = {
+    // 10 · demo: the video waits at its first frame; leaving the slide stops it
+    demo(s) {
+      const v = s.querySelector(".demo-vid");
+      return () => { v.pause(); v.currentTime = 0; };
+    },
+    // 13 · competition: stepped like the CSS (--t0 500ms, --dw 750ms, --tr 280ms): on each stage its header stays lit, the others dim, and competitors with nothing there go grey; at the end headers come back and every competitor stays muted.
+    compete(s) {
+      const T0 = 500, DW = 750, STEP = DW + 280, END = T0 + 4 * STEP + DW, timers = [];
+      const heads = [...s.querySelectorAll(".cv-h")];
+      const focus = (c) => heads.forEach((h) => h.classList.toggle("dim", c >= 0 && h.dataset.hc !== String(c)));
+      for (let c = 0; c < 5; c++) timers.push(setTimeout(() => focus(c), T0 + c * STEP));
+      timers.push(setTimeout(() => focus(-1), END));
+      const els = (r) => s.querySelectorAll(`.cv [data-r="${r}"]`);
+      const set = (r, cls) => els(r).forEach((e) => { e.classList.remove("idle", "done"); if (cls) e.classList.add(cls); });
+      CV.rows.forEach(([, , k], r) => {
+        if (CV.rows[r][0] === "BreachZero") return;
+        set(r, "");
+        for (let c = 0; c < 5; c++) timers.push(setTimeout(() => set(r, k[c] === "n" ? "idle" : ""), T0 + c * STEP));
+        timers.push(setTimeout(() => set(r, "done"), END));
+      });
+      return () => { timers.forEach(clearTimeout); focus(-1); CV.rows.forEach((_, r) => set(r, "")); };
+    },
+    // 3 · step 0 is the dates alone; step 1 runs the counter (squares land in date order, each adds its value in ETH); step 2 is the same sum in euros.
+    hook(s) {
+      const sq = [...s.querySelectorAll(".tl-sq")], num = s.querySelector("#ethNum"), eur = s.querySelector("#eurNum"), timers = [];
+      let started = false, eurOn = false, raf = 0;
+      const clear = () => { timers.forEach(clearTimeout); timers.length = 0; cancelAnimationFrame(raf); };
+      const eurText = (v) => (lang === "en" ? v.toFixed(1) : v.toFixed(1).replace(".", ","));
+      s._hook = {
+        reset() { clear(); started = false; eurOn = false; s.classList.remove("done"); sq.forEach((x) => x.classList.remove("on")); num.textContent = fmt(ETH_SHOWN); },
+        run(instant) {
+          if (started) return;
+          started = true;
+          if (instant) { sq.forEach((x) => x.classList.add("on")); num.textContent = fmt(ETH_SHOWN); s.classList.add("done"); return; }
+          // the number is shown as is from the start; only the squares land in date order
+          HACKS.forEach((h, i) => timers.push(setTimeout(() => sq[i].classList.add("on"), 600 + i * 28)));
+          timers.push(setTimeout(() => s.classList.add("done"), 600 + HACKS.length * 28 + 150));
+        },
+        eur(on, instant) {
+          if (on === eurOn) return;
+          eurOn = on;
+          cancelAnimationFrame(raf);
+          if (!on) return;
+          eur.textContent = eurText(EUR_M);
+        },
+      };
+      s._hook.reset();
+      return clear;
+    },
+    // 2 · one block, twelve seconds: the clock runs once, the five steps of the attack light up along the track.
+    flash(s) {
+      const odo = s.querySelector(".odo"), seg = s.querySelector(".seg"), st = [...s.querySelectorAll(".st")], mk = [...s.querySelectorAll(".mk")];
+      const show = (i) => st.forEach((el, k) => el.classList.toggle("on", k === i));
+      const clock = s.querySelector(".bigclock"), jp = s.querySelector(".st.loot"), jpSum = s.querySelector(".jp-sum");
+      const timers = [];
+      let raf = 0;
+      clock.classList.remove("gone");
+      jpSum.textContent = "0,00";
+      const stolen = s.querySelector(".stolen");
+      stolen.classList.remove("pump");
+      s.querySelector(".confetti")?.remove();
+      // jackpot (the moment the clock hits +00:12): the clock gives way to "Ukradeno." which pumps while confetti, coins and $ rain over the slide
+      const jackpot = () => {
+        clock.classList.add("gone");
+        show(6);
+        timers.push(setTimeout(() => { stolen.classList.remove("pump"); void stolen.offsetWidth; stolen.classList.add("pump"); }, 280));
+        const t1 = performance.now();
+        const g = (t) => { const p = Math.min(1, (t - t1) / 1100); jpSum.textContent = (4.75 * (1 - Math.pow(1 - p, 3))).toFixed(2).replace(".", ","); if (p < 1) raf = requestAnimationFrame(g); };
+        raf = requestAnimationFrame(g);
+        const layer = document.createElement("div");
+        layer.className = "confetti"; s.appendChild(layer);
+        const W = s.clientWidth, H = s.clientHeight, COL = ["#e5383b", "#e5383b", "#e2327e", "#0b0b0c", "#f2b705", "#ffffff"];
+        const piece = (x0, y0, ang, spd, delay) => {
+          const r = Math.random(), el = document.createElement(r < 0.18 ? "b" : "i");
+          if (r < 0.18) { el.textContent = "$"; el.style.fontSize = 34 + Math.random() * 30 + "px"; el.style.color = Math.random() < 0.7 ? "#e5383b" : "#0b0b0c"; }
+          else if (r < 0.38) { el.className = "coin"; const d = 18 + Math.random() * 14; el.style.width = el.style.height = d + "px"; el.style.background = "#f2b705"; el.style.boxShadow = "inset 0 0 0 4px #d99a00"; }
+          else { el.style.width = 10 + Math.random() * 10 + "px"; el.style.height = 16 + Math.random() * 14 + "px"; el.style.background = COL[(Math.random() * COL.length) | 0]; }
+          layer.appendChild(el);
+          const vx = Math.cos(ang) * spd, vy = Math.sin(ang) * spd, T = 2.2 + Math.random() * 0.9, G = 1500, spin = (Math.random() - 0.5) * 1440, frames = [];
+          for (let k = 0; k <= 12; k++) {
+            const t = (k / 12) * T, x = x0 + vx * t * (1 - t / (T * 2.2)), y = y0 + vy * t + 0.5 * G * t * t;
+            frames.push({ transform: `translate(${x}px, ${y}px) rotate(${spin * t * (r < 0.18 ? 0.25 : 1)}deg)${r < 0.18 ? "" : ` rotateX(${t * 720}deg)`}`, opacity: k > 9 ? 0 : 1 });
+          }
+          el.animate(frames, { duration: T * 1000, delay, easing: "linear", fill: "both" }).onfinish = () => el.remove();
+        };
+        // two cannons from the bottom corners
+        for (let i = 0; i < 70; i++) {
+          piece(-20, H * 0.9, -Math.PI * (0.22 + Math.random() * 0.16), 1100 + Math.random() * 700, Math.random() * 180);
+          piece(W + 20, H * 0.9, -Math.PI * (0.62 + Math.random() * 0.16), 1100 + Math.random() * 700, Math.random() * 180);
+        }
+        // a burst out of the word
+        const sr = stolen.getBoundingClientRect(), lr = s.getBoundingClientRect(), cx = sr.left - lr.left + sr.width / 2, cy = sr.top - lr.top + sr.height / 2;
+        for (let i = 0; i < 50; i++) piece(cx + (Math.random() - 0.5) * sr.width * 0.8, cy, -Math.PI / 2 + (Math.random() - 0.5) * 2.6, 500 + Math.random() * 700, 60 + Math.random() * 120);
+        timers.push(setTimeout(() => layer.remove(), 4000));
+      };
+      odo.querySelectorAll(".strip").forEach((x) => (x.style.transition = "none"));
+      setOdo(odo, 0);
+      requestAnimationFrame(() => odo.querySelectorAll(".strip").forEach((x) => (x.style.transition = "")));
+      seg.style.transform = "scaleX(0)";
+      mk.forEach((m) => m.classList.remove("on"));
+      show(-1);
+      odo.classList.add("hot");
+      odo.classList.remove("beat");
+      const BEAT_LEAD = 150;   // ms the clock beat leads its marker on the track
+      let beatLead = s._beatLead ?? BEAT_LEAD;   // productx:tune (s._beatLead keeps the slider value across replays; bake back to BEAT_LEAD)
+      const untune = window.__productx?.tune?.("p2-beat", "Clock beat", { lead: { type: "number", value: beatLead, min: -200, max: 500, step: 10, unit: "ms" } }, (v) => { if (v.lead !== undefined) beatLead = s._beatLead = v.lead; }, () => { location.hash = "#1"; setTimeout(() => (location.hash = "#2"), 50); });   // productx:tune
+      timers.push(setTimeout(() => {
+        const t0 = performance.now(), dur = 6500;
+        let prev = 0;
+        const f = (t) => {
+          const p = Math.min(1, (t - t0) / dur), k = Math.min(4, Math.floor(p * 4 + 0.001));
+          // the beat fires a touch ahead of the marker so the two land together
+          const kb = Math.min(4, Math.floor((p + beatLead / dur) * 4 + 0.001));
+          setOdo(odo, 12 * p);
+          if (kb !== prev && kb <= 3) { odo.classList.remove("beat"); void odo.offsetWidth; odo.classList.add("beat"); }
+          prev = kb;
+          seg.style.transform = `scaleX(${p})`;
+          show(k);
+          mk.forEach((m, i) => m.classList.toggle("on", i <= k));
+          if (p < 1) raf = requestAnimationFrame(f);
+          else jackpot();
+        };
+        raf = requestAnimationFrame(f);
+      }, 1200));
+      return () => { timers.forEach(clearTimeout); cancelAnimationFrame(raf); untune?.(); };   // productx:tune (untune)
+    },
+    // 7, 8 · a stream along one lane, drawn on a canvas: on the web lane HTTP requests, on the chain lane contract calls, each a chip with its text.
+    // A bad one carries the reason it is refused with. On the web slide it bounces off Cloudflare with that reason (403, 429). On the chain slide it
+    // reaches the contract and drains it until the Guard drops in (step 1); then it bounces off the Guard with the revert the guard contract gives,
+    // and the Guard's shockwave clears what had already got past. All chips move at one speed, so they never overlap.
+    lanes(s) {
+      const el = s.querySelector(".lane"), chain = el.classList.contains("b"), cv = el.querySelector("canvas"), H = el.offsetHeight || 760, DPR = 2;
+      const X0 = 210, XM = 860, XT = 1510, X2 = 1424, RM = 92, cy = H / 2, V = 430, RED = "#e5383b", LIME = "#e2327e";
+      const FONT = '600 21px "JetBrains", ui-monospace, monospace';
+      const GOOD = chain ? ["deposit()", "swap()", "transfer()", "withdraw(1 ETH)", "claim()"] : ["GET /", "GET /shop", "POST /cart", "GET /logo.png", "POST /login"];
+      const BAD = chain
+        ? [{ t: "withdraw() ↺", why: "GuardReentrancy" }, { t: "flashLoan() -> swap()", why: "OracleDeviation" }, { t: "withdraw(900 ETH)", why: "WindowOutflowCapExceeded" }]
+        : [{ t: "' OR 1=1 --", why: "403 · SQL injection" }, { t: "<script>", why: "403 · XSS" }, { t: "GET /login", why: "429 · Too Many Requests", n: 5 }];
+      const SKIN = { good: chain ? ["#222429", "#3a3d43", "#c9ccd1"] : ["#f4f5f6", "#c8ccd3", "#2e3136"], bad: [RED, RED, "#fff"] };
+      cv.width = 1720 * DPR; cv.height = H * DPR;
+      const ctx = cv.getContext("2d");
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const tgt = s.querySelector(".node.tg"), tvlEl = s.querySelector("#tvl");
+      let parts = [], fx = [], queue = [], badK = 0, wait = 0, tagAt = -9, tvl = 1240, raf = 0, last = performance.now(), t = 0, guardAt = -1;
+      if (chain) { tvlEl.textContent = fmt(tvl) + " ETH"; tvlEl.classList.remove("hurt"); tgt.classList.remove("hurt", "shake"); }
+      const wOf = (text) => { ctx.font = FONT; return Math.ceil(ctx.measureText(text).width) + 40; };
+      // about one in three is bad, and the bad ones take turns so every kind shows; a flood comes as a tight run of the same request
+      const spawn = () => {
+        if (!queue.length) {
+          if (Math.random() < 0.32) { const b = BAD[badK++ % BAD.length]; for (let k = 0; k < (b.n || 1); k++) queue.push({ t: b.t, why: b.why, bad: true, tight: !!b.n }); }
+          else queue.push({ t: GOOD[(Math.random() * GOOD.length) | 0], bad: false });
+        }
+        const q = queue.shift(), w = wOf(q.t);
+        parts.push({ x: X0, y: cy, w, t: q.t, why: q.why, bad: q.bad, ph: Math.random() * 6.28 });
+        wait = (w + (queue.length && queue[0].tight ? 14 : 50 + Math.random() * 130)) / V;
+      };
+      const sparks = (x, y, color, n, dir) => { for (let i = 0; i < n; i++) { const a = dir + (Math.random() - 0.5) * 2.4, v = 180 + Math.random() * 380; fx.push({ k: "s", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, life: 0.4 + Math.random() * 0.4, color }); } };
+      const ring = (x, color, r0, r1, life, w) => fx.push({ k: "r", x, y: cy, color, r0, r1, t: 0, life, w });
+      const label = (x, y, text, bg, fg) => fx.push({ k: "t", x, y, text, bg, fg, t: 0, life: 1.1 });
+      const ghost = (p, x) => fx.push({ k: "g", x, y: p.y, w: p.w, text: p.t, t: 0, life: 0.35 });   // a refused chip recoils and fades
+      // The simulation advances in fixed steps of at most 1/60 s, so it keeps real time when frames are slow.
+      function update(dt) {
+        t += dt;
+        const guard = chain && s.classList.contains("st1"), shield = !chain || guard;
+        if (guard && guardAt < 0) { guardAt = t; ring(XM, LIME, 90, 900, 0.7, 6); }
+        if (!guard) guardAt = -1;
+        wait -= dt;
+        if (wait <= 0) spawn();
+        parts = parts.filter((p) => {
+          p.x += V * dt;
+          p.y = cy + Math.sin(p.ph + p.x * 0.008) * 6;
+          const edge = XM - RM - 8;
+          if (p.bad && shield && p.x >= edge && p.x - p.w < XM - RM) {
+            ghost(p, edge);
+            sparks(edge, p.y, RED, 16, Math.PI);
+            ring(XM, chain ? LIME : "#f38020", RM, RM + 46, 0.45, 4);
+            if (t - tagAt > 0.9) { label(XM, cy - 150, chain ? "REVERT · " + p.why : p.why, RED, "#fff"); tagAt = t; }
+            return false;
+          }
+          if (p.bad && guard && p.x - p.w >= XM - RM && p.x - XM < (t - guardAt) * 1500) { sparks(p.x - p.w / 2, p.y, LIME, 12, 0); return false; }
+          if (p.x < X2) return true;
+          if (p.bad) {
+            sparks(X2, p.y, RED, 20, Math.PI);
+            ring(XT, RED, 88, 170, 0.5, 5);
+            const loss = Math.round(tvl * 0.12);
+            tvl -= loss;
+            tvlEl.textContent = fmt(tvl) + " ETH";
+            tvlEl.classList.add("hurt"); tgt.classList.add("hurt");
+            tgt.classList.remove("shake"); void tgt.offsetWidth; tgt.classList.add("shake");
+            label(XT, cy - 128, "−" + fmt(loss) + " ETH", null, RED);
+            return false;
+          }
+          return p.x - p.w < XT;   // an ordinary one slides in under the target node (drawing is clipped at its centre)
+        });
+        fx = fx.filter((f) => {
+          f.t += dt;
+          if (f.k === "s") { f.x += f.vx * dt; f.y += f.vy * dt; const d = Math.pow(0.012, dt); f.vx *= d; f.vy *= d; }
+          return f.t < f.life;
+        });
+      }
+      const box = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); };
+      const chip = (x, y, w, text, bad, a) => {
+        const [bg, bd, fg] = bad ? SKIN.bad : SKIN.good;
+        ctx.globalAlpha = a;
+        if (bad) { ctx.shadowColor = "rgba(229,56,59,0.45)"; ctx.shadowBlur = 18; }
+        box(x - w, y - 22, w, 44, 12); ctx.fillStyle = bg; ctx.fill();
+        ctx.shadowBlur = 0; ctx.shadowColor = "transparent";
+        if (!bad) { ctx.strokeStyle = bd; ctx.lineWidth = 1.5; ctx.stroke(); }
+        ctx.font = FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = fg;
+        ctx.fillText(text, x - w / 2, y + 1);
+        ctx.globalAlpha = 1;
+      };
+      function draw() {
+        ctx.clearRect(0, 0, 1720, H);
+        // chips come out from under the source node and go in under the target node: clip to the stretch between their centres
+        ctx.save(); ctx.beginPath(); ctx.rect(X0, 0, XT - X0, H); ctx.clip();
+        parts.forEach((p) => chip(p.x, p.y, p.w, p.t, p.bad, 1));
+        fx.forEach((f) => { if (f.k === "g") { const q = f.t / f.life; chip(f.x - 46 * (1 - Math.pow(1 - q, 2)), f.y, f.w, f.text, true, 1 - q); } });
+        ctx.restore();
+        fx.forEach((f) => {
+          const q = f.t / f.life;
+          if (f.k === "s") {
+            ctx.globalAlpha = 1 - q; ctx.fillStyle = f.color;
+            ctx.beginPath(); ctx.arc(f.x, f.y, 5 * (1 - q * 0.6), 0, 6.3); ctx.fill();
+          } else if (f.k === "r") {
+            ctx.globalAlpha = (1 - q) * 0.9; ctx.strokeStyle = f.color; ctx.lineWidth = f.w;
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r0 + (f.r1 - f.r0) * (1 - Math.pow(1 - q, 3)), 0, 6.3); ctx.stroke();
+          } else if (f.k === "t") {
+            const yy = f.y - q * 30;
+            ctx.globalAlpha = q < 0.12 ? q / 0.12 : q > 0.7 ? (1 - q) / 0.3 : 1;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            if (f.bg) {
+              ctx.font = '700 24px "JetBrains", ui-monospace, monospace';
+              const w = ctx.measureText(f.text).width + 38;
+              ctx.fillStyle = f.bg;
+              box(f.x - w / 2, yy - 26, w, 52, 12); ctx.fill();
+              ctx.fillStyle = f.fg; ctx.fillText(f.text, f.x, yy + 1);
+            } else {
+              ctx.font = '700 46px "Bricolage", sans-serif';
+              ctx.fillStyle = f.fg; ctx.fillText(f.text, f.x, yy);
+            }
+          }
+          ctx.globalAlpha = 1;
+        });
+      }
+      function frame(now) {
+        let acc = Math.min(0.5, (now - last) / 1000);
+        last = now;
+        while (acc > 0) { const dt = Math.min(1 / 60, acc); update(dt); acc -= dt; }
+        draw();
+        raf = requestAnimationFrame(frame);
+      }
+      // start with the lane already moving: one second of traffic, which is not far enough to reach the middle node
+      for (let i = 0; i < 60; i++) update(1 / 60);
+      draw();
+      raf = requestAnimationFrame(frame);
+      return () => cancelAnimationFrame(raf);
+    },
+    // 10 · the drill: three exploits against two identical vaults, one with the Guard. Row by row: the attack comes in, the open twin's balance runs
+    // down (red, shake), the guarded twin stays at 0 and stamps the revert the guard gave. Step 1 adds ordinary traffic: 20 of 20 on both.
+    twins(s) {
+      const rows = [...s.querySelectorAll(".tw-row")], timers = [], rafs = [];
+      const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+      const stop = () => { timers.forEach(clearTimeout); timers.length = 0; rafs.forEach(cancelAnimationFrame); rafs.length = 0; };
+      const dec = (v, d) => (lang === "en" ? v.toFixed(d) : v.toFixed(d).replace(".", ","));
+      // p runs 0 → 1 towards the row's value: the loss of the open twin, or the count of ordinary calls mined
+      const show = (r, p) => {
+        const v = +r.dataset.v;
+        if (r.classList.contains("legit")) { const n = `${Math.round(v * p)} / ${v}`; r.querySelectorAll("b").forEach((b) => (b.textContent = n)); return; }
+        r.querySelector(".tw-open b").textContent = (p > 0 ? "−" : "") + dec(v * p, p >= 1 && v % 1 ? 1 : 0) + " ETH";
+        r.querySelector(".tw-g b").textContent = "0 ETH";
+      };
+      const run = (r, instant) => {
+        r.classList.add("on");
+        if (instant) { r.classList.add("hit"); return show(r, 1); }
+        at(380, () => {
+          r.classList.add("hit");
+          const t1 = performance.now();
+          const f = (now) => { const p = Math.min(1, (now - t1) / 750); show(r, 1 - Math.pow(1 - p, 3)); if (p < 1) rafs.push(requestAnimationFrame(f)); };
+          rafs.push(requestAnimationFrame(f));
+        });
+      };
+      const reset = (r) => { r.classList.remove("on", "hit"); show(r, 0); };
+      s._tw = {
+        attacks() { stop(); rows.forEach(reset); rows.slice(0, 3).forEach((r, i) => at(1000 + i * 2300, () => run(r))); },
+        legit(instant) { stop(); rows.slice(0, 3).forEach((r) => run(r, true)); reset(rows[3]); run(rows[3], instant); },
+      };
+      rows.forEach(reset);
+      return stop;
+    },
+    // 11 · team: all photos rise in colour, then Antonija and Blaž grey out a beat later so Oliver has the focus. STEP.team moves it on each click.
+    team(s) {
+      s.classList.add("snap");
+      s.querySelectorAll(".person").forEach((p) => p.classList.remove("off"));
+      void s.offsetWidth;
+      s.classList.remove("snap");
+      s._intro = true;
+    },
+    // 7 · the turn: when "Sad kreće belaj." lands, one crack runs from the text up and down through the middle of the screen.
+    // Seeded, so it is the same crack on every run. The line and the crack are drawn twice, each clipped to its side of the crack, so EXIT.crack can split them.
+    crack(s) {
+      clearTimeout(s._splitT);
+      s.classList.remove("splitting");
+      s.querySelector(".split")?.remove();
+      const src = s.querySelector(".tr-q");
+      src.classList.add("src");
+
+      let seed = 11;
+      const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const pts = [];   // the crack, top edge to bottom edge, wandering round the centre line
+      let x = 960 + (rnd() - 0.5) * 40, y = -70;
+      while (y < 1150) { pts.push([x, y]); y += 18 + rnd() * 34; x += (rnd() - 0.5) * 46; x = 960 + (x - 960) * 0.8; }
+      pts.push([x, 1150]);
+
+      // it starts where it crosses the line of text and runs both ways fast; thin branches follow, slower, away from the text
+      const T0 = 1.4, FAST = 2400, SLOW = 700;
+      const mid = pts.reduce((b, p, i) => (Math.abs(p[1] - 540) < Math.abs(pts[b][1] - 540) ? i : b), 0);
+      const dist = [0];
+      for (let i = 1; i < pts.length; i++) dist.push(dist[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      const segs = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const up = i < mid, from = pts[up ? i + 1 : i], to = pts[up ? i : i + 1];
+        const d = Math.abs(dist[up ? i + 1 : i] - dist[mid]), t = Math.min(1, d / 620);
+        segs.push({ x: from[0], y: from[1], nx: to[0], ny: to[1], w: 2.2 - 1.1 * t, o: 0.9 - 0.3 * t, at: T0 + d / FAST, dur: (dist[i + 1] - dist[i]) / FAST });
+      }
+      for (let n = 0; n < 7; n++) {
+        const i = 2 + Math.floor(rnd() * (pts.length - 4)), side = rnd() < 0.5 ? -1 : 1, dl = 0.35 + rnd() * 0.5, L = 30 + rnd() * 90;
+        if (Math.abs(pts[i][1] - 540) < 150) continue;
+        const up = i < mid;
+        let [bx, by] = pts[i], ang = side > 0 ? (up ? -dl : dl) : (up ? Math.PI + dl : Math.PI - dl), run = 0;
+        const t0 = T0 + Math.abs(dist[i] - dist[mid]) / FAST + 0.05;
+        while (run < L) {
+          const st = 10 + rnd() * 16;
+          ang += (rnd() - 0.5) * 0.6;
+          const nx = bx + Math.cos(ang) * st, ny = by + Math.sin(ang) * st;
+          segs.push({ x: bx, y: by, nx, ny, w: 0.9 * (1 - (0.5 * run) / L), o: 0.55 * (1 - (0.4 * run) / L), at: t0 + run / SLOW, dur: st / SLOW });
+          bx = nx; by = ny; run += st;
+        }
+      }
+
+      const line = (g, w, o) => `<line x1="${g.x.toFixed(1)}" y1="${g.y.toFixed(1)}" x2="${g.nx.toFixed(1)}" y2="${g.ny.toFixed(1)}" pathLength="1" stroke-width="${w.toFixed(2)}" stroke-opacity="${o.toFixed(3)}" style="animation-delay:${g.at.toFixed(3)}s;animation-duration:${Math.max(0.004, g.dur).toFixed(3)}s"/>`;
+      const svg = `<svg class="crack" viewBox="0 0 1920 1080"><g>${segs.map((g) => line(g, g.w * 4, g.o * 0.08)).join("")}</g><g>${segs.map((g) => line(g, g.w, g.o)).join("")}</g></svg>`;
+      const edge = pts.map((p) => `${(p[0] + 60).toFixed(1)}px ${(p[1] + 60).toFixed(1)}px`).join(", ");   // pane coordinates: the pane bleeds 60px
+      const clip = { l: `polygon(0px 0px, ${edge}, 0px 1200px)`, r: `polygon(2040px 0px, ${edge}, 2040px 1200px)` };
+      const split = document.createElement("div");
+      split.className = "split";
+      for (const side of ["l", "r"]) {
+        const half = document.createElement("div"), pane = document.createElement("div"), q = src.cloneNode(true);
+        half.className = "half half-" + side;
+        pane.className = "pane";
+        pane.style.clipPath = clip[side];
+        q.classList.remove("src");
+        pane.append(q);
+        pane.insertAdjacentHTML("beforeend", svg);
+        half.append(pane);
+        split.append(half);
+      }
+      s.append(split);
+    },
+  };
+  // run when the click leaves a slide forwards, right after the next slide is shown
+  const EXIT = {
+    // 7 → 8: the screen splits along the crack and the two halves fall apart over the next slide
+    crack(s) {
+      if (!s.querySelector(".split")) return;
+      s.classList.add("splitting");
+      clearTimeout(s._splitT);
+      s._splitT = setTimeout(() => { s.style.transition = "none"; s.classList.remove("splitting"); void s.offsetWidth; s.style.transition = ""; }, 1000);
+    },
+  };
+  const STEP = {
+    // the click plays the demo from the start (the click is the gesture that allows sound); back to step 0 stops it
+    demo(s, step) {
+      const v = s.querySelector(".demo-vid");
+      if (step >= 1) { v.currentTime = 0; v.muted = false; v.play().catch(() => { v.muted = true; v.play(); }); }
+      else { v.pause(); v.currentTime = 0; }
+    },
+    hook(s, step, entered) { const h = s._hook; if (step === 0) h.reset(); else h.run(entered); h.eur(step >= 2, entered); },
+    twins(s, step, entered) { step === 0 ? s._tw.attacks() : s._tw.legit(entered); },
+    team(s, step, entered) {
+      const people = s.querySelectorAll(".person");
+      s.classList.toggle("snap", entered);
+      s.classList.toggle("intro", !!s._intro && step === 0);
+      s._intro = false;
+      people.forEach((p, i) => p.classList.toggle("off", i !== step));
+    },
+  };
+  let stopEnter = null;
+
+  /* ---------------------------------------------------------------- navigation */
+  let cur = 0, step = 0, t0 = null;
+  const maxStep = (i) => +(slides[i].dataset.steps || 0);
+
+  function render(slideChanged) {
+    const s = slides[cur];
+    all.forEach((o) => o.classList.toggle("active", o === s));
+    for (let n = 1; n <= 3; n++) s.classList.toggle("st" + n, step >= n);
+    s.querySelectorAll("[data-step]").forEach((el) => el.classList.toggle("shown", +el.dataset.step <= step));
+
+    if (slideChanged) {
+      all.forEach((o) => {
+        if (o === s) return;
+        for (let n = 1; n <= 3; n++) o.classList.remove("st" + n);
+        o.querySelectorAll("[data-count]").forEach((el) => (el._done = false));
+      });
+      if (stopEnter) { stopEnter(); stopEnter = null; }
+      if (ENTER[s.dataset.enter]) stopEnter = ENTER[s.dataset.enter](s);
+      history.replaceState(null, "", location.pathname + location.search + "#" + (cur + 1));
+      if (cur === 0) t0 = null; else if (t0 === null && !s.classList.contains("apx")) t0 = performance.now();
+    }
+    if (STEP[s.dataset.enter]) STEP[s.dataset.enter](s, step, slideChanged && step > 0);
+    s.querySelectorAll("[data-count]").forEach((el) => {
+      const host = el.closest("[data-step]");
+      if ((!host || host.matches(".shown")) && !el._done) { el._done = true; countUp(el); }
+    });
+    showNotes();
+    tick();
+  }
+
+  function go(i, st = 0) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    const changed = slides[i] !== document.querySelector(".slide.active");
+    cur = i; step = Math.max(0, Math.min(maxStep(i), st));
+    render(changed);
+  }
+  const next = () => {
+    if (step < maxStep(cur)) { step++; render(false); return; }
+    if (cur >= slides.length - 1) return;
+    const s = slides[cur];
+    go(cur + 1, 0);
+    if (EXIT[s.dataset.enter]) EXIT[s.dataset.enter](s);
+  };
+  const prev = () => { if (step > 0) { step--; render(false); } else if (cur > 0) go(cur - 1, maxStep(cur - 1)); };
+
+  /* ---------------------------------------------------------------- rehearsal aids: T timer, N notes, L language, Q or 1 to 7 questions */
+  const hud = document.getElementById("hud"), notes = document.getElementById("notes"), toastEl = document.getElementById("toast");
+  const mmss = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+  function tick() {
+    if (!document.body.classList.contains("hud")) return;
+    const main = slides.filter((s) => !s.classList.contains("apx"));
+    const total = main.reduce((a, s) => a + +(s.dataset.t || 0), 0);
+    const idx = main.indexOf(slides[cur]);
+    const plan = idx < 0 ? total : main.slice(0, idx + 1).reduce((a, s) => a + +(s.dataset.t || 0), 0);
+    const el = t0 === null ? 0 : (performance.now() - t0) / 1000;
+    hud.textContent = `${mmss(el)} · ${tr("plan do kraja slajda", "plan by end of slide")} ${mmss(plan)} · ${tr("ukupno", "total")} ${mmss(total)}`;
+    hud.classList.toggle("late", el > plan + 2);
+  }
+  setInterval(tick, 250);
+  function showNotes() {
+    const n = slides[cur].querySelector(".note");
+    notes.innerHTML = (n ? n.innerHTML : "") + `<small>${tr("→ dalje · ← natrag · T sat · N bilješke · L jezik · Q ili 1–8 pitanja · F cijeli ekran", "→ next · ← back · T timer · N notes · L language · Q or 1–8 questions · F fullscreen")}</small>`;
+  }
+  let toastTimer;
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("on"), 1600); }
+
+  /* ---------------------------------------------------------------- input: click, wheel, keys */
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key, apx = slides.filter((s) => s.classList.contains("apx"));
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === "Home") go(0, 0);
+    else if (k === "End") go(slides.length - 1, maxStep(slides.length - 1));
+    else if (k === "f" || k === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+    else if (k === "t" || k === "T") { document.body.classList.toggle("hud"); tick(); }
+    else if (k === "n" || k === "N") { document.body.classList.toggle("notes"); }
+    else if (k === "q" || k === "Q") { go(slides.indexOf(apx[0]), 0); }
+    else if (/^[1-9]$/.test(k) && apx[+k - 1]) { go(slides.indexOf(apx[+k - 1]), 0); }
+    else if (k === "l" || k === "L") {
+      lang = lang === "en" ? "hr" : "en"; store.set("bz3.lang", lang); applyLang();
+      const s = slides[cur];
+      if (stopEnter) { stopEnter(); stopEnter = null; }
+      if (ENTER[s.dataset.enter]) stopEnter = ENTER[s.dataset.enter](s);
+      if (STEP[s.dataset.enter]) STEP[s.dataset.enter](s, step, true);
+      s.querySelectorAll("[data-count]").forEach((el) => (el.textContent = fmt(+el.dataset.count)));
+      showNotes(); toast(lang === "en" ? "English" : "Hrvatski");
+    }
+  });
+  document.addEventListener("click", (e) => { if (e.button === 0) next(); });
+  document.addEventListener("contextmenu", (e) => { e.preventDefault(); prev(); });
+  let wheelLock = 0, wheelSum = 0;
+  addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const now = performance.now();
+    if (now < wheelLock) { wheelLock = Math.max(wheelLock, now + 250); wheelSum = 0; return; }
+    wheelSum += e.deltaY || e.deltaX;
+    if (Math.abs(wheelSum) < 30) return;
+    wheelSum > 0 ? next() : prev();
+    wheelSum = 0;
+    wheelLock = now + 650;
+  }, { passive: false });
+  let idleTimer;
+  addEventListener("mousemove", () => {
+    document.body.classList.remove("idle");
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => document.body.classList.add("idle"), 2000);
+  });
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    document.getElementById("stage").style.setProperty("--s", s);
+  }
+  addEventListener("resize", fit);
+  fit();
+
+  // Editing the slide number in the address bar jumps there.
+  addEventListener("hashchange", () => { const n = parseInt(location.hash.slice(1), 10); if (Number.isFinite(n) && n - 1 !== cur) go(n - 1, 0); });
+
+  if (qs.get("notes") === "1") document.body.classList.add("notes");
+  if (qs.get("timer") === "1") document.body.classList.add("hud");
+  const start = parseInt(location.hash.slice(1), 10);
+  go(Number.isFinite(start) ? start - 1 : 0, 0);
+})();
+</script>
+<script src="present.js" defer></script>
+</body>
+</html>

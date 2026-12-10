@@ -129,7 +129,7 @@ Ovo zamjenjuje rečenicu „Zatim drugi agent, na modelu Claude Opus 5.5, poprav
 
 ## Prije nastupa provjerite
 
-- [ ] **Imena i tvrtke u timu.** U diktatu je pisalo „Spot Radar”, „ITO” i „Antonio Cojul”. Provjerite točan naziv tvrtki, Oliverovo prezime i pravopis (Cojul ili Čojul).
+- [x] **Imena i tvrtke u timu.** Oliver Vujica (Sportradar), Antonija Kožul (AI inženjerka, Sportradar), Blaž Perić (IT.O).
 - [ ] **Demo snimka.** Runovi u `runs/` s CommunityVaultom napravljeni su u *scripted playbook* načinu (0 tokena): odluke agenata unaprijed su zapisane, a sve ostalo je stvarno.
   - Ako snimka ide iz takvog runa, ne govorite „AI je ovo našao za tri minute”. Rečenica u govoru je namjerno neutralna.
   - Bolje: snimite jedan pravi AI run (`breachzero audit ... ` s `ANTHROPIC_API_KEY`).

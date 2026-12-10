@@ -26,7 +26,7 @@
   --line: #e2e4e8; --line-strong: #c8ccd3;
   --ink: #0b0b0c; --ink-2: #2e3136; --muted: #696e76; --faint: #a3a8b0;
 
-  --brand: #c5f82a; --brand-strong: #b3e810; --brand-soft: #f0fdc4; --on-brand: #0b0b0c;
+  --brand: #e2327e; --brand-strong: #c22b6c; --brand-soft: #fce6f0; --on-brand: #ffffff; --brand-bright: #ed80af;
   --signal: #e5383b; --signal-soft: #fdebeb; --signal-line: #f5bfc0;
   --ok: #15803d; --ok-soft: #e7f6eb; --ok-line: #b3e0bf;
 
@@ -40,7 +40,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: var(--ink); overflow: hidden; }
 body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-::selection { background: rgb(197 248 42 / 0.55); }
+::selection { background: rgb(226 50 126 / 0.55); }
 svg { display: block; }
 
 #stage {
@@ -92,7 +92,7 @@ body.idle, body.idle * { cursor: none !important; }
 .pill.bad { background: var(--signal-soft); color: var(--signal); border-color: var(--signal-line); }
 .pill.dk { background: rgb(255 255 255 / 0.06); color: #d7d9dd; border-color: #2c2e33; }
 .pill.dk-red { background: rgb(229 56 59 / 0.14); color: #ff8a8c; border-color: rgb(229 56 59 / 0.45); }
-.pill.dk-lime { background: rgb(197 248 42 / 0.1); color: var(--brand); border-color: rgb(197 248 42 / 0.4); }
+.pill.dk-lime { background: rgb(226 50 126 / 0.1); color: var(--brand-bright); border-color: rgb(226 50 126 / 0.4); }
 .ping { position: relative; display: inline-flex; width: 8px; height: 8px; }
 .ping::before, .ping::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; }
 .ping::before { animation: ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite; opacity: 0.6; }
@@ -140,10 +140,10 @@ body.idle, body.idle * { cursor: none !important; }
 @keyframes bzCutDiag { 0%, 39% { stroke-dashoffset: 185; } 53%, 100% { stroke-dashoffset: 0; } }
 @keyframes bzCutBot { 0%, 53% { stroke-dashoffset: 82; } 62%, 100% { stroke-dashoffset: 0; } }
 @keyframes bzPulse {
-  0% { opacity: 0; transform: scale(0.95); filter: drop-shadow(0 0 0 rgba(196, 248, 41, 0)); }
-  8%, 62% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px rgba(196, 248, 41, 0.15)); }
-  73% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 22px rgba(196, 248, 41, 0.55)); }
-  86%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 10px rgba(196, 248, 41, 0.3)); }
+  0% { opacity: 0; transform: scale(0.95); filter: drop-shadow(0 0 0 rgba(226, 50, 126, 0)); }
+  8%, 62% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px rgba(226, 50, 126, 0.15)); }
+  73% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 22px rgba(226, 50, 126, 0.55)); }
+  86%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 10px rgba(226, 50, 126, 0.3)); }
 }
 @keyframes bzLTop { 0%, 29.5% { stroke-dashoffset: 24; opacity: 0; } 31% { opacity: 1; } 39% { stroke-dashoffset: -74; opacity: 0.9; } 41%, 100% { stroke-dashoffset: -74; opacity: 0; } }
 @keyframes bzLDiag { 0%, 38.5% { stroke-dashoffset: 52; opacity: 0; } 40.5% { opacity: 1; } 53% { stroke-dashoffset: -175; opacity: 0.95; } 55.5%, 100% { stroke-dashoffset: -175; opacity: 0; } }
@@ -394,7 +394,7 @@ html[lang="en"] .tr-q { font-size: 176px; }   /* the English line is longer */
 .tvl.hurt { color: var(--signal); }
 .st1 .tvl { color: var(--brand); transition-delay: 0.5s; }
 .node.gap { background: transparent !important; box-shadow: none !important; border: 3px dashed #3a3d43; color: #5d6168 !important; font-family: var(--display); font-weight: 700; font-size: 72px; transition: opacity 0.3s; }
-.node.guard { background: var(--brand) !important; color: var(--ink) !important; box-shadow: 0 0 0 14px rgb(197 248 42 / 0.14) !important; transform: scale(0); transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.1s; }
+.node.guard { background: var(--brand) !important; color: var(--on-brand) !important; box-shadow: 0 0 0 14px rgb(226 50 126 / 0.14) !important; transform: scale(0); transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.1s; }
 .st1 .node.gap { opacity: 0; }
 .st1 .node.guard { transform: none; }
 .node-l.swap span { display: block; transition: opacity 0.4s; }
@@ -421,7 +421,7 @@ html[lang="en"] .tr-q { font-size: 176px; }   /* the English line is longer */
 .gd-base { position: absolute; z-index: 1; height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, #34363b 0 10px, transparent 10px 24px); }
 /* the contract: a box that holds the rule on its left and the balance on its right */
 .gd-ct { position: absolute; z-index: 1; border: 2.5px solid #2e3035; border-radius: 28px; background: #16171b; transition: border-color 0.4s; }
-.gd.rev .gd-ct { border-color: rgb(197 248 42 / 0.55); transition-delay: 0.1s; }
+.gd.rev .gd-ct { border-color: rgb(226 50 126 / 0.55); transition-delay: 0.1s; }
 .gd.rule .gd-k { background: #222429; color: var(--brand); box-shadow: inset 0 0 0 3px var(--brand); transition-delay: 1.5s; }
 .gd-badge { position: absolute; z-index: 4; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--brand); color: var(--ink); box-shadow: 0 0 0 6px #16171b; transform: scale(0); transition: transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1); }
 .gd.rule .gd-badge { transform: none; transition-delay: 1.6s; }
@@ -441,12 +441,12 @@ html[lang="en"] .tr-q { font-size: 176px; }   /* the English line is longer */
   background: rgb(229 56 59 / 0.2); color: #ffb3b4; opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), background 0.3s, color 0.3s; }
 .gd-r.on { opacity: 1; transform: none; }
 /* the exploit becomes the rule: it goes lime and dashed, then travels into the contract */
-.gd.rule .gd-ex { border-style: dashed; border-color: rgb(197 248 42 / 0.75); background: #16171b; transform: translateX(var(--fly));
+.gd.rule .gd-ex { border-style: dashed; border-color: rgb(226 50 126 / 0.75); background: #16171b; transform: translateX(var(--fly));
   transition: opacity 0.4s, border-color 0.4s, background 0.4s, transform 0.9s 0.6s; }
 .gd.rule .gd-ex .gd-h { color: var(--brand); }
 .gd.rule .gd-ex .gd-h .a { opacity: 0; }
 .gd.rule .gd-ex .gd-h .b { opacity: 1; }
-.gd.rule .gd-ex .gd-r { background: rgb(197 248 42 / 0.1); color: rgb(197 248 42 / 0.85); }
+.gd.rule .gd-ex .gd-r { background: rgb(226 50 126 / 0.1); color: rgb(226 50 126 / 0.85); }
 .gd.rule .gd-ex .gd-r.hit { background: var(--brand); color: var(--ink); transition-delay: 0.15s; }
 /* the attack: slides in from the attacker, each call meets its twin over a short lime link */
 .gd-tx { z-index: 4; background: #241a1d; transform: translateX(var(--from)); }
@@ -486,7 +486,7 @@ html[lang="en"] .tr-q { font-size: 176px; }   /* the English line is longer */
 .person { padding: 0; background: var(--ink); color: #fff; }
 .photo { position: relative; aspect-ratio: 1.23; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .photo.k { background: var(--ink); color: var(--brand); }
-.photo.l { background: var(--brand); color: var(--ink); }
+.photo.l { background: var(--brand); color: var(--on-brand); }
 .photo .ini { font-family: var(--display); font-weight: 800; font-size: 210px; letter-spacing: -0.05em; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 55%, rgb(11 11 12 / 0.75) 82%, var(--ink) 100%); }
@@ -496,7 +496,12 @@ html[lang="en"] .tr-q { font-size: 176px; }   /* the English line is longer */
 .person .xp b { color: var(--brand); font-weight: 800; }
 .person .rl { margin-top: 18px; display: flex; align-items: center; gap: 16px; font-size: 26px; line-height: 1.3; font-weight: 500; color: #c9ccd1; }
 .person .rl .pill { height: 34px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
-/* focus: step 0 is Oliver, step 1 Blaž; the other card goes grey and dark (ENTER.team / STEP.team set .off) */
+/* three cards in a row: a little smaller type, the role and the company pill may wrap */
+.team .person .who { padding: 0 36px 38px; }
+.team .person .nm { font-size: 54px; }
+.team .person .xp { font-size: 34px; }
+.team .person .rl { flex-wrap: wrap; gap: 12px 14px; font-size: 23px; }
+/* focus: step 0 is Oliver, step 1 Antonija, step 2 Blaž; the other cards go grey and dark (ENTER.team / STEP.team set .off) */
 .team .photo img { transform-origin: 50% 30%; transform: scale(1.03); transition: filter 0.9s var(--ease), transform 1.4s var(--ease); }
 .team .who, .team .rl .pill { transition: opacity 0.9s var(--ease), filter 0.9s var(--ease); }
 .team .person.off .photo img { filter: grayscale(1) brightness(0.45); transform: none; }
@@ -728,20 +733,24 @@ body.notes #notes { display: block; }
       <aside class="note" data-en="And if you have no budget for an audit: the community funds it, through an escrow contract. Findings stay hidden until the fix is out.">A tko nema budžet za audit: financira ga zajednica, kroz escrow ugovor. Nalazi ostaju skriveni dok popravak ne izađe.</aside>
     </section>
 
-    <!-- ============================================================ 12 · Team (photos: drop team/blaz.jpg and team/oliver.jpg next to this file; step 0 puts Oliver in focus, step 1 Blaž) -->
-    <section class="slide team" data-enter="team" data-steps="1" data-t="5">
+    <!-- ============================================================ 12 · Team (photos in team/; each click moves the focus: Oliver, Antonija, Blaž) -->
+    <section class="slide team" data-enter="team" data-steps="2" data-t="7">
       <h1 class="h1 r" data-en="We are building BreachZero.">Mi gradimo BreachZero.</h1>
       <div class="grid" style="align-content: start">
-        <div class="tile person r" style="grid-column: span 6; --d: 150">
+        <div class="tile person r" style="grid-column: span 4; --d: 150">
           <div class="photo k"><span class="ini">OV</span><img src="team/oliver.jpg" alt="Oliver Vujica" onerror="this.remove()"></div>
           <div class="who"><div class="nm">Oliver Vujica</div><div class="xp" data-en="4× hackathon winner"><b>4×</b> pobjednik hackathona</div><div class="rl"><span data-en="DevOps and infrastructure security">DevOps i sigurnost infrastrukture</span><span class="pill dk-lime">Sportradar</span></div></div>
         </div>
-        <div class="tile person r" style="grid-column: span 6; --d: 300">
+        <div class="tile person r" style="grid-column: span 4; --d: 300">
+          <div class="photo k"><span class="ini">AK</span><img src="team/antonija.jpg" alt="Antonija Kožul" onerror="this.remove()"></div>
+          <div class="who"><div class="nm">Antonija Kožul</div><div class="xp" data-en="<b>AI</b> engineer"><b>AI</b> inženjerka</div><div class="rl"><span data-en="Machine learning and AI agents">Strojno učenje i AI agenti</span><span class="pill dk-lime">Sportradar</span></div></div>
+        </div>
+        <div class="tile person r" style="grid-column: span 4; --d: 450">
           <div class="photo k"><span class="ini">BP</span><img src="team/blaz.jpg" alt="Blaž Perić" onerror="this.remove()"></div>
           <div class="who"><div class="nm">Blaž Perić</div><div class="xp" data-en="4 years in the industry"><b>4</b> godine u industriji</div><div class="rl"><span data-en="Team lead · hackathon organiser">Team lead · organizator hackathona</span><span class="pill dk-lime">IT.O</span></div></div>
         </div>
       </div>
-      <aside class="note" data-en="We are Oliver Vujica and Blaž Perić.">Mi smo Oliver Vujica i Blaž Perić.</aside>
+      <aside class="note" data-en="We are Oliver Vujica, Antonija Kožul and Blaž Perić.">Mi smo Oliver Vujica, Antonija Kožul i Blaž Perić.</aside>
     </section>
 
     <!-- ============================================================ 13 · Close -->
@@ -963,7 +972,7 @@ if (/(^|\.)localhost$|^127\.0\.0\.1$/.test(location.hostname) && /[?&]variant=/.
   /* ---------------------------------------------------------------- the mark (web/src/components/Brand.tsx) */
   const B_PATH = "M 46 36 L 132 36 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 Z";
   const MARK_PATH = "M 46 36 L 132 36 L 141.38 45.38 L 132.04 58 L 68 58 L 68 76 L 103.72 76 L 46 154 Z M 145.63 49.63 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 L 62.28 142 L 130 142 L 130 124 L 90.6 124 Z";
-  const staticMark = (h, fill = "#c5f82a") => `<svg viewBox="34 28 128 144" width="${h * 128 / 144}" height="${h}" aria-hidden="true"><path d="${MARK_PATH}" fill="${fill}"/></svg>`;
+  const staticMark = (h, fill = "#e2327e") => `<svg viewBox="34 28 128 144" width="${h * 128 / 144}" height="${h}" aria-hidden="true"><path d="${MARK_PATH}" fill="${fill}"/></svg>`;
   const animMark = (p, size) => `
 <svg class="bzm" viewBox="0 0 200 200" width="${size}" height="${size}" fill="none" role="img" aria-label="BreachZero" style="overflow:visible">
   <defs>
@@ -980,7 +989,7 @@ if (/(^|\.)localhost$|^127\.0\.0\.1$/.test(location.hostname) && /[?&]variant=/.
     </mask>
   </defs>
   <g class="bz-group">
-    <g clip-path="url(#${p}b)"><path d="${B_PATH}" fill="#c4f829" mask="url(#${p}m)"/></g>
+    <g clip-path="url(#${p}b)"><path d="${B_PATH}" fill="#e2327e" mask="url(#${p}m)"/></g>
     <g filter="url(#${p}g)">
       <line class="bz-l-top" x1="68" y1="67" x2="136" y2="67" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
       <line class="bz-l-diag" x1="151" y1="37" x2="40" y2="165" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
@@ -1195,7 +1204,7 @@ if (/(^|\.)localhost$|^127\.0\.0\.1$/.test(location.hostname) && /[?&]variant=/.
         raf = requestAnimationFrame(g);
         const layer = document.createElement("div");
         layer.className = "confetti"; s.appendChild(layer);
-        const W = s.clientWidth, H = s.clientHeight, COL = ["#e5383b", "#e5383b", "#c5f82a", "#0b0b0c", "#f2b705", "#ffffff"];
+        const W = s.clientWidth, H = s.clientHeight, COL = ["#e5383b", "#e5383b", "#e2327e", "#0b0b0c", "#f2b705", "#ffffff"];
         const piece = (x0, y0, ang, spd, delay) => {
           const r = Math.random(), el = document.createElement(r < 0.18 ? "b" : "i");
           if (r < 0.18) { el.textContent = "$"; el.style.fontSize = 34 + Math.random() * 30 + "px"; el.style.color = Math.random() < 0.7 ? "#e5383b" : "#0b0b0c"; }
@@ -1358,7 +1367,7 @@ if (/(^|\.)localhost$|^127\.0\.0\.1$/.test(location.hostname) && /[?&]variant=/.
     // slide they reach the contract and drain it until the Guard drops in (step 1); its shockwave clears what had already got past.
     lanes(s) {
       const el = s.querySelector(".lane"), chain = el.classList.contains("b"), cv = el.querySelector("canvas"), H = el.offsetHeight || 760, DPR = 2;
-      const X0 = 306, XM = 860, XT = 1510, X2 = 1414, RM = 92, cy = H / 2, RED = "#e5383b", LIME = "#c5f82a", GOOD = chain ? "#a3a8b0" : "#15803d", GOOD0 = chain ? "rgba(163,168,176,0)" : "rgba(21,128,61,0)";
+      const X0 = 306, XM = 860, XT = 1510, X2 = 1414, RM = 92, cy = H / 2, RED = "#e5383b", LIME = "#e2327e", GOOD = chain ? "#a3a8b0" : "#15803d", GOOD0 = chain ? "rgba(163,168,176,0)" : "rgba(21,128,61,0)";
       cv.width = 1720 * DPR; cv.height = H * DPR;
       const ctx = cv.getContext("2d");
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -1487,7 +1496,7 @@ if (/(^|\.)localhost$|^127\.0\.0\.1$/.test(location.hostname) && /[?&]variant=/.
       learn();
       return stop;
     },
-    // 12 · team: both photos rise in colour, then Blaž greys out a beat later so Oliver has the focus. STEP.team swaps it on the click.
+    // 12 · team: all photos rise in colour, then Antonija and Blaž grey out a beat later so Oliver has the focus. STEP.team moves it on each click.
     team(s) {
       s.classList.add("snap");
       s.querySelectorAll(".person").forEach((p) => p.classList.remove("off"));
@@ -1572,12 +1581,11 @@ if (/(^|\.)localhost$|^127\.0\.0\.1$/.test(location.hostname) && /[?&]variant=/.
     stage(s, step, entered) { step === 0 ? s._stage.attack() : s._stage.fix(entered); },
     guard(s, step, entered) { const g = s._gd; if (step === 0) { if (g.fresh) g.fresh = false; else g.back(); } else { g.fresh = false; g.attack(entered); } },
     team(s, step, entered) {
-      const [oliver, blaz] = s.querySelectorAll(".person");
+      const people = s.querySelectorAll(".person");
       s.classList.toggle("snap", entered);
       s.classList.toggle("intro", !!s._intro && step === 0);
       s._intro = false;
-      oliver.classList.toggle("off", step >= 1);
-      blaz.classList.toggle("off", step < 1);
+      people.forEach((p, i) => p.classList.toggle("off", i !== step));
     },
   };
   let stopEnter = null;
