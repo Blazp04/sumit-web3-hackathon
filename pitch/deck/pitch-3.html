@@ -449,7 +449,7 @@ body.notes #notes { display: block; }
 #notes small { display: block; margin-top: 10px; font-family: var(--mono); font-size: 13px; color: #696e76; }
 #toast { position: absolute; left: 50%; top: 26px; z-index: 60; transform: translate(-50%, -12px); padding: 10px 18px; border-radius: 10px; font-family: var(--mono); font-size: 16px; background: #fff; color: var(--ink); box-shadow: 0 10px 30px rgb(0 0 0 / 0.3); opacity: 0; transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
-/* ------------------------------------------------------------------ 10 · demo: the recorded demo (media/demo.mp4) fills the stage from the start; the click plays it with sound, ENTER.demo pauses it when the slide leaves */
+/* ------------------------------------------------------------------ 10 · demo: the recorded demo (media/demo.mp4) fills the stage from the start; each click plays one phase and holds on its last frame (STEP.demo), ENTER.demo stops it when the slide leaves */
 .demo .demo-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; z-index: 5; pointer-events: none; }
 
 /* ------------------------------------------------------------------ 11 · business model: three tiers, the rules free, the checks paid */
@@ -643,10 +643,10 @@ body.notes #notes { display: block; }
       <aside class="note" data-en="So what changed? Agents have learned to hack.">Što se onda promijenilo? Agenti su naučili hakirati.</aside>
     </section>
 
-    <!-- ============================================================ 6 · The turn: "Što se događa nakon deploya?" alone; the screen cracks from it into the web -->
+    <!-- ============================================================ 6 · The turn: "Savršen kod ne postoji." alone; the screen cracks from its full stop into the web -->
     <section class="slide ink" data-enter="crack" data-t="4">
-      <div class="tr-q"><span data-en="What happens<br><b>after you deploy?</b>">Što se događa<br><b>nakon deploya?</b></span></div>
-      <aside class="note" data-en="What happens after you deploy?">Što se događa nakon deploya?</aside>
+      <div class="tr-q"><span data-en="Perfect code<br><b>doesn't exist.</b>">Savršen kod<br><b>ne postoji.</b></span></div>
+      <aside class="note" data-en="Perfect code does not exist.">Savršen kod ne postoji.</aside>
     </section>
 
     <!-- ============================================================ 7 · The web has a middleman: requests go through Cloudflare, the bad ones bounce off with their reason -->
@@ -700,10 +700,10 @@ body.notes #notes { display: block; }
       <aside class="note" data-en="You build it into your contract before deploy, and from then on every call that pays money out goes through the Guard first, in the same transaction. The Guard does what Cloudflare does, only for transactions. We block known attacks, and we simulate suspicious transactions before they run. If a call fails a check: revert, and not a cent leaves.">Ugradite ga u svoj ugovor prije deploya, i od tada svaki poziv koji isplaćuje novac prvo prolazi kroz Guard, u istoj transakciji. Guard radi isto što i Cloudflare, samo za transakcije. Poznate napade blokiramo, a sumnjive transakcije simuliramo prije nego se izvrše. Ne prođe li provjeru: revert, i ne izađe ni cent.</aside>
     </section>
 
-    <!-- ============================================================ 10 · Demo: the recorded demo full screen from the start (media/demo.mp4, 2:00, with sound); it waits at its first frame and the click plays it -->
-    <section class="slide ink demo" data-enter="demo" data-steps="1" data-t="120">
-      <video class="demo-vid" src="media/demo.mp4" poster="media/demo.jpg" preload="auto" playsinline></video>
-      <aside class="note" data-en="[CLICK: demo video, 2:00]">[KLIK: demo video, 2:00]</aside>
+    <!-- ============================================================ 10 · Demo: the recorded demo full screen (media/demo.mp4, 2:00), played in phases: each click plays one phase and the video holds on that phase's result screen (DEMO_CUTS in the script) -->
+    <section class="slide ink demo" data-enter="demo" data-steps="6" data-t="120">
+      <video class="demo-vid" src="media/demo.mp4" poster="media/demo.jpg" preload="auto" muted playsinline></video>
+      <aside class="note" data-en="Demo in phases, each click plays one and stops on its result. A click while a phase plays jumps to the next one, ← goes back to the previous stop, Shift+→ skips the rest of the video.<br>[CLICK] 1 · Request and funding (0:41): repo, branch, community campaign. Stops on &ldquo;$5,000 raised · 100&nbsp;% · 8&nbsp;donors&rdquo;.<br>[CLICK] 2 · Attack (0:30): dashboard, new audit, AI agents attack in the sandbox. Stops on 4&nbsp;findings, 3&nbsp;High and 1&nbsp;Medium, each proven by a test.<br>[CLICK] 3 · Fix (0:09): remediation, all four fixed. Stops on &ldquo;8/8 Acceptance criteria met&rdquo;.<br>[CLICK] 4 · The Guard goes in (0:12): exploit tests replayed against the guard. Stops on &ldquo;Your contract, guarded.&rdquo;, one import and one modifier per function.<br>[CLICK] 5 · Attack it again (0:19): firewall drill on two identical vaults. Stops on 4/4 attacks blocked, 20/20 legitimate calls passed.<br>[CLICK] 6 · Outro, BreachZero logo (0:08).">Demo po fazama, svaki klik pusti jednu i stane na njenom rezultatu. Klik dok faza traje odmah prelazi na sljedeću, ← vraća na prethodnu pauzu, Shift+→ preskače ostatak videa.<br>[KLIK] 1 · Zahtjev i financiranje (0:41): repo, branch, kampanja za zajednicu. Stane na &bdquo;$5,000 raised · 100&nbsp;% · 8&nbsp;donors&ldquo;.<br>[KLIK] 2 · Napad (0:30): dashboard, novi audit, AI agenti napadaju u sandboxu. Stane na 4&nbsp;nalaza, 3&nbsp;High i 1&nbsp;Medium, svaki dokazan testom.<br>[KLIK] 3 · Popravak (0:09): remediation, sva četiri popravljena. Stane na &bdquo;8/8 Acceptance criteria met&ldquo;.<br>[KLIK] 4 · Guard ulazi (0:12): exploit testovi ponovljeni protiv Guarda. Stane na &bdquo;Your contract, guarded.&ldquo;, jedan import i jedan modifier po funkciji.<br>[KLIK] 5 · Napad ponovno (0:19): firewall drill na dva ista vaulta. Stane na 4/4 napada blokirana, 20/20 legitimnih poziva prošlo.<br>[KLIK] 6 · Odjavna špica, BreachZero logo (0:08).</aside>
     </section>
 
     <!-- ============================================================ 10b · Business model: pay as you go, no subscription and no prepayment. We keep attacking the contract on every release and bill per scan; no price on the slide: the price per scan is not set yet (LLM tokens + compute, see src/breachzero/llm/pricing.py, plus a margin). The meter lights a square per scan billed (illustration, not real numbers). Plus the Guard's gas on every transaction (<1 cent on Base, ~24k gas, test/firewall/Gas.t.sol; goes to the network, not to us) -->
@@ -1056,12 +1056,17 @@ body.notes #notes { display: block; }
     [Math.floor(m / 10), m % 10, Math.floor(x / 10), x % 10].forEach((d, i) => (el.querySelectorAll(".strip")[i].style.transform = `translateY(${-d * 10}%)`));
   }
 
+  // 10 · demo: where each phase stops (seconds in media/demo.mp4), each on a still result screen. Phase 6, the outro, plays to the end.
+  //  1 request + funding → "$5,000 raised · 100 %" · 2 attack → 4 findings · 3 fix → "8/8 acceptance criteria met"
+  //  4 the Guard goes in → "Your contract, guarded." · 5 attack it again → "4/4 attacks blocked"
+  const DEMO_CUTS = [0, 40.6, 70.9, 80.2, 92.4, 111.6];
+
   // ENTER[name](slide) runs when its slide opens and returns a stop function; STEP[name](slide, step, entered) runs on every step.
   const ENTER = {
     // 10 · demo: the video waits at its first frame; leaving the slide stops it
     demo(s) {
       const v = s.querySelector(".demo-vid");
-      return () => { v.pause(); v.currentTime = 0; };
+      return () => { cancelAnimationFrame(s._demoRaf); s._demoStep = 0; v.pause(); v.currentTime = 0; };
     },
     // 13 · competition: stepped like the CSS (--t0 500ms, --dw 750ms, --tr 280ms): on each stage its header stays lit, the others dim, and competitors with nothing there go grey; at the end headers come back and every competitor stays muted.
     compete(s) {
@@ -1513,11 +1518,23 @@ body.notes #notes { display: block; }
     },
   };
   const STEP = {
-    // the click plays the demo from the start (the click is the gesture that allows sound); back to step 0 stops it
-    demo(s, step) {
-      const v = s.querySelector(".demo-vid");
-      if (step >= 1) { v.currentTime = 0; v.muted = false; v.play().catch(() => { v.muted = true; v.play(); }); }
-      else { v.pause(); v.currentTime = 0; }
+    // the demo in phases: click k plays from DEMO_CUTS[k-1] and holds on DEMO_CUTS[k] (the last click plays to the end).
+    // Every click shows at once: a click while a phase is still playing skips straight to the next phase. Back, or coming back from the next slide, shows that step's hold frame.
+    // Shift+→ / Shift+← leave the slide at any point (see the keys below).
+    demo(s, step, entered) {
+      const v = s.querySelector(".demo-vid"), last = DEMO_CUTS.length;
+      const hold = (k) => (k >= last ? (v.duration || 120) - 0.05 : DEMO_CUTS[k]);
+      const prev = s._demoStep || 0;
+      s._demoStep = step;
+      cancelAnimationFrame(s._demoRaf);
+      v.muted = true;
+      if (step === 0 || entered || step < prev) { v.pause(); v.currentTime = step === 0 ? 0 : hold(step); return; }
+      const from = DEMO_CUTS[step - 1], to = step >= last ? Infinity : DEMO_CUTS[step];
+      if (Math.abs(v.currentTime - from) > 0.4) v.currentTime = from;
+      v.play();
+      if (to === Infinity) return;
+      const watch = () => { if (v.currentTime >= to) v.pause(); else s._demoRaf = requestAnimationFrame(watch); };
+      s._demoRaf = requestAnimationFrame(watch);
     },
     hook(s, step, entered) { const h = s._hook; if (step === 0) h.reset(); else h.run(entered); h.eur(step >= 2, entered); },
     twins(s, step, entered) { step === 0 ? s._tw.attacks() : s._tw.legit(entered); },
@@ -1593,7 +1610,7 @@ body.notes #notes { display: block; }
   setInterval(tick, 250);
   function showNotes() {
     const n = slides[cur].querySelector(".note");
-    notes.innerHTML = (n ? n.innerHTML : "") + `<small>${tr("→ dalje · ← natrag · T sat · N bilješke · L jezik · Q ili 1–4 pitanja · F cijeli ekran", "→ next · ← back · T timer · N notes · L language · Q or 1–4 questions · F fullscreen")}</small>`;
+    notes.innerHTML = (n ? n.innerHTML : "") + `<small>${tr("→ dalje · ← natrag · Shift+→/← cijeli slajd · T sat · N bilješke · L jezik · Q ili 1–4 pitanja · F cijeli ekran", "→ next · ← back · Shift+→/← whole slide · T timer · N notes · L language · Q or 1–4 questions · F fullscreen")}</small>`;
   }
   let toastTimer;
   function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("on"), 1600); }
@@ -1602,7 +1619,10 @@ body.notes #notes { display: block; }
   document.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key, apx = slides.filter((s) => s.classList.contains("apx"));
-    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
+    // Shift+→ / Shift+←: the next or previous slide straight away, skipping the current slide's steps (e.g. the demo's phases)
+    if (e.shiftKey && k === "ArrowRight") { e.preventDefault(); if (cur < slides.length - 1) { const s = slides[cur]; go(cur + 1, 0); if (EXIT[s.dataset.enter]) EXIT[s.dataset.enter](s); } }
+    else if (e.shiftKey && k === "ArrowLeft") { e.preventDefault(); if (cur > 0) go(cur - 1, maxStep(cur - 1)); }
+    else if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
     else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
     else if (k === "Home") go(0, 0);
     else if (k === "End") go(slides.length - 1, maxStep(slides.length - 1));

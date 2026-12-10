@@ -23,8 +23,8 @@ I to nisu bili nezaštićeni projekti: polovica hakiranih imala je security audi
 **6 · Agenti su naučili hakirati** (samo rečenica)
 Što se onda promijenilo? Agenti su naučili hakirati. `[KLIK]`
 
-**7 · Što se događa nakon deploya?** (ekran puca)
-Što se događa nakon deploya? `[KLIK]`
+**7 · Savršen kod ne postoji** (ekran puca)
+Savršen kod ne postoji. `[KLIK]`
 
 **8 · Web ima Cloudflare**
 U normalnom svijetu to znamo. Web aplikaciji nitko ne pristupa izravno: ispred nje uvijek stoji posrednik, Cloudflare ili FortiGate. On blokira promet koji izgleda sumnjivo, poznate napade i adrese za koje se zna da pripadaju napadačima. `[KLIK]`
