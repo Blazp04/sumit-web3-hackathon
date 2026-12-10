@@ -54,9 +54,9 @@ body.idle, body.idle * { cursor: none !important; }
 .deck { position: absolute; inset: 0; }
 .slide {
   position: absolute; inset: 0; display: flex; flex-direction: column; padding: 64px 100px 58px;
-  opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+  opacity: 0; visibility: hidden; transition: opacity 0s, visibility 0s;
 }
-.slide.active { opacity: 1; visibility: visible; transition: opacity 0.45s ease, visibility 0s; }
+.slide.active { opacity: 1; visibility: visible; transition: opacity 0s, visibility 0s; }
 .slide.ink { background: var(--ink); color: #fff; }
 .slide > * { position: relative; }
 .slide .r { opacity: 0; }
@@ -372,30 +372,24 @@ html[lang="en"] .tr-q { font-size: 196px; }   /* the English line is longer */
 
 /* ------------------------------------------------------------------ 10 · the drill: the same three exploits against two identical vaults, one with the Guard.
    A row comes in, the open twin's balance runs down in red, the guarded twin stays at 0 and stamps the revert the guard contract gave. Step 1: ordinary traffic, 20 of 20 on both */
-.tw-t { margin-top: 34px; flex: 1; min-height: 0; display: grid; grid-template-columns: 420px 1fr 1fr; grid-template-rows: 56px repeat(4, minmax(0, 1fr)); gap: 14px 18px; }
-.tw-hd { display: flex; align-items: center; gap: 14px; padding: 0 32px; font-family: var(--display); font-weight: 700; font-size: 32px; letter-spacing: -0.02em; color: var(--side-muted); }
+.tw-t { margin-top: 64px; flex: 1; min-height: 0; display: grid; grid-template-columns: 400px 1fr 1fr; grid-template-rows: 64px repeat(4, minmax(0, 1fr)); align-content: start; }
+.tw-hd { display: flex; align-items: center; gap: 12px; padding: 0 0 18px; border-bottom: 1px solid #2c2e33; font-family: var(--sans); font-weight: 500; font-size: 24px; letter-spacing: 0; color: var(--side-muted); }
 .tw-hd.g { color: var(--brand); }
 .tw-row { display: contents; }
-.tw-row > div { position: relative; display: flex; align-items: center; gap: 24px; padding: 0 32px; border-radius: var(--radius); background: var(--panel-d); opacity: 0; transform: translateY(16px);
-  transition: opacity 0.4s ease, transform 0.55s var(--ease), background 0.35s, box-shadow 0.35s; }
-.tw-row.on > div { opacity: 1; transform: none; }
-.tw-row.on > div:nth-child(2) { transition-delay: 0.08s; }
-.tw-row.on > div:nth-child(3) { transition-delay: 0.16s; }
-.tw-at code { font-family: var(--mono); font-size: 30px; font-weight: 600; padding: 12px 18px; border-radius: 12px; background: rgb(229 56 59 / 0.16); color: #ff8a8c; }
-.tw-row.legit .tw-at { font-family: var(--display); font-weight: 700; font-size: 36px; letter-spacing: -0.02em; color: #d7d9dd; }
-.tw-row b { display: inline-block; font-family: var(--display); font-weight: 800; font-size: 78px; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; color: #3a3d43; transition: color 0.3s; }
-.tw-row.hit .tw-open { background: rgb(229 56 59 / 0.12); box-shadow: inset 0 0 0 2.5px var(--signal); }
-.tw-row.hit .tw-open b { color: var(--signal); animation: nodeShake 0.35s steps(1); }
-.tw-row.hit .tw-g { box-shadow: inset 0 0 0 2.5px var(--brand); }
-.tw-row.hit .tw-g b { color: var(--brand); }
-.tw-row.legit.hit .tw-open { background: var(--panel-d); box-shadow: inset 0 0 0 2.5px #3a3d43; }
-.tw-row.legit.hit .tw-open b { color: #d7d9dd; animation: none; }
-.tw-err { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; padding: 8px 14px 9px; border: 3px solid var(--brand); border-radius: 12px; font-family: var(--mono); font-size: 28px; font-weight: 700; letter-spacing: 0.06em; line-height: 1; color: var(--brand);
-  opacity: 0; transform: rotate(-4deg) scale(1.6); transition: opacity 0.2s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
-.tw-err small { font-size: 17px; font-weight: 600; letter-spacing: 0; }
-.tw-row.hit .tw-err { opacity: 1; transform: rotate(-4deg); transition-delay: 0.15s; }
-.tw-ok { margin-left: auto; width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--brand); color: var(--ink); transform: scale(0); transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1); }
-.tw-row.hit .tw-ok { transform: none; transition-delay: 0.5s; }
+.tw-row > div { display: flex; align-items: center; gap: 28px; padding: 34px 0 30px; border-bottom: 1px solid var(--side-line); opacity: 0; transition: opacity 0.5s ease; }
+.tw-row.on > div { opacity: 1; }
+.tw-row.on > div:nth-child(2) { transition-delay: 0.06s; }
+.tw-row.on > div:nth-child(3) { transition-delay: 0.12s; }
+.tw-at code { font-family: var(--mono); font-size: 30px; font-weight: 500; color: #d7d9dd; }
+.tw-row.legit > div { border-bottom: 0; padding-top: 44px; }
+.tw-row.legit .tw-at { font-family: var(--sans); font-weight: 500; font-size: 30px; color: var(--side-muted); }
+.tw-row b { display: inline-block; font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; color: #3a3d43; transition: color 0.3s; }
+.tw-row.hit .tw-open b { color: var(--signal); }
+.tw-row.hit .tw-g b { color: #f4f5f6; }
+.tw-row.legit.hit .tw-open b, .tw-row.legit.hit .tw-g b { color: #d7d9dd; }
+.tw-err { font-family: var(--mono); font-size: 22px; font-weight: 500; line-height: 1; color: var(--brand); opacity: 0; transition: opacity 0.4s; }
+.tw-err small { font-size: inherit; font-weight: inherit; color: var(--side-muted); }
+.tw-row.hit .tw-err { opacity: 1; transition-delay: 0.3s; }
 
 /* ------------------------------------------------------------------ team */
 /* dark card: the photo's black backdrop runs into the card, the name sits on the fade */
@@ -428,7 +422,7 @@ html[lang="en"] .tr-q { font-size: 196px; }   /* the English line is longer */
 .team.intro .person.off .photo img, .team.intro .person.off .who, .team.intro .person.off .rl .pill { transition-delay: 1s; }
 .team.snap .photo img, .team.snap .who, .team.snap .rl .pill { transition: none; }
 
-/* ------------------------------------------------------------------ appendix: answers for the jury (keys 1 to 9) */
+/* ------------------------------------------------------------------ appendix: answers for the jury (keys 1 to 4) */
 .apx .h1 { font-size: 70px; }
 .qt { padding: 36px 38px 38px; }
 .qt .ic { width: 92px; height: 92px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: var(--sunken); }
@@ -443,30 +437,8 @@ html[lang="en"] .tr-q { font-size: 196px; }   /* the English line is longer */
 .qt p b { font-weight: 700; }
 .qt.sm .big { font-size: 42px; }
 .qt.sm p { font-size: 24.5px; }
-.qarrow { position: absolute; right: -27px; top: 50%; z-index: 3; width: 36px; height: 36px; margin-top: -18px; border-radius: 50%; background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; }
-.grid.gates .tile { overflow: visible; }
 .qfoot { margin-top: 18px; padding: 24px 32px; border-radius: var(--radius); background: var(--surface); font-size: 27px; line-height: 1.4; color: var(--ink-2); }
 .qfoot b { color: var(--ink); }
-.qa-t { display: grid; padding: 6px 12px 12px; }
-.qa-t > div { display: flex; align-items: center; padding: 15px 20px; border-top: 1px solid var(--line); font-size: 20px; line-height: 1.34; color: var(--ink-2); }
-.qa-t > .hd { border-top: 0; padding-top: 20px; padding-bottom: 12px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.sources { grid-template-columns: 600px 1fr; }
-.sources b { font-weight: 700; font-size: 21px; color: var(--ink); }
-/* Q1 · the stack: one tile on-chain, one off-chain; each a list of technology and what it does */
-.tk { padding: 34px 38px 30px; }
-.tk-h { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 20px; }
-.tk-h .big { font-family: var(--display); font-weight: 700; font-size: 50px; line-height: 1; letter-spacing: -0.035em; }
-.tk.k .tk-h .big { color: var(--brand); }
-.tk-p { font-family: var(--mono); font-size: 16px; letter-spacing: 0.02em; color: var(--muted); }
-.tk.k .tk-p { color: var(--side-muted); }
-.tk-l { display: grid; grid-template-columns: auto 1fr; column-gap: 28px; align-content: start; }
-.tk-l > * { padding: 16px 0; border-top: 1px solid var(--line); }
-.tk.k .tk-l > * { border-top-color: #26282c; }
-.tk-l b { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; }
-.tk-l span { font-size: 24px; line-height: 1.38; color: var(--ink-2); }
-.tk.k .tk-l span { color: rgb(255 255 255 / 0.72); }
-.tk-l code { display: inline-block; margin: 0 4px 4px 0; padding: 1px 9px; border-radius: 7px; font-family: var(--mono); font-size: 19px; background: var(--sunken); color: var(--ink); }
-.tk.k .tk-l code { background: #1c1d21; color: var(--brand); }
 
 /* ------------------------------------------------------------------ rehearsal aids: timer (T), notes (N), toast */
 #hud { position: absolute; right: 28px; top: 22px; z-index: 50; display: none; padding: 8px 14px; border-radius: 10px; font-family: var(--mono); font-size: 18px; background: rgb(11 11 12 / 0.85); color: #fff; border: 1px solid #2c2e33; }
@@ -534,6 +506,56 @@ body.notes #notes { display: block; }
 /* greyed by pulling contrast toward light grey instead of opacity, so marks stay opaque and the lines never show through them */
 .cv [data-r].idle { filter: grayscale(1) contrast(0.2) brightness(1.9); }
 .cv [data-r].done { filter: grayscale(1) contrast(0.32) brightness(1.55); }
+/* Q2 · how we know a transaction is suspicious: two lanes on a track (x in px from the track's left edge); ENTER.rules moves the tokens */
+.rl-lanes { margin-top: 36px; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.rl-lane { flex: 1; min-height: 0; display: grid; grid-template-columns: 320px 1fr; align-items: center; padding: 0 24px 0 44px; border-radius: var(--radius); background: var(--panel-d); }
+.rl-lane.a { transition: opacity 0.5s; }
+.st1 .rl-lane.a { opacity: 0.4; }
+.rl-lb b { display: block; font-family: var(--display); font-weight: 800; font-size: 110px; line-height: 0.8; letter-spacing: -0.05em; color: var(--brand); }
+.rl-lb span { display: block; margin-top: 22px; font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; color: #fff; }
+.rl-lb small { display: block; margin-top: 10px; font-size: 22px; line-height: 1.3; color: var(--side-muted); }
+.rl-tr { position: relative; height: 100%; }
+.rl-line { position: absolute; left: 70px; width: 1170px; top: 50%; height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, #34363b 0 10px, transparent 10px 24px); }
+.rl-n, .rl-g { position: absolute; left: calc(var(--x) * 1px); top: 50%; z-index: 2; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.rl-n.src { width: 90px; height: 90px; margin: -45px 0 0 -45px; background: #1c1d21; color: var(--side-muted); }
+.rl-n.vault { width: 150px; height: 150px; margin: -75px 0 0 -75px; background: #222429; color: #fff; box-shadow: inset 0 0 0 3px #34363b; transition: box-shadow 0.3s, color 0.3s; }
+.rl-n.vault.ok { box-shadow: inset 0 0 0 3px var(--brand); color: var(--brand); }
+.rl-n.vault u { position: absolute; top: -4px; right: -4px; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--brand); color: var(--on-brand); transform: scale(0); transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.rl-n.vault.ok u { transform: none; }
+.rl-g { width: 116px; height: 116px; margin: -58px 0 0 -58px; background: #1c1d21; color: #d7d9dd; box-shadow: inset 0 0 0 2px #34363b; transition: box-shadow 0.2s, color 0.2s, background 0.2s; }
+.rl-g.pass { box-shadow: inset 0 0 0 3px var(--brand); color: var(--brand); }
+.rl-g.bad { background: rgb(229 56 59 / 0.2); box-shadow: inset 0 0 0 3px var(--signal); color: #ff8a8c; }
+.rl-tr .gl { position: absolute; top: calc(100% + 14px); left: 50%; width: 230px; transform: translateX(-50%); text-align: center; font-size: 22px; font-weight: 600; line-height: 1.2; color: var(--side-muted); }
+.rl-g em { position: absolute; bottom: calc(100% + 16px); left: 50%; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 8px 14px 9px; border: 3px solid var(--signal); border-radius: 12px; background: var(--panel-d); font-family: var(--mono); font-style: normal; font-size: 26px; font-weight: 700; letter-spacing: 0.06em; line-height: 1; white-space: nowrap; color: var(--signal); opacity: 0; transform: translateX(-50%) rotate(-4deg) scale(0.6); transition: opacity 0.25s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.rl-g em small { font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.rl-g.bad em { opacity: 1; transform: translateX(-50%) rotate(-4deg); }
+.rl-sc { position: absolute; left: calc(var(--x) * 1px); top: 50%; z-index: 2; width: 300px; height: 168px; margin: -84px 0 0 -150px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; border-radius: 18px; background: #1c1d21; box-shadow: inset 0 0 0 2px #34363b; transition: box-shadow 0.3s; }
+.rl-sc-h { font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: 0.04em; color: #fff; }
+.rl-sc-s { font-size: 18px; color: var(--side-muted); }
+.rl-bar { margin-top: auto; height: 10px; border-radius: 5px; overflow: hidden; background: #2a2c31; }
+.rl-bar i { display: block; width: 0; height: 100%; background: #d7d9dd; }
+.rl-sc.run .rl-bar i { width: 100%; transition: width 1s linear; }
+.rl-sc-v { height: 26px; font-size: 20px; font-weight: 700; }
+.rl-sc.good { box-shadow: inset 0 0 0 3px var(--brand); } .rl-sc.good .rl-bar i { background: var(--brand); } .rl-sc.good .rl-sc-v { color: var(--brand-bright); }
+.rl-sc.evil { box-shadow: inset 0 0 0 3px var(--signal); } .rl-sc.evil .rl-bar i { background: var(--signal); } .rl-sc.evil .rl-sc-v { color: #ff8a8c; }
+.rl-tk { position: absolute; left: calc(var(--x) * 1px); top: 50%; z-index: 4; width: 0; height: 0; opacity: 0; transition: left 0.55s var(--ease), opacity 0.35s; }
+.rl-tk.on { opacity: 1; }
+.rl-tk .dot { position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%; background: #d7d9dd; box-shadow: 0 0 0 8px rgb(255 255 255 / 0.08); transition: background 0.3s, box-shadow 0.3s; }
+.rl-tk.atk .dot { background: var(--signal); box-shadow: 0 0 0 8px rgb(229 56 59 / 0.18); }
+.rl-tk.signed .dot { background: var(--brand); box-shadow: 0 0 0 8px rgb(226 50 126 / 0.2); }
+.rl-tk .lb { position: absolute; bottom: 46px; left: 0; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 10px; background: #222429; font-family: var(--mono); font-size: 22px; font-weight: 600; white-space: nowrap; color: #fff; transition: opacity 0.25s; }
+.rl-tk.atk .lb { background: rgb(229 56 59 / 0.16); color: #ff8a8c; }
+.rl-tk .sg { display: none; font-family: var(--sans); font-size: 18px; font-weight: 700; color: var(--brand-bright); }
+.rl-tk.signed .sg { display: inline; }
+.rl-tk.hit .lb { opacity: 0; }
+.rl-tk.hit .dot { animation: nodeShake 0.35s steps(1); }
+/* Q4 · the market: four tiles, one number each */
+.mk-g { grid-template-rows: 1fr 1fr; }
+.mkt .qt .ic.num { display: flex; align-items: baseline; gap: 18px; font-size: 150px; }
+.mkt .qt .ic.num small { font-size: 48px; font-weight: 700; letter-spacing: -0.02em; }
+.mkt .qt .ic.num.mk-deal { align-items: center; gap: 20px; font-size: 76px; }
+.mkt .qt p { margin-top: auto; font-size: 34px; }
+.mk-src { margin-top: 14px; font-size: 16px; line-height: 1.4; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -732,158 +754,57 @@ body.notes #notes { display: block; }
       <aside class="note" data-en="BreachZero. The web has Cloudflare. Smart contracts now have us. Thank you.">BreachZero. Web ima Cloudflare. Pametni ugovori sada imaju nas. Hvala.</aside>
     </section>
 
-    <!-- ============================================================ Q1 · What is it built with? On-chain: the guard contract. Off-chain: the screener, verdict service and guardian -->
-    <section class="slide apx">
-      <h1 class="h1 r" data-en="What it is built with.<span class='f'>Rules in the contract, checks outside it.</span>">Na čemu radi.<span class="f">Pravila u ugovoru, provjere izvan njega.</span></h1>
-      <div class="grid">
-        <div class="tile k tk r" style="grid-column: span 7; --d: 150">
-          <div class="tk-h"><span class="big">On-chain</span><span class="tk-p">contracts/src/firewall/</span></div>
-          <div class="tk-l">
-            <b>Solidity 0.8.39</b><span>EVM Prague, Foundry (forge, anvil)</span>
-            <b>EIP-1153</b><span data-en="Transient storage for per-transaction state (the lock, the outflow total), so it needs a chain with the Cancun opcodes.">Transient storage za stanje unutar transakcije (brava, zbroj odljeva). Zato treba lanac s Cancun opcodeovima.</span>
-            <b>ERC-7201</b><span data-en="Namespaced storage, so the Guard never collides with the contract's storage and also works behind a proxy.">Namespaced storage, pa se Guard ne sudara sa storageom ugovora i radi i iza proxyja.</span>
-            <b>EIP-712</b><span data-en="Attestation signatures: bound to the account, the contract, the selector, the calldata hash, a nonce and a deadline of about 2 minutes. A quorum of several attesters is supported.">Potpisi za attestation: vezani uz račun, ugovor, selector, hash calldate, nonce i rok od oko 2 minute. Podržan je quorum više attestera.</span>
-            <b data-en="Custom errors">Custom errori</b><span data-en="<code>GuardReentrancy</code> <code>AttestationRequired</code> <code>HoldRequired</code>… so the reason for a refusal is in the revert data."><code>GuardReentrancy</code> <code>AttestationRequired</code> <code>HoldRequired</code>… pa je razlog odbijanja u revert podacima.</span>
-            <b>Timelock</b><span data-en="Every configuration change goes through a timelock (1 day in the demo).">Svaka promjena konfiguracije ide kroz timelock (u demu 1 dan).</span>
+    <!-- ============================================================ Q1 · Does it work? The firewall drill: the same three exploits against two identical vaults, one with the Guard; on the click, ordinary traffic -->
+    <section class="slide ink tw apx" data-enter="twins" data-steps="1">
+      <div class="swap-h r">
+        <h1 class="h1 ha" data-en="Tested in our drill.<span class='f'>Without the Guard, a loss. With it, a revert.</span>">Testirano u našem drillu.<span class="f">Bez Guarda gubitak, s Guardom revert.</span></h1>
+        <h1 class="h1 hb" data-en="Ordinary transactions go through.<span class='f'>All 20 out of 20.</span>">Obične transakcije prolaze.<span class="f">Svih 20 od 20.</span></h1>
+      </div>
+      <div class="tw-t r" style="--d: 150">
+        <div class="tw-hd"></div>
+        <div class="tw-hd" data-en="Without the Guard">Bez Guarda</div>
+        <div class="tw-hd g"><span id="twMark" style="display: inline-flex"></span><span data-en="With the Guard">S Guardom</span></div>
+        <div class="tw-row" data-v="200"><div class="tw-at"><code>reentrancy</code></div><div class="tw-open"><b></b></div><div class="tw-g"><b></b><span class="tw-err">revert <small>GuardReentrancy</small></span></div></div>
+        <div class="tw-row" data-v="48.865"><div class="tw-at"><code>flash loan</code></div><div class="tw-open"><b></b></div><div class="tw-g"><b></b><span class="tw-err">revert <small>OracleDeviation</small></span></div></div>
+        <div class="tw-row" data-v="20"><div class="tw-at"><code>rebate drain</code></div><div class="tw-open"><b></b></div><div class="tw-g"><b></b><span class="tw-err">revert <small>InvariantViolated</small></span></div></div>
+        <div class="tw-row legit" data-v="20"><div class="tw-at" data-en="ordinary transactions">obične transakcije</div><div class="tw-open"><b></b></div><div class="tw-g"><b></b></div></div>
+      </div>
+      <aside class="note" data-en="Question 1: is the demo rigged? No. We ran a drill: two identical vaults, one without the Guard and one with it, and we hit both with the same exploits. Without the Guard the vault lost 200, 48.9 and 20 ETH; with the Guard every attack ended in a revert. [CLICK] Ordinary transactions all went through, 20 out of 20. To be honest, it is a local chain and demo contracts with defects we left in on purpose. But the attacks are real, not an animation.">Pitanje 1: je li demo namješten? Ne. Napravili smo drill: dva ista vaulta, jedan bez Guarda, jedan s njim, i na oba smo pustili iste exploite. Bez Guarda vault je izgubio 200, 48,9 i 20 ETH, a s Guardom je svaki napad završio revertom. [KLIK] Obične transakcije prošle su sve, 20 od 20. Iskreno, to je lokalni chain i demo ugovori s greškama koje smo namjerno ostavili. Ali napadi su stvarni, nisu animacija.</aside>
+    </section>
+
+    <!-- ============================================================ Q2 · How do you know a transaction is suspicious? Two lanes, animated by ENTER.rules / STEP.rules:
+         lane 1, the rules inside the contract: transactions run through four gates, one passes into the contract, each attack stops at the gate whose rule it breaks (the custom error is the Guard's own, contracts/src/firewall/IBreachZeroGuard.sol).
+         On the click, lane 2: a large payout goes to the screener, is simulated on a copy of the chain and signed; an admin call is not signed and the contract refuses it (AttestationRequired). -->
+    <section class="slide ink rl apx" data-enter="rules" data-steps="1">
+      <h1 class="h1 r" data-en="How we know it is suspicious.<span class='f'>Two levels of checks.</span>">Kako znamo da je sumnjiva.<span class="f">Dvije razine provjere.</span></h1>
+      <div class="rl-lanes r" style="--d: 150">
+        <div class="rl-lane a">
+          <div class="rl-lb"><b>1</b><span data-en="Rules in the contract">Pravila u ugovoru</span><small data-en="They work even when we are offline.">Rade i kad nas nema.</small></div>
+          <div class="rl-tr">
+            <div class="rl-line"></div>
+            <div class="rl-n src" style="--x: 70"><i data-i="tx" data-s="40"></i></div>
+            <div class="rl-g" style="--x: 300"><i data-i="rotate" data-s="40"></i><span class="gl" data-en="Re-entry">Ponovni ulaz</span><em></em></div>
+            <div class="rl-g" style="--x: 530"><i data-i="layers" data-s="40"></i><span class="gl" data-en="Outflow cap">Limit odljeva</span><em></em></div>
+            <div class="rl-g" style="--x: 760"><i data-i="clock" data-s="40"></i><span class="gl" data-en="In and out, same block">Ulaz i izlaz u istom bloku</span><em></em></div>
+            <div class="rl-g" style="--x: 990"><i data-i="shield" data-s="40"></i><span class="gl" data-en="Invariants">Invarijante</span><em></em></div>
+            <div class="rl-n vault" style="--x: 1240"><i data-i="code" data-s="46"></i><span class="gl" data-en="Your contract">Vaš ugovor</span><u><i data-i="check" data-s="30" data-w="3"></i></u></div>
           </div>
         </div>
-        <div class="tile tk r" style="grid-column: span 5; --d: 300">
-          <div class="tk-h"><span class="big">Off-chain</span><span class="tk-p">src/breachzero/firewall/</span></div>
-          <div class="tk-l">
-            <b>Python</b><span>web3.py</span>
-            <b>Anvil fork</b><span data-en="The screener simulates on it: about 0.1 s for the fork, 208 to 277 ms per answer.">Screener simulira na njemu: oko 0,1 s za fork, 208 do 277 ms po odgovoru.</span>
-            <b data-en="Detectors">Detektori</b><span data-en="The verdict service and the guardian use the monitor's detectors.">Verdict servis i guardian koriste detektore iz monitora.</span>
-            <b>API · CLI</b><span><code>/api/firewall</code> <code>breachzero firewall drill</code></span>
+        <div class="rl-lane b" data-step="1">
+          <div class="rl-lb"><b>2</b><span data-en="Large payouts and admin calls">Velike isplate i admin funkcije</span><small data-en="The contract verifies the signature.">Ugovor provjeri potpis.</small></div>
+          <div class="rl-tr">
+            <div class="rl-line"></div>
+            <div class="rl-n src" style="--x: 70"><i data-i="tx" data-s="40"></i></div>
+            <div class="rl-sc" style="--x: 450"><div class="rl-sc-h">Screener</div><div class="rl-sc-s" data-en="simulates on a copy of the chain">simulira na kopiji lanca</div><div class="rl-bar"><i></i></div><div class="rl-sc-v"></div></div>
+            <div class="rl-g" style="--x: 990"><i data-i="key" data-s="40"></i><span class="gl" data-en="Signature check">Provjera potpisa</span><em></em></div>
+            <div class="rl-n vault" style="--x: 1240"><i data-i="code" data-s="46"></i><span class="gl" data-en="Your contract">Vaš ugovor</span><u><i data-i="check" data-s="30" data-w="3"></i></u></div>
           </div>
         </div>
       </div>
-      <aside class="note" data-en="Question 1: what is the Guard built with?">Pitanje 1: na kojim tehnologijama Guard radi?</aside>
+      <aside class="note" data-en="Question 2: how do you know a transaction is suspicious? We have two levels. The first is rules written into the contract itself: protection against re-entry, a cap on how much money may leave per transaction, per block and per hour, no money in and out in the same block, and the protocol's invariants. They work even when we are offline. [CLICK] The second level is for large payouts and admin functions: our screener simulates that exact transaction on a copy of the chain and signs it only if it is clean. The contract verifies the signature.">Pitanje 2: kako znate da je transakcija sumnjiva? Imamo dvije razine. Prva su pravila zapisana u samom ugovoru: zaštita od ponovnog ulaza, limit koliko novca smije izaći po transakciji, po bloku i po satu, zabrana ulaza i izlaza u istom bloku i invarijante protokola. Ona rade i kad nas nema. [KLIK] Druga razina vrijedi za velike isplate i admin funkcije: naš screener simulira baš tu transakciju na kopiji lanca i potpiše je tek ako je čista. Ugovor provjeri potpis.</aside>
     </section>
 
-    <!-- ============================================================ Q2 · How does the Guard stop a transaction, and why does it not stand in front like Cloudflare? -->
-    <section class="slide apx">
-      <h1 class="h1 r" data-en="A hook, not a gateway.<span class='f'>On a chain nothing stands in front: the check is in the contract.</span>">Hook, a ne gateway.<span class="f">Na blockchainu ništa ne stoji ispred: provjera je u ugovoru.</span></h1>
-      <div class="grid gates">
-        <div class="tile k qt r" style="grid-column: span 4; --d: 150">
-          <div class="ic num">1</div>
-          <div class="big" data-en="Rules inside the contract">Pravila u ugovoru</div>
-          <p data-en="A reentrancy lock, outflow caps per transaction, block and hour, no money in and out in the same block, the protocol's own invariants. <b>They work even when we are offline.</b>">Reentrancy lock, limiti odljeva po transakciji, bloku i satu, zabrana ulaza i izlaza u istom bloku, invarijante protokola. <b>Rade i kad nas nema.</b></p>
-          <span class="qarrow"><i data-i="arrow" data-s="20" data-w="2.5"></i></span>
-        </div>
-        <div class="tile qt r" style="grid-column: span 4; --d: 300">
-          <div class="ic num">2</div>
-          <div class="big" data-en="A signature above the threshold">Potpis iznad praga</div>
-          <p data-en="For large amounts and admin functions our screener simulates the transaction and signs it. <b>The contract verifies the signature.</b>">Za velike iznose i admin funkcije naš screener simulira transakciju i potpiše je. <b>Ugovor provjeri potpis.</b></p>
-          <span class="qarrow"><i data-i="arrow" data-s="20" data-w="2.5"></i></span>
-        </div>
-        <div class="tile l qt r" style="grid-column: span 4; --d: 450">
-          <div class="ic num">3</div>
-          <div class="big" data-en="A hold on the largest payouts">Odgoda najvećih isplata</div>
-          <p data-en="The payout waits for a verdict. After the deadline anyone can finalize it, so <b>money can never stay locked.</b>">Isplata čeka presudu. Nakon roka svatko je može dovršiti, pa <b>novac ne može ostati zarobljen.</b></p>
-        </div>
-      </div>
-      <div class="qfoot r" style="--d: 600" data-en="Fails a check: <b>revert, in the same transaction.</b> The contract trusts no argument: it measures what comes in and what goes out from its own balance. The monitor can also pause one part of the contract, for a bounded time.">Ne prođe provjeru: <b>revert, u istoj transakciji.</b> Ugovor ne vjeruje argumentima: ulaz i izlaz mjeri iz vlastitog stanja. Monitor uz to može pauzirati jedan dio ugovora, na ograničeno vrijeme.</div>
-      <aside class="note" data-en="Question 2: how does the Guard actually stop a transaction, and why does it not stand in front like Cloudflare?">Pitanje 2: kako Guard zapravo zaustavi transakciju i zašto ne stoji ispred, kao Cloudflare?</aside>
-    </section>
-
-    <!-- ============================================================ Q3 · What if BreachZero itself is hacked or down? -->
-    <section class="slide apx">
-      <h1 class="h1 r" data-en="The Guard can block or delay.<span class='f'>It can never move money.</span>">Guard može blokirati ili odgoditi.<span class="f">Nikad ne može pomaknuti novac.</span></h1>
-      <div class="grid">
-        <div class="tile k qt r" style="grid-column: span 4; --d: 150">
-          <div class="ic"><i data-i="lock" data-s="42"></i></div>
-          <div class="big" data-en="If someone steals our key">Ako nam ukradu ključ</div>
-          <p data-en="They can approve only what your contract would allow anyway. No role can move funds or change who gets paid.">Mogu odobriti samo ono što bi vaš ugovor ionako dopustio. Nijedna uloga ne može pomaknuti sredstva ni promijeniti primatelja.</p>
-        </div>
-        <div class="tile qt r" style="grid-column: span 4; --d: 300">
-          <div class="ic"><i data-i="clock" data-s="42"></i></div>
-          <div class="big" data-en="If our service goes down">Ako nam servis padne</div>
-          <p data-en="Small amounts keep flowing: the on-chain rules need nothing from us. Large ones go into a hold with a deadline, then anyone can finalize them. Admin functions wait in the meantime.">Mali iznosi prolaze dalje: pravila u ugovoru ne trebaju ništa od nas. Veliki idu na odgodu s rokom, a zatim ih svatko može dovršiti. Admin funkcije za to vrijeme čekaju.</p>
-        </div>
-        <div class="tile l qt r" style="grid-column: span 4; --d: 450">
-          <div class="ic"><i data-i="key" data-s="42"></i></div>
-          <div class="big" data-en="Who controls the settings">Tko upravlja postavkama</div>
-          <p data-en="You do. Every change of limits and roles goes through your own timelock. One switch turns the Guard off completely.">Vi. Svaka promjena limita i uloga ide kroz vaš timelock. Jedan prekidač potpuno isključuje Guard.</p>
-        </div>
-      </div>
-      <aside class="note" data-en="Question 3: what if BreachZero itself is hacked, or goes down?">Pitanje 3: što ako hakiraju ili sruše sam BreachZero?</aside>
-    </section>
-
-    <!-- ============================================================ Q4 · Will it block ordinary users? -->
-    <section class="slide apx">
-      <h1 class="h1 r" data-en="Ordinary users feel nothing.<span class='f'>It is strict only with large amounts.</span>">Obični korisnici ne osjete ništa.<span class="f">Strog je samo prema velikim iznosima.</span></h1>
-      <div class="grid">
-        <div class="tile k qt r" style="grid-column: span 4; --d: 150">
-          <div class="ic"><i data-i="users" data-s="42"></i></div>
-          <div class="big" data-en="Small transactions">Male transakcije</div>
-          <p data-en="Pass with no signature and none of our services. In the drill <b>20 of 20</b> ordinary calls went through the Guard.">Prolaze bez potpisa i bez ijednog našeg servisa. U drillu je <b>20 od 20</b> običnih poziva prošlo kroz Guard.</p>
-        </div>
-        <div class="tile qt r" style="grid-column: span 4; --d: 300">
-          <div class="ic"><i data-i="zap" data-s="42"></i></div>
-          <div class="big" data-en="Large payouts">Velike isplate</div>
-          <p data-en="The screener simulates that exact call and signs it: <b>208 to 277 ms</b> per answer, on a local fork.">Screener simulira baš taj poziv i potpiše ga: <b>208 do 277 ms</b> po odgovoru, na lokalnom forku.</p>
-        </div>
-        <div class="tile l qt r" style="grid-column: span 4; --d: 450">
-          <div class="ic"><i data-i="clock" data-s="42"></i></div>
-          <div class="big" data-en="The largest payouts">Najveće isplate</div>
-          <p data-en="They wait in the contract. The worst case is bounded and tested: with the demo settings the payout arrives <b>within 10 hours</b>, even with our services working against you.">Čekaju u ugovoru. Najgori slučaj je ograničen i testiran: s demo postavkama isplata stigne <b>najkasnije za 10 sati</b>, čak i kad naši servisi rade protiv vas.</p>
-        </div>
-      </div>
-      <aside class="note" data-en="Question 4: will the Guard block ordinary users too?">Pitanje 4: neće li Guard blokirati i obične korisnike?</aside>
-    </section>
-
-    <!-- ============================================================ Q5 · What does it cost? -->
-    <section class="slide apx">
-      <h1 class="h1 r" data-en="The price is gas.<span class='f'>About 24 thousand on an ordinary withdrawal.</span>">Cijena je gas.<span class="f">Oko 24 tisuće na običnoj isplati.</span></h1>
-      <div class="grid">
-        <div class="tile k qt r" style="grid-column: span 4; --d: 150">
-          <div class="ic num" style="font-size: 160px">+24k</div>
-          <div class="big" data-en="Ordinary withdrawal">Obična isplata</div>
-          <p data-en="1 ETH out: 54,048 gas without the Guard, 78,459 with it.">Isplata 1 ETH: 54.048 gasa bez Guarda, 78.459 s Guardom.</p>
-        </div>
-        <div class="tile qt r" style="grid-column: span 4; --d: 300">
-          <div class="ic num" style="font-size: 160px">+69k</div>
-          <div class="big" data-en="Signed withdrawal">Potpisana isplata</div>
-          <p data-en="6 ETH with the screener's signature: 122,652 gas. Only for amounts above the threshold.">6 ETH s potpisom screenera: 122.652 gasa. Samo za iznose iznad praga.</p>
-        </div>
-        <div class="tile l qt r" style="grid-column: span 4; --d: 450">
-          <div class="ic num" style="font-size: 160px">20 KB</div>
-          <div class="big" data-en="Code in the contract">Kod u ugovoru</div>
-          <p data-en="The guarded vault is 20,638 bytes; the EIP-170 limit is 24,576. A contract with a large body of its own may not fit.">Zaštićeni vault ima 20.638 bajtova, a limit EIP-170 je 24.576. Ugovor s puno vlastitog koda možda neće stati.</p>
-        </div>
-      </div>
-      <aside class="note" data-en="Question 5: what does the Guard cost?">Pitanje 5: koliko Guard košta?</aside>
-    </section>
-
-    <!-- ============================================================ Q6 · What do you not solve? -->
-    <section class="slide apx">
-      <h1 class="h1 r" data-en="We never say a contract is secure.<span class='f'>Here is where the limits are.</span>">Nikad ne kažemo da je ugovor siguran.<span class="f">Evo gdje su granice.</span></h1>
-      <div class="grid">
-        <div class="tile qt sm r" style="grid-column: span 3; --d: 150">
-          <div class="ic"><i data-i="key" data-s="42"></i></div>
-          <div class="big" data-en="Keys and infrastructure">Ključevi i infrastruktura</div>
-          <p data-en="Binance, Oct 29: about <b>$6.3B</b>. A breach of infrastructure, not a contract bug. We do not solve that.">Binance, 29. 10.: oko <b>6,3 mlrd $</b>. Proboj infrastrukture, a ne greška u ugovoru. To ne rješavamo.</p>
-        </div>
-        <div class="tile qt sm r" style="grid-column: span 3; --d: 250">
-          <div class="ic"><i data-i="code" data-s="42"></i></div>
-          <div class="big" data-en="Contracts already live">Već deployani ugovori</div>
-          <p data-en="The team adds the Guard to its own contract before deploy. A contract that is already live cannot get it.">Tim sam ugrađuje Guard u svoj ugovor prije deploya. Ugovor koji je već vani ne može ga dobiti.</p>
-        </div>
-        <div class="tile qt sm r" style="grid-column: span 3; --d: 350">
-          <div class="ic"><i data-i="layers" data-s="42"></i></div>
-          <div class="big" data-en="Our reach">Naš doseg</div>
-          <p data-en="Code exploits are <b>59% of incidents</b> but about <b>11.5% of the money</b>. CertiK, first half of 2026.">Exploiti koda su <b>59 % incidenata</b>, ali oko <b>11,5 % novca</b>. CertiK, prva polovica 2026.</p>
-        </div>
-        <div class="tile k qt sm r" style="grid-column: span 3; --d: 450">
-          <div class="ic"><i data-i="zap" data-s="42"></i></div>
-          <div class="big" data-en="The Guard is a prototype">Guard je prototip</div>
-          <p data-en="The drill passed <b>40 of 40</b> steps, on a local chain with demo contracts. It has not run on a public network yet, and the Guard has had no external audit.">Drill je prošao <b>40 od 40</b> koraka, na lokalnom chainu s demo ugovorima. Na javnoj mreži još nije radio, a vanjskog audita Guarda nema.</p>
-        </div>
-      </div>
-      <aside class="note" data-en="Question 6: what does BreachZero not solve?">Pitanje 6: što BreachZero ne rješava?</aside>
-    </section>
-
-    <!-- ============================================================ Q7 · Who is the competition? -->
+    <!-- ============================================================ Q3 · Who is the competition? -->
     <section class="slide apx">
       <h1 class="h1 r" data-en="A firewall in the contract is not a new idea.<span class='f'>Our goal: rules for that exact contract.</span>">Firewall u ugovoru nije nova ideja.<span class="f">Naš cilj: pravila za baš taj ugovor.</span></h1>
       <div class="grid">
@@ -903,47 +824,33 @@ body.notes #notes { display: block; }
           <p data-en="Caps and invariants set for that exact contract and checked by replaying real exploits against it before deploy. Small transactions need nobody, and none of our roles can move money.">Limiti i invarijante postavljeni za baš taj ugovor i provjereni ponavljanjem stvarnih exploita prije deploya. Male transakcije ne trebaju nikoga, a nijedna naša uloga ne može pomaknuti novac.</p>
         </div>
       </div>
-      <aside class="note" data-en="Question 7: who is the competition, and how are you different?">Pitanje 7: tko je konkurencija i po čemu ste drugačiji?</aside>
+      <div class="qfoot r" style="--d: 600" data-en="<b>Hypernative and Forta</b> guard after deploy, but they have never seen your code. We attacked it first, so the Guard guards exactly those holes.">Hypernative i Forta čuvaju nakon deploya, ali vaš kod nikad nisu vidjeli. <b>Mi smo ga prvo napali, pa Guard čuva baš te rupe.</b></div>
+      <aside class="note" data-en="Question 3: how are you different from Forta, Venn and Hypernative? A firewall in the contract is not a new idea; Forta and Venn have one. The difference is where the rules come from. With them it is a generic risk model or an operator's policy. We first attacked your contract ourselves, found the holes and proved them with an exploit, so the Guard guards exactly those holes. Hypernative and Forta have never seen your code. And by the way, we found no independently verified case of an in-contract firewall stopping an exploit on mainnet, so the space is still open.">Pitanje 3: po čemu ste drugačiji od Forte, Venna i Hypernativea? Firewall u ugovoru nije nova ideja, Forta i Venn ga imaju. Razlika je odakle dolaze pravila. Kod njih je to generički model rizika ili politika operatera. Mi smo vaš ugovor prvo sami napali, pronašli rupe i dokazali ih exploitom, pa Guard čuva baš te rupe. Hypernative i Forta vaš kod nikad nisu vidjeli. Usput, nismo našli neovisno potvrđen slučaj da je ijedan firewall u ugovoru zaustavio exploit na mainnetu, pa je prostor još otvoren.</aside>
     </section>
 
-    <!-- ============================================================ Q8 · Where do the numbers come from? -->
-    <section class="slide apx">
-      <h1 class="h1 r" data-en="Every number has a source.">Svaka brojka ima izvor.</h1>
-      <div class="grid">
-        <div class="tile r" style="grid-column: span 12; --d: 150; padding: 0">
-          <div class="qa-t sources">
-            <div class="hd" data-en="Claim">Tvrdnja</div><div class="hd" data-en="Source">Izvor</div>
-            <div><b data-en="13,637 ETH · €27.1M · 37 exploits">13.637 ETH · 27,1 mil. € · 37 exploita</b></div><div data-en="DefiLlama Hacks, Oct 1 – Nov 27, 2026: code exploits of DeFi protocols with a known cause and loss (no stolen keys, no infrastructure), $29.6M. ETH at the price on the day of each theft (CoinGecko). By DefiLlama's classification without that clean-up: 45 exploits, $34.5M.">DefiLlama Hacks, 1. 10. – 27. 11. 2026.: exploiti koda DeFi protokola s poznatim uzrokom i gubitkom (bez ukradenih ključeva i infrastrukture), 29,6 mil. $. ETH po cijeni na dan svake krađe (CoinGecko). Po DefiLlaminoj klasifikaciji bez tog čišćenja: 45 exploita, 34,5 mil. $.</div>
-            <div><b data-en="Every other day">Svaki drugi dan</b></div><div data-en="Same data: an exploit on 30 of the 58 days.">Isti podaci: exploit na 30 od 58 dana.</div>
-            <div><b data-en="X100 · $4.75M · one transaction">X100 · 4,75 mil. $ · jedna transakcija</b></div><div data-en="DefiLlama, Oct 24, 2026: with a flash loan of about 1.94M USDT the attacker won two of three Senate seats and passed a treasury proposal in the same transaction.">DefiLlama, 24. 10. 2026.: flash loanom od oko 1,94 mil. USDT napadač je osvojio dva od tri mjesta u Senatu i u istoj transakciji izglasao prijedlog nad riznicom.</div>
-            <div><b data-en="+181% on last year (78 → 219)">+181 % u odnosu na lani (78 → 219)</b></div><div data-en="DefiLlama Hacks, Jan 1 – Nov 27 of 2025 and 2026, DefiLlama's own classification for both (code exploits of DeFi protocols, no stolen keys or infrastructure, without our manual clean-up): 78 and 219. Money: $582.6M → $1,006.1M (+73%). The same period in 2021–2024: 79 to 107 a year.">DefiLlama Hacks, 1. 1. – 27. 11. 2025. i 2026., DefiLlamina klasifikacija za obje godine (exploiti koda na DeFi protokolima, bez ukradenih ključeva i infrastrukture, bez našeg ručnog čišćenja): 78 i 219. Novac: 582,6 → 1.006,1 mil. $ (+73 %). Isto razdoblje 2021.–2024.: od 79 do 107 godišnje.</div>
-            <div><b data-en="½ had a public audit">½ s javnim auditom</b></div><div data-en="ack3 and CTU Prague, arXiv preprint 2608.13792 (CryptoSlate, Sep 13, 2026): in the first half of 2026, 68 of 135 incidents hit projects with a public audit. The authors say it is not a measure of how well audits work.">ack3 i ČVUT u Pragu, preprint arXiv 2608.13792 (CryptoSlate, 13. 9. 2026.): u prvoj polovici 2026. 68 od 135 incidenata pogodilo je projekte s javnim auditom. Autori kažu da to nije mjera učinkovitosti audita.</div>
-            <div><b data-en="Agents have learned to hack: 56% of the 2025 attacks · 207 of 405">Agenti su naučili hakirati: 56 % napada iz 2025. · 207 od 405</b></div><div data-en="Anthropic, SCONE-bench, Dec 1, 2025: on vulnerabilities exploited after the models' knowledge cutoff, the share AI agents exploited on their own went from 2% to 55.88% in one year ($5,000 to $4.6M in simulated funds); that value doubled roughly every 1.3 months. 207 of 405: ten models together on contracts already hacked. Anthropic: more than half of the blockchain exploits carried out in 2025 could have been executed autonomously by current AI agents. No hack has yet been publicly confirmed as carried out by an AI agent.">Anthropic, SCONE-bench, 1. 12. 2025.: na ranjivostima iskorištenima nakon granice znanja modela udio koji su AI agenti sami iskoristili porastao je u godinu dana s 2 % na 55,88 % (s 5.000 $ na 4,6 mil. $ simuliranih sredstava); ta se vrijednost udvostručavala otprilike svakih 1,3 mjeseca. 207 od 405: deset modela zajedno, na već hakiranim ugovorima. Anthropic: više od polovice exploita izvedenih 2025. današnji AI agenti mogli su izvesti sami. Nijedan hak još nije javno potvrđen kao djelo AI agenta.</div>
-            <div><b data-en="−200 · −48.9 · −20 ETH against 0 · 20 of 20">−200 · −48,9 · −20 ETH naspram 0 · 20 od 20</b></div><div data-en="Our drill (breachzero firewall drill), Nov 29, 2026: a local Anvil chain, demo contracts with defects left in on purpose, 40 of 40 steps. One run on one machine, not a measure for a real protocol.">Naš drill (breachzero firewall drill), 29. 11. 2026.: lokalni Anvil chain, demo ugovori s namjerno ostavljenim greškama, 40 od 40 koraka. Jedno pokretanje na jednom računalu, ne mjera za stvarni protokol.</div>
-            <div><b data-en="+24k · +69k gas · 20 KB">+24k · +69k gasa · 20 KB</b></div><div data-en="test/firewall/Gas.t.sol: single transactions on two identical vaults, without and with the Guard; not a benchmark. Runtime size from the full build.">test/firewall/Gas.t.sol: pojedinačne transakcije na dva ista vaulta, bez i s Guardom; nije benchmark. Veličina koda iz punog builda.</div>
-            <div><b data-en="59% of incidents · 11.5% of the money">59 % incidenata · 11,5 % novca</b></div><div data-en="CertiK Hack3d, H1 2026: 204 of 344 incidents were code vulnerabilities, $151.6M of $1.316B.">CertiK Hack3d, prva polovica 2026.: 204 od 344 incidenta bile su ranjivosti koda, 151,6 mil. $ od 1,316 mlrd $.</div>
-          </div>
+    <!-- ============================================================ Q4 · How big is the market? research/03_trziste_poslovni_model.md: DefiLlama stablecoins (25 Nov 2026), Etherscan-family verified contracts (Jan–Oct 2026, own average), analyst estimates of the audit market (Stratistics MRC, Marketintelo), S&P Global press release (17 Sep 2026) -->
+    <section class="slide apx mkt">
+      <h1 class="h1 r" data-en="The market.<span class='f'>More contracts, more money, the big players are in.</span>">Tržište.<span class="f">Sve više ugovora i novca, a veliki igrači već ulaze.</span></h1>
+      <div class="grid mk-g">
+        <div class="tile k qt r" style="grid-column: span 6; --d: 150">
+          <div class="ic num"><span data-count="284">284</span><small data-en="B $">mlrd $</small></div>
+          <p data-en="sits in smart contracts in <b>stablecoins alone</b>.">stoji u pametnim ugovorima, <b>samo u stablecoinima</b>.</p>
+        </div>
+        <div class="tile qt r" style="grid-column: span 6; --d: 250">
+          <div class="ic num"><span data-count="52000">52.000</span><small data-en="/ mo">/ mj.</small></div>
+          <p data-en="new <b>verified</b> contracts a month on Ethereum, Base, Arbitrum and BNB.">novih <b>verificiranih</b> ugovora mjesečno na Ethereumu, Baseu, Arbitrumu i BNB-u.</p>
+        </div>
+        <div class="tile qt r" style="grid-column: span 6; --d: 350">
+          <div class="ic num" data-en="0.7–1.8<small>B $ / yr</small>">0,7–1,8<small>mlrd $ / god.</small></div>
+          <p data-en="the smart contract audit market, analysts' estimate, <b>growing about 20% a year</b>.">tržište audita pametnih ugovora, procjena analitičara, <b>rast oko 20&nbsp;% godišnje</b>.</p>
+        </div>
+        <div class="tile l qt r" style="grid-column: span 6; --d: 450">
+          <div class="ic num mk-deal">S&amp;P <span class="mk-ar"><i data-i="arrow" data-s="64" data-w="2.5"></i></span> OpenZeppelin</div>
+          <p data-en="S&amp;P Global is buying OpenZeppelin (Sep 2026). <b>The big players see it.</b>">S&amp;P Global kupuje OpenZeppelin (rujan 2026.). <b>Veliki igrači to vide.</b></p>
         </div>
       </div>
-      <aside class="note" data-en="Question 8: where do the numbers come from?">Pitanje 8: odakle brojke?</aside>
-    </section>
-
-    <!-- ============================================================ Q9 · Does it work? The firewall drill: the same three exploits against two identical vaults, one with the Guard; on the click, ordinary traffic -->
-    <section class="slide ink tw apx" data-enter="twins" data-steps="1">
-      <div class="swap-h r">
-        <h1 class="h1 ha" data-en="Tested in our drill.<span class='f'>Without the Guard, a loss. With it, a revert.</span>">Testirano u našem drillu.<span class="f">Bez Guarda gubitak, s Guardom revert.</span></h1>
-        <h1 class="h1 hb" data-en="Ordinary transactions go through.<span class='f'>All 20 out of 20.</span>">Obične transakcije prolaze.<span class="f">Svih 20 od 20.</span></h1>
-      </div>
-      <div class="tw-t r" style="--d: 150">
-        <div class="tw-hd"></div>
-        <div class="tw-hd" data-en="Without the Guard">Bez Guarda</div>
-        <div class="tw-hd g"><span id="twMark" style="display: inline-flex"></span><span data-en="With the Guard">S Guardom</span></div>
-        <div class="tw-row" data-v="200"><div class="tw-at"><code>reentrancy</code></div><div class="tw-open"><b></b></div><div class="tw-g"><b></b><span class="tw-err">REVERT<small>GuardReentrancy</small></span></div></div>
-        <div class="tw-row" data-v="48.865"><div class="tw-at"><code>flash loan</code></div><div class="tw-open"><b></b></div><div class="tw-g"><b></b><span class="tw-err">REVERT<small>OracleDeviation</small></span></div></div>
-        <div class="tw-row" data-v="20"><div class="tw-at"><code>rebate drain</code></div><div class="tw-open"><b></b></div><div class="tw-g"><b></b><span class="tw-err">REVERT<small>InvariantViolated</small></span></div></div>
-        <div class="tw-row legit" data-v="20"><div class="tw-at" data-en="ordinary transactions">obične transakcije</div><div class="tw-open"><b></b></div><div class="tw-g"><b></b><span class="tw-ok"><i data-i="check" data-s="34" data-w="3"></i></span></div></div>
-      </div>
-      <aside class="note" data-en="Question 9: does it actually work? Our drill on a local chain with demo contracts: the same exploits against two identical vaults. [CLICK] Ordinary traffic.">Pitanje 9: radi li to stvarno? Naš drill na lokalnom chainu s demo ugovorima: isti exploiti na dva ista vaulta. [KLIK] Obične transakcije.</aside>
+      <div class="mk-src r" style="--d: 600" data-en="DefiLlama stablecoins, Nov 25, 2026 · Etherscan, Basescan, Arbiscan, BscScan verified contracts, Jan–Oct 2026 average (our calculation) · Stratistics MRC 1/2026, Marketintelo 5/2026 (estimates differ widely) · S&amp;P Global press release, Sep 17, 2026">DefiLlama stablecoini, 25. 11. 2026. · Etherscan, Basescan, Arbiscan, BscScan verificirani ugovori, prosjek sij.–lis. 2026. (naš izračun) · Stratistics MRC 1/2026, Marketintelo 5/2026 (procjene se jako razlikuju) · S&amp;P Global, priopćenje 17. 9. 2026.</div>
+      <aside class="note" data-en="Question 4: how big is the market? In smart contracts, stablecoins alone hold 284 billion dollars. On the four largest EVM chains about 52 thousand new verified contracts come out every month. Analysts put the audit market at 0.7 to 1.8 billion dollars a year, growing about 20 percent. S&amp;P Global bought OpenZeppelin this autumn, which means the big players see it.">Pitanje 4: koliko je tržište? U pametnim ugovorima samo u stablecoinima stoji 284 milijarde dolara. Na četiri najveća EVM lanca svaki mjesec izađe oko 52 tisuće novih verificiranih ugovora. Analitičari tržište audita procjenjuju na 0,7 do 1,8 milijardi dolara godišnje, uz rast oko 20 posto. S&amp;P Global ove je jeseni kupio OpenZeppelin, što znači da veliki igrači to vide.</aside>
     </section>
 
   </main>
@@ -1441,6 +1348,90 @@ body.notes #notes { display: block; }
       rows.forEach(reset);
       return stop;
     },
+    // Q2 · the rules: lane 1 runs on its own (one ordinary payout into the contract, then four attacks, each stopped by the gate whose rule it breaks);
+    // STEP.rules starts lane 2 on the click (a large payout simulated and signed, an admin call not signed and refused). Both loop until the slide leaves.
+    rules(s) {
+      const lanes = [...s.querySelectorAll(".rl-lane")].map((ln) => {
+        const tr0 = ln.querySelector(".rl-tr"), tk = document.createElement("div");
+        tr0.querySelector(".rl-tk")?.remove();   // ENTER runs again on a language switch
+        tk.className = "rl-tk";
+        tk.innerHTML = '<div class="dot"></div><div class="lb"><span class="tx"></span><span class="sg"></span></div>';
+        tr0.append(tk);
+        return { ln, tk, gates: [...ln.querySelectorAll(".rl-g")], vault: ln.querySelector(".vault"), sc: ln.querySelector(".rl-sc"), gen: 0, timers: [] };
+      });
+      const xOf = (el) => +el.style.getPropertyValue("--x");
+      const place = (L, x) => { L.tk.style.transition = "none"; L.tk.style.setProperty("--x", x); void L.tk.offsetWidth; L.tk.style.transition = ""; };
+      const move = (L, x) => L.tk.style.setProperty("--x", x);
+      const reset = (L) => {
+        L.tk.className = "rl-tk"; place(L, 70);
+        L.gates.forEach((g) => { g.classList.remove("pass", "bad"); g.querySelector("em").innerHTML = ""; });
+        L.vault.classList.remove("ok");
+        if (L.sc) { L.sc.classList.remove("run", "good", "evil"); L.sc.querySelector(".rl-sc-v").textContent = ""; }
+      };
+      const stop = (L) => { L.gen++; L.timers.forEach(clearTimeout); L.timers.length = 0; reset(L); };
+      const loop = (L, items, one) => {
+        stop(L);
+        const g = L.gen;
+        const wait = (ms) => new Promise((res) => L.timers.push(setTimeout(() => g === L.gen && res(), ms)));
+        (async () => { for (;;) for (const it of items) { reset(L); await one(L, it, wait); } })();
+      };
+      const token = (L, label, cls) => { L.tk.querySelector(".tx").textContent = label; L.tk.querySelector(".sg").textContent = ""; L.tk.className = "rl-tk on " + cls; };
+      const flash = (L, gate) => { gate.classList.add("pass"); L.timers.push(setTimeout(() => gate.classList.remove("pass"), 450)); };
+      const refuse = async (L, gate, err, wait) => {
+        gate.querySelector("em").innerHTML = `REVERT<small>${err}</small>`;
+        gate.classList.add("bad"); L.tk.classList.add("hit");
+        await wait(1700);
+        L.tk.classList.remove("on"); await wait(450);
+      };
+      const arrive = async (L, wait) => {
+        move(L, xOf(L.vault)); await wait(600);
+        L.vault.classList.add("ok"); L.tk.classList.remove("on");
+        await wait(1300);
+      };
+      const A = [
+        { t: () => tr("0,5 ETH", "0.5 ETH") },
+        { t: () => "re-entry", stop: 0, err: "GuardReentrancy" },
+        { t: () => "−300 ETH", stop: 1, err: "TxOutflowCapExceeded" },
+        { t: () => "flash loan", stop: 2, err: "SameBlockRoundTrip" },
+        { t: () => "rebate drain", stop: 3, err: "InvariantViolated" },
+      ];
+      const oneA = async (L, it, wait) => {
+        token(L, it.t(), it.stop === undefined ? "" : "atk");
+        await wait(500);
+        for (let i = 0; i < L.gates.length; i++) {
+          move(L, xOf(L.gates[i])); await wait(620);
+          if (i === it.stop) return refuse(L, L.gates[i], it.err, wait);
+          flash(L, L.gates[i]); await wait(120);
+        }
+        await arrive(L, wait);
+      };
+      const B = [{ t: () => "50 ETH", good: true }, { t: () => "setFeeRecipient()", good: false }];
+      const oneB = async (L, it, wait) => {
+        const gate = L.gates[0], v = L.sc.querySelector(".rl-sc-v");
+        token(L, it.t(), "");
+        await wait(500);
+        move(L, 255); await wait(650);
+        L.sc.classList.add("run"); await wait(1100);
+        if (it.good) {
+          L.sc.classList.add("good"); v.textContent = tr("✓ čisto · potpisano", "✓ clean · signed");
+          L.tk.querySelector(".sg").textContent = tr("✓ potpis", "✓ signed"); L.tk.classList.add("signed");
+          await wait(700);
+          move(L, xOf(gate)); await wait(700);
+          flash(L, gate); await wait(150);
+          await arrive(L, wait);
+        } else {
+          L.sc.classList.add("evil"); v.textContent = tr("✕ sumnjivo · bez potpisa", "✕ suspicious · not signed");
+          L.tk.classList.add("atk");
+          await wait(800);
+          move(L, xOf(gate)); await wait(700);
+          await refuse(L, gate, "AttestationRequired", wait);
+        }
+      };
+      s._rl = { a: () => loop(lanes[0], A, oneA), b: (on) => (on ? loop(lanes[1], B, oneB) : stop(lanes[1])) };
+      lanes.forEach(reset);
+      s._rl.a();
+      return () => lanes.forEach(stop);
+    },
     // 11 · team: all photos rise in colour, then Antonija and Blaž grey out a beat later so Oliver has the focus. STEP.team moves it on each click.
     team(s) {
       s.classList.add("snap");
@@ -1530,6 +1521,7 @@ body.notes #notes { display: block; }
     },
     hook(s, step, entered) { const h = s._hook; if (step === 0) h.reset(); else h.run(entered); h.eur(step >= 2, entered); },
     twins(s, step, entered) { step === 0 ? s._tw.attacks() : s._tw.legit(entered); },
+    rules(s, step) { s._rl.b(step >= 1); },
     team(s, step, entered) {
       const people = s.querySelectorAll(".person");
       s.classList.toggle("snap", entered);
@@ -1601,7 +1593,7 @@ body.notes #notes { display: block; }
   setInterval(tick, 250);
   function showNotes() {
     const n = slides[cur].querySelector(".note");
-    notes.innerHTML = (n ? n.innerHTML : "") + `<small>${tr("→ dalje · ← natrag · T sat · N bilješke · L jezik · Q ili 1–8 pitanja · F cijeli ekran", "→ next · ← back · T timer · N notes · L language · Q or 1–8 questions · F fullscreen")}</small>`;
+    notes.innerHTML = (n ? n.innerHTML : "") + `<small>${tr("→ dalje · ← natrag · T sat · N bilješke · L jezik · Q ili 1–4 pitanja · F cijeli ekran", "→ next · ← back · T timer · N notes · L language · Q or 1–4 questions · F fullscreen")}</small>`;
   }
   let toastTimer;
   function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("on"), 1600); }
