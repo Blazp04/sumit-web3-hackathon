@@ -56,14 +56,14 @@ export default function Overview() {
             {d.loading || !d.checks ? "–" : Math.round(d.score * 100)}{d.checks > 0 && <span className="text-[44px]">%</span>}
           </div>
           <div>
-            <Cells items={ticks.length ? ticks : Array.from({ length: 24 }, () => null)} height={26} gap={3} radius={5} ok="var(--color-on-brand)" bad="var(--color-surface)" track="color-mix(in srgb, var(--color-on-brand) 14%, transparent)" />
+            <Cells items={ticks.length ? ticks : Array.from({ length: 24 }, () => null)} height={26} gap={3} radius={5} ok="var(--color-on-brand)" bad="var(--color-ink)" track="color-mix(in srgb, var(--color-on-brand) 14%, transparent)" />
             <p className="mt-3 text-[12.5px] font-medium">{d.checksPassed} of {d.checks} checks pass on current versions</p>
           </div>
         </section>
 
         {/* Each contract */}
         <Tile className="lg:col-span-7 lg:row-span-2">
-          <TileHead title="Contracts" aside={<Link to="/audits" className="flex items-center gap-1 text-[12.5px] font-semibold text-muted hover:text-ink">All audits <ArrowUpRight size={14} /></Link>} />
+          <TileHead title="Contracts" aside={<Link to="/audits" className="flex items-center gap-1 text-[12.5px] font-semibold text-ink hover:text-muted">All audits <ArrowUpRight size={14} /></Link>} />
           {d.loading ? <div className="space-y-3 px-7 pb-7">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-14" />)}</div> : d.latest.length === 0 ? (
             <Empty title="No audits yet" action={<Link to="/audits/new" className="text-[13px] font-semibold underline underline-offset-4">Start the first audit</Link>}>Each audited contract shows up here with its score.</Empty>
           ) : (
