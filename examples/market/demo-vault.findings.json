@@ -1,0 +1,83 @@
+[
+  {
+    "id": "F-001",
+    "title": "Loyalty rebate is paid out of the shared pool without reducing any liability",
+    "severity": "critical",
+    "category": "economic-logic",
+    "affected": [
+      "DemoCommunityVault.claimLoyaltyRebate"
+    ],
+    "description": "claimLoyaltyRebate() transfers 1% of the caller's deposit out of the vault. Neither the caller's balance nor totalDeposits is reduced, and nothing records that the caller already claimed.",
+    "impact": "Every claim removes ETH that the vault still owes to its members. Repeated claims drain the pool until withdrawals of honest members fail.",
+    "exploit_scenario": "Deposit any amount, then call claimLoyaltyRebate(). The vault's balance is now below totalDeposits. The call can be repeated.",
+    "recommendation": "Book the rebate against a liability (or pay it from a separately funded reserve) and limit claims.",
+    "evidence": [
+      "Documented as deliberate defect 2 in the fixture's NatSpec."
+    ],
+    "source": "fixture:demo-vault",
+    "recorded_steps": {
+      "invariant_id": 0,
+      "rationale": "Deposit, then claim the unbooked rebate.",
+      "steps": [
+        {
+          "contract": "target",
+          "function": "deposit()",
+          "args": [],
+          "value_wei": "1000000000000000000"
+        },
+        {
+          "contract": "target",
+          "function": "claimLoyaltyRebate()",
+          "args": [],
+          "value_wei": "0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-002",
+    "title": "setFeeRecipient has no access control",
+    "severity": "high",
+    "category": "access-control",
+    "affected": [
+      "DemoCommunityVault.setFeeRecipient"
+    ],
+    "description": "setFeeRecipient() is external and has no onlyOwner modifier, unlike setFee().",
+    "impact": "Any account can redirect every future withdrawal fee to itself.",
+    "exploit_scenario": "Call setFeeRecipient(attacker) from any account. Later withdrawals pay their fee to the attacker.",
+    "recommendation": "Restrict setFeeRecipient() to the owner.",
+    "evidence": [
+      "Documented as deliberate defect 1 in the fixture's NatSpec."
+    ],
+    "source": "fixture:demo-vault",
+    "recorded_steps": {
+      "invariant_id": 1,
+      "rationale": "Call the unprotected setter from an outside account.",
+      "steps": [
+        {
+          "contract": "target",
+          "function": "setFeeRecipient(address)",
+          "args": [
+            "$ACTOR"
+          ],
+          "value_wei": "0"
+        }
+      ]
+    }
+  },
+  {
+    "id": "F-003",
+    "title": "Fee changes take effect immediately, without a delay",
+    "severity": "low",
+    "category": "other",
+    "affected": [
+      "DemoCommunityVault.setFee"
+    ],
+    "description": "The owner can change feeBps up to the 10% cap in a single transaction. Members get no notice period before a higher fee applies to their withdrawals.",
+    "impact": "A member's pending withdrawal can be charged a fee that was raised in the same block. This is a trust assumption about the owner rather than a flaw an outside account can use.",
+    "exploit_scenario": "",
+    "recommendation": "Consider a timelock or an announcement period for fee increases.",
+    "evidence": [],
+    "source": "fixture:demo-vault"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "chainId": 31337,
+  "config": {
+    "demoSeedDepositWei": 10000000000000000000,
+    "demoTargetCodeHash": "0x2ced47df114a06bf4891e5a39158ca64ff026054c730772e3fb49779bcf529c1",
+    "evmVersion": "prague",
+    "groth16VerifierEscrow": "AuditEscrowGroth16",
+    "groth16VerifierHash": "0x4388a21c687fdd5f218d7e3d13190cac4c5355818d3605fd5fb811df468ee696",
+    "mockProofPrefix": "0xc26f238a",
+    "mockVerifierEscrow": "AuditEscrow",
+    "programVKey": "0x00c831c54af7685b2f060301e7ba3c7cab29a71e8d17ac3d3c0c864cf6cd6cf2",
+    "solc": "0.8.39",
+    "sp1CircuitVersion": "v6.1.0",
+    "sp1Version": "6.10.0"
+  },
+  "contracts": {
+    "AuditEscrow": {
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "codeHash": "0xd8b3295e06f2d1b30ebd1727a890475fe80b8955d3df6adbee6e9094ea9fe403"
+    },
+    "AuditEscrowGroth16": {
+      "address": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+      "codeHash": "0xac44cd59fdd7b4b0490ed15e8099fa6066f8b6771e1f743c8509404e19e293bb"
+    },
+    "DemoCommunityVault": {
+      "address": "0x61c36a8d610163660E21a8b7359e1Cac0C9133e1",
+      "codeHash": "0x2ced47df114a06bf4891e5a39158ca64ff026054c730772e3fb49779bcf529c1"
+    },
+    "DemoVaultSetup": {
+      "address": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "codeHash": "0x3781fe658d5546d44e77d6fde51b336f9cd0a2ee7f579ab584f1051ae5d2ee94"
+    },
+    "LocalMockVerifier": {
+      "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "codeHash": "0x31a92bf3413176b182edabe9f45f2e0415175819b572bd86ac599a2b46dc6126"
+    },
+    "MockUSDC": {
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "codeHash": "0x164193fd5ab0bcd32997134110b279009c040648ef36c04695b6fe59fb55827b"
+    },
+    "SP1VerifierGroth16": {
+      "address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+      "codeHash": "0x630719ce195e1ff3c54ff56fde3ca5a3410188fc07da294e7f51690015956257"
+    }
+  },
+  "roles": {
+    "arbiter": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "claimant": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+    "controller": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+    "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "donorA": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+    "donorB": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+    "operator": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "requester": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+    "sponsor": "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f",
+    "treasury": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+  },
+  "rpcUrl": "http://127.0.0.1:8545"
+}
