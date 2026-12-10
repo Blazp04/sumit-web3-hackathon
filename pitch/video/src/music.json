@@ -1,0 +1,15 @@
+{
+  "_note": "Three pieces at exactly 120 BPM so every cut can land on a beat: a_open under the splash and the light opening, b_tension under the dark beat (cut dead before the drop), c_main from the drop on 'That's why we built BreachZero' to the final chord on the tagline.",
+  "a_open": {
+    "model": "google/lyria-3-clip-preview",
+    "prompt": "Instrumental only, no vocals. Precise, modern electronic opening for a cybersecurity brand film, in A minor, exactly 120 BPM. 0:00 one deep sub impact with a glassy digital shimmer, like a laser cutting metal. 0:03-0:30 a focused, minimal groove: crisp ticking hi-hats, a muted pulsing synth bass on every beat, small glitchy digital clicks, a clean plucked synth motif, slowly building a sense of unease. Polished and premium, leaves plenty of room for a voice-over."
+  },
+  "b_tension": {
+    "model": "google/lyria-3-clip-preview",
+    "prompt": "Instrumental only, no vocals. Dark, tense electronic underscore in A minor, exactly 120 BPM. A low sustained drone, a heartbeat sub pulse on every beat, a dry ticking clock hi-hat, short distorted digital glitches, a staccato synth ostinato that builds steadily with rising filtered noise to a tense peak at the very end. Sparse enough for a voice-over. Serious and cold."
+  },
+  "c_main": {
+    "model": "google/lyria-3-pro-preview",
+    "prompt": "Instrumental only, no vocals, no vocal chops. Starts immediately at 0:00 with a huge cinematic drop: massive impact, wide bright supersaw chords, driving punchy drums, in A minor lifting to C major, exactly 120 BPM. After 0:08 it settles into a confident, determined modern electronic groove: tight drums, pulsing bass, sharp sequenced arpeggios like code executing, clean pads, designed to sit under a voice-over for a cybersecurity startup pitch film. One darker, heavier section in the middle, energy stays driving and positive, no long breakdowns, and it ends with one big resolving final chord that rings out. Premium, precise, powerful."
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "_note": "BreachZero pitch video, English. Three ElevenLabs eleven_v4 library voices spoken through OpenRouter (same voices as the SkyGuard pitch-en). [tags] are eleven_v4 delivery cues and are never shown. `display` maps words spelled for the voice back to how they are written on screen.",
+  "voices": {
+    "lead": {
+      "id": "ZzBnwUd5N5vZp018EN64",
+      "name": "Adrian"
+    },
+    "guide": {
+      "id": "vgY2u4uMeJ27m87AxkPi",
+      "name": "Daria"
+    },
+    "host": {
+      "id": "Q0Et7LOU7VpeoeCRQAVS",
+      "name": "Derek"
+    }
+  },
+  "model": "eleven_v4",
+  "via": "openrouter",
+  "language": "en",
+  "display": {
+    "dot-net": ".NET",
+    "Kozhul,": "Kožul,",
+    "Blazh": "Blaž",
+    "Perich,": "Perić,",
+    "I.T.O.,": "IT.O,",
+    "A.I.": "AI",
+    "Vooyeetsa,": "Vujica,"
+  },
+  "sections": [
+    {
+      "id": "open",
+      "lines": [
+        "week",
+        "dotnet",
+        "patch"
+      ]
+    },
+    {
+      "id": "dark",
+      "lines": [
+        "permanent",
+        "ai",
+        "audit"
+      ]
+    },
+    {
+      "id": "drop",
+      "lines": [
+        "built",
+        "before"
+      ]
+    },
+    {
+      "id": "sandbox",
+      "lines": [
+        "upload",
+        "attack"
+      ]
+    },
+    {
+      "id": "proof",
+      "lines": [
+        "faith",
+        "exploit"
+      ]
+    },
+    {
+      "id": "fix",
+      "lines": [
+        "fix",
+        "again",
+        "result"
+      ]
+    },
+    {
+      "id": "war",
+      "lines": [
+        "war",
+        "monitor"
+      ]
+    },
+    {
+      "id": "market",
+      "lines": [
+        "market",
+        "contracts",
+        "sp"
+      ]
+    },
+    {
+      "id": "model",
+      "lines": [
+        "single",
+        "subscribe"
+      ]
+    },
+    {
+      "id": "loop",
+      "lines": [
+        "others",
+        "close"
+      ]
+    },
+    {
+      "id": "team",
+      "lines": [
+        "antonija",
+        "oliver",
+        "blaz"
+      ]
+    },
+    {
+      "id": "end",
+      "lines": [
+        "name",
+        "tagline"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "week",
+      "voice": "lead",
+      "text": "[confident] Every week, someone finds a new way to attack software."
+    },
+    {
+      "id": "dotnet",
+      "voice": "guide",
+      "text": "Just days ago: thirteen infected dot-net packages, aimed at crypto developers."
+    },
+    {
+      "id": "patch",
+      "voice": "host",
+      "text": "[wry] Okay. So you patch it, you update... and you move on."
+    },
+    {
+      "id": "permanent",
+      "voice": "lead",
+      "text": "[serious] Not with a smart contract. Once it's deployed, the code is permanent... and it holds real money."
+    },
+    {
+      "id": "ai",
+      "voice": "guide",
+      "text": "And attackers aren't only human anymore. In July, an A.I. agent broke into Hugging Face. In Anthropic's tests, A.I. exploited over half of four hundred and five real, hacked contracts."
+    },
+    {
+      "id": "audit",
+      "voice": "host",
+      "text": "[deadpan] And the audit? Most protocols hacked this year had one."
+    },
+    {
+      "id": "built",
+      "voice": "lead",
+      "text": "[confident] That's why we built BreachZero."
+    },
+    {
+      "id": "before",
+      "voice": "guide",
+      "text": "BreachZero attacks your smart contract... before anyone else does."
+    },
+    {
+      "id": "upload",
+      "voice": "lead",
+      "text": "You upload your contract. BreachZero locks it in an isolated sandbox."
+    },
+    {
+      "id": "attack",
+      "voice": "guide",
+      "text": "Then an A.I. agent, with Slither, Echidna and Foundry, attacks it every way we know: reentrancy, flash loans, access control, multi-step attacks."
+    },
+    {
+      "id": "faith",
+      "voice": "host",
+      "text": "[firm] And no finding is taken on faith."
+    },
+    {
+      "id": "exploit",
+      "voice": "guide",
+      "text": "Every vulnerability needs an exploit test that actually breaks the contract, re-run by the harness itself."
+    },
+    {
+      "id": "fix",
+      "voice": "lead",
+      "text": "Then a second agent, on Claude Opus five point five, fixes the code. It can change the code, never the tests... so it can't cheat."
+    },
+    {
+      "id": "again",
+      "voice": "guide",
+      "text": "The fix goes into a fresh sandbox, and we attack it again, until every acceptance criterion passes."
+    },
+    {
+      "id": "result",
+      "voice": "host",
+      "text": "[impressed] Four vulnerabilities. Three serious. All proven, and fixed, in two rounds."
+    },
+    {
+      "id": "report",
+      "voice": "guide",
+      "text": "Plus a report: what was wrong, how we proved it, and what we changed."
+    },
+    {
+      "id": "war",
+      "voice": "lead",
+      "text": "[intense] After deployment... the real war begins."
+    },
+    {
+      "id": "monitor",
+      "voice": "guide",
+      "text": "Our monitor watches every transaction: flash loans, re-entry, admin calls, sudden outflows. When it spots an attack, it hits the contract's own brake, with your prior authorization."
+    },
+    {
+      "id": "market",
+      "voice": "lead",
+      "text": "And the market is huge. Smart contracts hold two hundred and eighty-four billion dollars in stablecoins alone."
+    },
+    {
+      "id": "contracts",
+      "voice": "guide",
+      "text": "Fifty-two thousand new verified contracts, every month. And top audit firms? Three-month waitlists, and over a hundred thousand dollars per audit."
+    },
+    {
+      "id": "sp",
+      "voice": "host",
+      "text": "[confident] S and P Global just bought OpenZeppelin."
+    },
+    {
+      "id": "single",
+      "voice": "lead",
+      "text": "Our model is simple: a Single Pass, from nine hundred and ninety dollars, before you deploy."
+    },
+    {
+      "id": "subscribe",
+      "voice": "guide",
+      "text": "Or subscribe, from four hundred and ninety a month: every release re-attacked, plus real-time monitoring."
+    },
+    {
+      "id": "others",
+      "voice": "lead",
+      "text": "Audit firms are slow and expensive. A.I. scanners flag what might be wrong. Monitoring only guards what's already live."
+    },
+    {
+      "id": "close",
+      "voice": "host",
+      "text": "[confident] We close the loop. Prove it. Fix it. Attack again... and keep guarding."
+    },
+    {
+      "id": "team",
+      "voice": "lead",
+      "text": "[warm] Behind it: a team that builds and runs real systems."
+    },
+    {
+      "id": "antonija",
+      "voice": "guide",
+      "text": "Antonija Kozhul, A.I. engineer at Sportradar, builds our agents."
+    },
+    {
+      "id": "oliver",
+      "voice": "guide",
+      "text": "Oliver Vooyeetsa, DevOps engineer at Sportradar, keeps it secure, and ready to scale."
+    },
+    {
+      "id": "blaz",
+      "voice": "guide",
+      "text": "And Blazh Perich, team lead at I.T.O., turns it all into a product."
+    },
+    {
+      "id": "name",
+      "voice": "lead",
+      "text": "[confident] BreachZero."
+    },
+    {
+      "id": "tagline",
+      "voice": "lead",
+      "text": "[warm] The last attack before production."
+    }
+  ],
+  "voiceTempo": 1.1,
+  "_cut": "'report' and 'team' are generated but left out of the film (the picture shows the report and the team heading), to stay under 3:00."
+}

@@ -1,0 +1,238 @@
+{
+  "_note": "BreachZero launch film, English, from the 2-minute pitch scenario. Same three ElevenLabs eleven_v4 library voices as the SkyGuard pitch-en and the pitch film: Adrian leads, Daria explains, Derek gives the short turns. [tags] are delivery cues and are never shown. `display` maps words spelled for the voice back to how they are written on screen.",
+  "voices": {
+    "lead": {
+      "id": "ZzBnwUd5N5vZp018EN64",
+      "name": "Adrian"
+    },
+    "guide": {
+      "id": "vgY2u4uMeJ27m87AxkPi",
+      "name": "Daria"
+    },
+    "host": {
+      "id": "Q0Et7LOU7VpeoeCRQAVS",
+      "name": "Derek"
+    }
+  },
+  "model": "eleven_v4",
+  "via": "openrouter",
+  "language": "en",
+  "voiceTempo": 1.06,
+  "display": {
+    "A.I.": "AI",
+    "A.I.-powered": "AI-powered",
+    "Vooyeetsa,": "Vujica,",
+    "Blazh": "Blaž",
+    "Perich,": "Perić,",
+    "I.T.O.": "IT.O"
+  },
+  "sections": [
+    {
+      "id": "clock",
+      "lines": [
+        "clock",
+        "drained"
+      ]
+    },
+    {
+      "id": "stolen",
+      "lines": [
+        "stolen",
+        "euros"
+      ]
+    },
+    {
+      "id": "agents",
+      "lines": [
+        "human",
+        "agents"
+      ]
+    },
+    {
+      "id": "drop",
+      "lines": [
+        "intro",
+        "what"
+      ]
+    },
+    {
+      "id": "sandbox",
+      "lines": [
+        "sandbox",
+        "fleet",
+        "glm",
+        "hunt"
+      ]
+    },
+    {
+      "id": "fix",
+      "lines": [
+        "find",
+        "ship"
+      ]
+    },
+    {
+      "id": "turn",
+      "lines": [
+        "second"
+      ]
+    },
+    {
+      "id": "web",
+      "lines": [
+        "web",
+        "alone",
+        "were"
+      ]
+    },
+    {
+      "id": "guard",
+      "lines": [
+        "guard",
+        "stop"
+      ]
+    },
+    {
+      "id": "keep",
+      "lines": [
+        "keep"
+      ]
+    },
+    {
+      "id": "team",
+      "lines": [
+        "team"
+      ]
+    },
+    {
+      "id": "end",
+      "lines": [
+        "name",
+        "tagline"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "clock",
+      "voice": "lead",
+      "text": "[serious] Twelve seconds. That's one block on Ethereum."
+    },
+    {
+      "id": "drained",
+      "voice": "guide",
+      "text": "In those twelve seconds, a hacker has already drained your smart contract."
+    },
+    {
+      "id": "stolen",
+      "voice": "lead",
+      "text": "And these are not small amounts. In the last two months alone, more than ten thousand ether has been stolen."
+    },
+    {
+      "id": "euros",
+      "voice": "host",
+      "text": "[deadpan] That's over twenty million euros."
+    },
+    {
+      "id": "human",
+      "voice": "guide",
+      "text": "And here's what's really alarming: the attacker doesn't have to be human anymore."
+    },
+    {
+      "id": "agents",
+      "voice": "lead",
+      "text": "[serious] More and more attacks are now carried out by autonomous A.I. agents."
+    },
+    {
+      "id": "intro",
+      "voice": "lead",
+      "text": "[confident] That's why we're introducing... BreachZero."
+    },
+    {
+      "id": "what",
+      "voice": "guide",
+      "text": "An A.I.-powered security testing platform for smart contracts."
+    },
+    {
+      "id": "sandbox",
+      "voice": "guide",
+      "text": "Before you deploy, we spin up a virtual blockchain, deploy a copy of your contract, and launch an entire fleet of attacks against it."
+    },
+    {
+      "id": "fleet",
+      "voice": "lead",
+      "text": "Fuzzing. Simulated flash loan attacks. And autonomous A.I. agents,"
+    },
+    {
+      "id": "glm",
+      "voice": "lead",
+      "text": "including GLM five point three, the same model that defended Hugging Face when it got hacked. It read the logs, and stopped the attack."
+    },
+    {
+      "id": "hunt",
+      "voice": "guide",
+      "text": "They hunt for ways to break your contract, on their own."
+    },
+    {
+      "id": "find",
+      "voice": "host",
+      "text": "[firm] And we don't just find the vulnerabilities. We fix them."
+    },
+    {
+      "id": "ship",
+      "voice": "guide",
+      "text": "Then we test again, and again, until your contract is ready to ship."
+    },
+    {
+      "id": "second",
+      "voice": "host",
+      "text": "[wry] But then comes the second problem. What happens after you deploy?",
+      "speechStart": 0.36
+    },
+    {
+      "id": "web",
+      "voice": "guide",
+      "text": "When we ship a normal app, nobody talks to it directly. We put shields in front of it, like Cloudflare or FortiGate, that inspect the traffic and stop attacks."
+    },
+    {
+      "id": "alone",
+      "voice": "lead",
+      "text": "[firm] But on the blockchain... we're on our own."
+    },
+    {
+      "id": "were",
+      "voice": "host",
+      "text": "[confident] At least... we were."
+    },
+    {
+      "id": "guard",
+      "voice": "guide",
+      "text": "BreachZero brings that shield to the blockchain. Our guard contract sits in front of yours, and analyzes transaction behavior in real time."
+    },
+    {
+      "id": "stop",
+      "voice": "lead",
+      "text": "The moment it spots an attack, it stops the suspicious transaction, before it can touch your funds."
+    },
+    {
+      "id": "keep",
+      "voice": "lead",
+      "text": "[confident] We don't just test security before you deploy. We maintain it after you do."
+    },
+    {
+      "id": "team",
+      "voice": "guide",
+      "text": "Behind BreachZero: Oliver Vooyeetsa, DevOps engineer at Sportradar, and Blazh Perich, team lead for enterprise systems at I.T.O."
+    },
+    {
+      "id": "name",
+      "voice": "lead",
+      "text": "[confident] BreachZero."
+    },
+    {
+      "id": "tagline",
+      "voice": "lead",
+      "text": "[warm] Test before deployment. Protect at runtime."
+    }
+  ]
+}

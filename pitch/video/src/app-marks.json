@@ -1,0 +1,95 @@
+{
+ "splash": {
+  "duration": 2.233,
+  "width": 2400,
+  "height": 1350,
+  "marks": {
+   "start": -1795626226.529,
+   "end": 1.95
+  },
+  "rects": {}
+ },
+ "overview": {
+  "duration": 6.033,
+  "width": 2400,
+  "height": 1350,
+  "marks": {
+   "start": 0,
+   "hover": 0,
+   "end": 5.947
+  },
+  "rects": {
+   "headline": {
+    "x": 438,
+    "y": 65,
+    "w": 1860,
+    "h": 210
+   },
+   "criteria": {
+    "x": 0,
+    "y": 0,
+    "w": 2400,
+    "h": 1878
+   }
+  }
+ },
+ "newaudit": {
+  "duration": 6.367,
+  "width": 2400,
+  "height": 1350,
+  "marks": {
+   "start": 4.663,
+   "pick": 0,
+   "who": 2.58,
+   "end": 6.297
+  },
+  "rects": {
+   "start": {
+    "x": 708,
+    "y": 1238,
+    "w": 220,
+    "h": 90
+   }
+  }
+ },
+ "run": {
+  "duration": 34.767,
+  "width": 2400,
+  "height": 1350,
+  "marks": {
+   "start": 0.45,
+   "replay": 0.85,
+   "done": 22.499,
+   "changes": 24.332,
+   "report": 30.649,
+   "end": 34.415
+  },
+  "rects": {
+   "verdict": {
+    "x": -6,
+    "y": -6,
+    "w": 2412,
+    "h": 1362
+   },
+   "findings": {
+    "x": 0,
+    "y": 0,
+    "w": 2400,
+    "h": 1350
+   }
+  }
+ },
+ "monitor": {
+  "duration": 9.6,
+  "width": 2400,
+  "height": 1350,
+  "marks": {
+   "start": 0,
+   "replay": 0,
+   "done": 6.066,
+   "detail": 6.166,
+   "end": 9.533
+  },
+  "rects": {}
+ }
+}

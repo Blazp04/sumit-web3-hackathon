@@ -1,0 +1,15 @@
+{
+  "_note": "Launch film score, Google Lyria 3 through OpenRouter (node scripts/music.mjs --cut=launch). Several candidates of each piece were generated and judged by listening notes from Gemini plus a beat and loudness analysis; these three were kept (the suffix is the candidate number). Measured with librosa: a_cold_1 120 BPM, b_dark_3 123 BPM, c_main_2 exactly 120 BPM with beat 0 at 0.115 s. a_cold_1 runs under the twelve-second clock and the stolen money, b_dark_3 under the AI agents (it stops right after 'autonomous AI agents'), c_main_2 from its opening hit on 'BreachZero' to its final chord on the closing name. scripts/launch-layout.mjs places and cuts them.",
+  "a_cold_1": {
+    "model": "google/lyria-3-clip-preview",
+    "prompt": "Instrumental only, no vocals. Cold open for a cybersecurity product launch film, in A minor, exactly 120 BPM. 0:00 a single deep sub boom and a sharp metallic clock tick. Then a precise ticking clock on every beat, a heartbeat sub pulse, a low cold synth drone, sparse glitchy digital clicks like data being stolen. At 0:12 a heavy cinematic hit, then a darker, tighter pulse with a muted driving bass and filtered staccato strings, slowly building tension. Minimal, premium, modern, leaves room for a voice-over."
+  },
+  "b_dark_3": {
+    "model": "google/lyria-3-clip-preview",
+    "prompt": "Instrumental only, no vocals. Restrained, dark cinematic tension build for a premium tech film about AI machines, in A minor, exactly 123 BPM. A deep pulsing sub bass on every beat, a cold ticking hi-hat, a low metallic drone, distant mechanical hits and subtle digital glitches. Low string ostinato enters and the tension rises steadily; no lead melody and no busy arpeggios, the midrange stays clear for a narrator. The last eight seconds: a huge rising riser, reverse cymbal and snare roll into a peak, then it stops dead. Serious, cold, expensive-sounding."
+  },
+  "c_main_2": {
+    "model": "google/lyria-3-pro-preview",
+    "prompt": "Instrumental only, no vocals. Epic hybrid trailer meets modern electronic for a tech launch film, in A minor, exactly 120 BPM. 0:00 a giant cinematic braam and drop into energetic driving drums, deep pulsing bass, bright wide synth chords and fast arpeggios. A confident forward-moving groove that leaves space for narration. In the middle a tense, stripped back section: ticking hi-hat, low drone, distant pulses, suspense. Then a big build with snare roll and riser into a second drop, the most powerful and uplifting part, with big drums and a heroic synth lead. Finishes on one huge final chord ringing out. Polished, premium, powerful."
+  }
+}

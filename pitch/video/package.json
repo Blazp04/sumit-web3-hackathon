@@ -1,0 +1,29 @@
+{
+  "name": "breachzero-pitch-video",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "voice": "node scripts/tts.mjs",
+    "music": "node scripts/music.mjs",
+    "layout": "node scripts/layout.mjs",
+    "mix": "node scripts/mix.mjs",
+    "studio": "remotion studio src/pitch/index.ts",
+    "render": "node scripts/layout.mjs && node scripts/mix.mjs && remotion render src/pitch/index.ts BreachZeroPitch out/breachzero-pitch.mp4",
+    "record": "node rec/record.mjs",
+    "launch:layout": "node scripts/launch-layout.mjs",
+    "launch:mix": "node scripts/mix.mjs --cut=launch",
+    "launch:studio": "remotion studio src/launch/index.ts",
+    "launch:render": "node scripts/launch-layout.mjs && node scripts/mix.mjs --cut=launch && remotion render src/launch/index.ts BreachZeroLaunch out/launch/breachzero-launch.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.540",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.540"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

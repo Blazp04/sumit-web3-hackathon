@@ -1,0 +1,670 @@
+{
+ "fps": 30,
+ "beat": 0.488,
+ "voiceTempo": 1.1,
+ "duration": 179.871,
+ "marks": {
+  "splash": 3.8,
+  "drop": 43.397,
+  "silence": 41.447,
+  "war": 96.059,
+  "market": 111.174,
+  "chord": 174.075
+ },
+ "mix": {
+  "voiceLufs": -16,
+  "trimLead": true,
+  "deess": true,
+  "musicGain": -4,
+  "duckRatio": 6
+ },
+ "sections": [
+  {
+   "id": "open",
+   "from": 2.8,
+   "lineStart": 4.388,
+   "to": 18.917
+  },
+  {
+   "id": "dark",
+   "from": 18.917,
+   "lineStart": 19.017,
+   "to": 42.021
+  },
+  {
+   "id": "drop",
+   "from": 42.021,
+   "lineStart": 42.121,
+   "to": 49.148
+  },
+  {
+   "id": "sandbox",
+   "from": 49.148,
+   "lineStart": 49.248,
+   "to": 64.752
+  },
+  {
+   "id": "proof",
+   "from": 64.752,
+   "lineStart": 64.852,
+   "to": 74.016
+  },
+  {
+   "id": "fix",
+   "from": 74.016,
+   "lineStart": 74.116,
+   "to": 95.959
+  },
+  {
+   "id": "war",
+   "from": 95.959,
+   "lineStart": 96.059,
+   "to": 111.074
+  },
+  {
+   "id": "market",
+   "from": 111.074,
+   "lineStart": 111.174,
+   "to": 131.066
+  },
+  {
+   "id": "model",
+   "from": 131.066,
+   "lineStart": 131.166,
+   "to": 143.744
+  },
+  {
+   "id": "loop",
+   "from": 143.744,
+   "lineStart": 143.844,
+   "to": 157.885
+  },
+  {
+   "id": "team",
+   "from": 157.885,
+   "lineStart": 157.985,
+   "to": 172.875
+  },
+  {
+   "id": "end",
+   "from": 172.875,
+   "lineStart": 174.075,
+   "to": 179.871
+  }
+ ],
+ "music": [
+  {
+   "id": "a_open",
+   "at": 0,
+   "src": 0,
+   "len": 19.617,
+   "fadeIn": 0.01,
+   "fade": 0.9
+  },
+  {
+   "id": "b_tension",
+   "at": 18.517,
+   "src": 0,
+   "len": 22.93,
+   "fadeIn": 0.8,
+   "fade": 0.06
+  },
+  {
+   "id": "c_main",
+   "at": 43.397,
+   "src": 1.997,
+   "len": 52.722,
+   "fadeIn": 0.004,
+   "fade": 0.06
+  },
+  {
+   "id": "c_main",
+   "at": 96.059,
+   "src": 74.163,
+   "len": 15.175,
+   "fadeIn": 0.06,
+   "fade": 0.06
+  },
+  {
+   "id": "c_main",
+   "at": 111.174,
+   "src": 102.932,
+   "len": 68.697,
+   "fadeIn": 0.06,
+   "fade": 1.5
+  }
+ ],
+ "voice": {
+  "week": 4.267,
+  "dotnet": 8.117,
+  "patch": 13.716,
+  "permanent": 18.884,
+  "ai": 25.895,
+  "audit": 38.047,
+  "built": 42.121,
+  "before": 44.522,
+  "upload": 49.248,
+  "attack": 54.201,
+  "faith": 64.852,
+  "exploit": 67.274,
+  "fix": 74.116,
+  "again": 83.226,
+  "result": 89.544,
+  "war": 96.059,
+  "monitor": 99.349,
+  "market": 111.174,
+  "contracts": 118.372,
+  "sp": 128.128,
+  "single": 131.166,
+  "subscribe": 136.844,
+  "others": 143.844,
+  "close": 152.633,
+  "antonija": 157.985,
+  "oliver": 162.506,
+  "blaz": 168.399,
+  "name": 174.075,
+  "tagline": 175.577
+ },
+ "sfx": [
+  {
+   "id": "hit_small",
+   "at": 0.62,
+   "gain": -12
+  },
+  {
+   "id": "scan",
+   "at": 0.72,
+   "gain": -15
+  },
+  {
+   "id": "click",
+   "at": 0.94,
+   "gain": -14
+  },
+  {
+   "id": "click",
+   "at": 1.27,
+   "gain": -14
+  },
+  {
+   "id": "shimmer",
+   "at": 1.6,
+   "gain": -14
+  },
+  {
+   "id": "whoosh_fast",
+   "at": 2.42,
+   "gain": -10
+  },
+  {
+   "id": "hit_small",
+   "at": 2.78,
+   "gain": -9
+  },
+  {
+   "id": "whoosh_air",
+   "at": 2.82,
+   "gain": -12
+  },
+  {
+   "id": "pop",
+   "at": 9.605,
+   "gain": -14
+  },
+  {
+   "id": "click",
+   "at": 10.661,
+   "gain": -15
+  },
+  {
+   "id": "notify",
+   "at": 12.418,
+   "gain": -18
+  },
+  {
+   "id": "whoosh_fast",
+   "at": 15.197,
+   "gain": -16
+  },
+  {
+   "id": "pop",
+   "at": 16.364,
+   "gain": -16
+  },
+  {
+   "id": "click",
+   "at": 17.919,
+   "gain": -14
+  },
+  {
+   "id": "whoosh_fast",
+   "at": 18.867,
+   "gain": -11
+  },
+  {
+   "id": "sub_drop",
+   "at": 18.917,
+   "gain": -10
+  },
+  {
+   "id": "hit_small",
+   "at": 22.43,
+   "gain": -12
+  },
+  {
+   "id": "hit_small",
+   "at": 24.264,
+   "gain": -10
+  },
+  {
+   "id": "notify",
+   "at": 31.502,
+   "gain": -15
+  },
+  {
+   "id": "scan",
+   "at": 32.163,
+   "gain": -17
+  },
+  {
+   "id": "tick",
+   "at": 35.311,
+   "gain": -19
+  },
+  {
+   "id": "tick",
+   "at": 35.471,
+   "gain": -19
+  },
+  {
+   "id": "tick",
+   "at": 35.631,
+   "gain": -19
+  },
+  {
+   "id": "tick",
+   "at": 35.791,
+   "gain": -19
+  },
+  {
+   "id": "tick",
+   "at": 35.951,
+   "gain": -19
+  },
+  {
+   "id": "tick",
+   "at": 36.111,
+   "gain": -19
+  },
+  {
+   "id": "hit_small",
+   "at": 40.808,
+   "gain": -9
+  },
+  {
+   "id": "tapestop",
+   "at": 41.247,
+   "gain": -8
+  },
+  {
+   "id": "reverse",
+   "at": 41.497,
+   "gain": -9
+  },
+  {
+   "id": "impact",
+   "at": 43.397,
+   "gain": -4
+  },
+  {
+   "id": "sub_drop",
+   "at": 43.397,
+   "gain": -8
+  },
+  {
+   "id": "shimmer",
+   "at": 43.497,
+   "gain": -14
+  },
+  {
+   "id": "whoosh_fast",
+   "at": 49.068,
+   "gain": -15
+  },
+  {
+   "id": "scan",
+   "at": 49.148,
+   "gain": -21
+  },
+  {
+   "id": "click",
+   "at": 49.431,
+   "gain": -13
+  },
+  {
+   "id": "hit_small",
+   "at": 51.436,
+   "gain": -12
+  },
+  {
+   "id": "pop",
+   "at": 56.095,
+   "gain": -15
+  },
+  {
+   "id": "pop",
+   "at": 56.644,
+   "gain": -15
+  },
+  {
+   "id": "pop",
+   "at": 57.358,
+   "gain": -15
+  },
+  {
+   "id": "hit_small",
+   "at": 58.817,
+   "gain": -15
+  },
+  {
+   "id": "hit_small",
+   "at": 60.216,
+   "gain": -15
+  },
+  {
+   "id": "hit_small",
+   "at": 61.268,
+   "gain": -15
+  },
+  {
+   "id": "hit_small",
+   "at": 62.581,
+   "gain": -15
+  },
+  {
+   "id": "whoosh_fast",
+   "at": 64.672,
+   "gain": -15
+  },
+  {
+   "id": "scan",
+   "at": 64.752,
+   "gain": -21
+  },
+  {
+   "id": "hit_small",
+   "at": 66.509,
+   "gain": -10
+  },
+  {
+   "id": "click",
+   "at": 70.369,
+   "gain": -13
+  },
+  {
+   "id": "click",
+   "at": 70.569,
+   "gain": -13
+  },
+  {
+   "id": "click",
+   "at": 70.769,
+   "gain": -13
+  },
+  {
+   "id": "click",
+   "at": 70.969,
+   "gain": -13
+  },
+  {
+   "id": "whoosh_fast",
+   "at": 73.936,
+   "gain": -15
+  },
+  {
+   "id": "scan",
+   "at": 74.016,
+   "gain": -21
+  },
+  {
+   "id": "scan",
+   "at": 77.693,
+   "gain": -15
+  },
+  {
+   "id": "click",
+   "at": 80.55,
+   "gain": -12
+  },
+  {
+   "id": "whoosh_air",
+   "at": 84.859,
+   "gain": -16
+  },
+  {
+   "id": "notify",
+   "at": 88.963,
+   "gain": -12
+  },
+  {
+   "id": "pop",
+   "at": 89.694,
+   "gain": -12
+  },
+  {
+   "id": "pop",
+   "at": 91.412,
+   "gain": -12
+  },
+  {
+   "id": "hit_small",
+   "at": 92.913,
+   "gain": -11
+  },
+  {
+   "id": "whoosh_fast",
+   "at": 95.879,
+   "gain": -12
+  },
+  {
+   "id": "scan",
+   "at": 95.959,
+   "gain": -18
+  },
+  {
+   "id": "sub_drop",
+   "at": 96.009,
+   "gain": -11
+  },
+  {
+   "id": "tick",
+   "at": 100.604,
+   "gain": -14
+  },
+  {
+   "id": "tick",
+   "at": 102.077,
+   "gain": -14
+  },
+  {
+   "id": "tick",
+   "at": 103.6,
+   "gain": -14
+  },
+  {
+   "id": "tick",
+   "at": 106.019,
+   "gain": -14
+  },
+  {
+   "id": "notify",
+   "at": 107.564,
+   "gain": -10
+  },
+  {
+   "id": "hit_small",
+   "at": 108.837,
+   "gain": -8
+  },
+  {
+   "id": "whoosh_fast",
+   "at": 110.994,
+   "gain": -15
+  },
+  {
+   "id": "scan",
+   "at": 111.074,
+   "gain": -21
+  },
+  {
+   "id": "riser",
+   "at": 112.201,
+   "gain": -20
+  },
+  {
+   "id": "hit_small",
+   "at": 116.987,
+   "gain": -11
+  },
+  {
+   "id": "pop",
+   "at": 118.372,
+   "gain": -14
+  },
+  {
+   "id": "pop",
+   "at": 122.67,
+   "gain": -14
+  },
+  {
+   "id": "pop",
+   "at": 124.979,
+   "gain": -14
+  },
+  {
+   "id": "hit_small",
+   "at": 129.7,
+   "gain": -10
+  },
+  {
+   "id": "shimmer",
+   "at": 129.8,
+   "gain": -18
+  },
+  {
+   "id": "whoosh_fast",
+   "at": 130.986,
+   "gain": -15
+  },
+  {
+   "id": "scan",
+   "at": 131.066,
+   "gain": -21
+  },
+  {
+   "id": "pop",
+   "at": 132.77,
+   "gain": -13
+  },
+  {
+   "id": "pop",
+   "at": 136.999,
+   "gain": -13
+  },
+  {
+   "id": "whoosh_fast",
+   "at": 143.664,
+   "gain": -15
+  },
+  {
+   "id": "scan",
+   "at": 143.744,
+   "gain": -21
+  },
+  {
+   "id": "click",
+   "at": 143.844,
+   "gain": -14
+  },
+  {
+   "id": "click",
+   "at": 147.025,
+   "gain": -14
+  },
+  {
+   "id": "click",
+   "at": 149.639,
+   "gain": -14
+  },
+  {
+   "id": "hit_small",
+   "at": 153.597,
+   "gain": -12
+  },
+  {
+   "id": "hit_small",
+   "at": 154.022,
+   "gain": -12
+  },
+  {
+   "id": "hit_small",
+   "at": 154.77,
+   "gain": -12
+  },
+  {
+   "id": "hit_small",
+   "at": 155.968,
+   "gain": -12
+  },
+  {
+   "id": "whoosh_fast",
+   "at": 157.805,
+   "gain": -15
+  },
+  {
+   "id": "scan",
+   "at": 157.885,
+   "gain": -21
+  },
+  {
+   "id": "pop",
+   "at": 157.885,
+   "gain": -13
+  },
+  {
+   "id": "pop",
+   "at": 162.406,
+   "gain": -13
+  },
+  {
+   "id": "pop",
+   "at": 168.299,
+   "gain": -13
+  },
+  {
+   "id": "whoosh_fast",
+   "at": 172.975,
+   "gain": -11
+  },
+  {
+   "id": "scan",
+   "at": 173.075,
+   "gain": -14
+  },
+  {
+   "id": "impact",
+   "at": 174.075,
+   "gain": -8
+  },
+  {
+   "id": "shimmer",
+   "at": 174.175,
+   "gain": -13
+  },
+  {
+   "id": "hit_small",
+   "at": 176.912,
+   "gain": -13
+  }
+ ]
+}
