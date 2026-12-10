@@ -381,11 +381,15 @@ class ChainService:
             # The index belongs to one chain history. If the block we last indexed is gone or has
             # another hash, the chain was reset (a restarted local node) or reorganised past our
             # window: the stored requests no longer describe it, and saying so beats serving them.
-            if cursor >= 0 and (cursor > head or self._block_tag(cursor) != self.db.cursor(key + ":hash", 0)):
+            # An index written before block hashes were recorded has no ":hash" row: check only the height.
+            stored_tag = self.db.cursor(key + ":hash", -1)
+            if cursor >= 0 and (cursor > head or (stored_tag != -1 and self._block_tag(cursor) != stored_tag)):
                 raise ChainError(
                     f"the chain at {self.dep.rpc_url} is not the one this database indexed (block {cursor} differs). "
                     "A local node was probably restarted: use a fresh database for it (BREACHZERO_DB), or restore "
                     "the chain state the database belongs to.", code="chain_reset")
+            if cursor >= 0 and stored_tag == -1:
+                self.db.set_cursor(key + ":hash", self._block_tag(cursor))
             start = max(0, cursor + 1 - (0 if self.dep.is_local else 6))
             contract, block_times = self.escrow(escrow), {}
             while start <= head:
