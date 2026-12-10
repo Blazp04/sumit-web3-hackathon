@@ -1,0 +1,63 @@
+/* Dev-only alternatives for slide 10 (demo-proof), loaded on localhost with ?variant=<id>. Delete this folder once one is chosen. */
+
+/* ------------------------------------------------------------------ ledger: one row per finding, claim → proof → verdict */
+.vx-ledger { margin-top: 40px; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0; }
+.vx-ledger .lg-head, .vx-ledger .lg-row { display: grid; grid-template-columns: 1.2fr 1fr 190px; align-items: center; gap: 72px; padding: 0 40px; }
+.vx-ledger .lg-head { height: 74px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.vx-ledger .lg-head small { display: block; margin-top: 4px; font-size: 13px; letter-spacing: 0.02em; text-transform: none; color: var(--faint); }
+.vx-ledger .lg-head > :last-child { text-align: right; }
+.vx-ledger .lg-row { flex: 1; min-height: 0; border-bottom: 1px solid var(--line); }
+.vx-ledger .lg-row:last-of-type { border-bottom: 0; }
+.vx-ledger .lg-id { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+.vx-ledger .lg-title { margin-top: 8px; font-family: var(--display); font-size: 27px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.vx-ledger .lg-test { position: relative; display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 18px; color: var(--ink-2); }
+.vx-ledger .lg-test::before { content: "→"; font-family: var(--sans); font-size: 26px; color: var(--faint); margin-left: -56px; width: 28px; }
+.vx-ledger .lg-test code { padding: 10px 14px; border-radius: 10px; background: var(--sunken); border: 1px solid var(--line); overflow-wrap: anywhere; }
+.vx-ledger .lg-res { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.vx-ledger .stamp { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 18px; border: 2.5px solid var(--signal); border-radius: 10px; color: var(--signal); font-family: var(--mono); font-size: 20px; font-weight: 800; letter-spacing: 0.12em; transform: rotate(-4deg); }
+.slide.active .vx-ledger .stamp { animation: vx-stamp 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; animation-delay: calc(var(--d) * 1ms); }
+.vx-ledger .lg-res small { font-size: 15px; font-weight: 600; color: var(--signal); }
+.vx-ledger .lg-foot { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 26px 40px; background: var(--ink); color: #d7d9dd; font-family: var(--mono); font-size: 19px; }
+.vx-ledger .lg-foot .sum { color: var(--side-muted); }
+@keyframes vx-stamp { from { opacity: 0; transform: rotate(-4deg) scale(2.2); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+
+/* ------------------------------------------------------------------ verdict: black slide, one huge number, the terminal as evidence */
+.vx-verdict { margin-top: 40px; flex: 1; min-height: 0; display: grid; grid-template-columns: 640px 1fr; gap: 40px; }
+.vx-verdict .vd-l { display: flex; flex-direction: column; padding: 6px 0 4px; }
+.vx-verdict .vd-fig { font-size: 360px; line-height: 0.78; color: #fff; }
+.vx-verdict .vd-fig span { color: var(--signal); }
+.vx-verdict .vd-cap { margin-top: 34px; font-family: var(--display); font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.vx-verdict .vd-cap span { display: block; color: #55595f; }
+.vx-verdict .vd-sev { margin-top: 28px; display: flex; gap: 12px; }
+.vx-verdict .vd-note { margin-top: auto; font-size: 21px; line-height: 1.45; color: rgb(255 255 255 / 0.62); }
+.vx-verdict .vd-note b { color: #fff; font-weight: 600; }
+.vx-verdict .term { padding: 32px 36px; }
+.vx-verdict .cmd { margin-top: 0; }
+.vx-verdict .trows { flex: 1; min-height: 0; }
+.vx-verdict .trow { flex: 1; min-height: 0; align-items: center; gap: 20px; padding: 0 24px; }
+.vx-verdict .trow .tx { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.vx-verdict .trow .tn { font-size: 19px; }
+.vx-verdict .trow .fd { font-family: var(--sans); font-size: 17px; color: var(--side-muted); }
+.vx-verdict .trow .fd .sev { font-size: 15px; margin-right: 10px; }
+.vx-verdict .term-sum { margin-top: 22px; font-size: 19px; }
+
+/* ------------------------------------------------------------------ cards: four claim/proof cards, white claim on top, black proof below */
+.vx-cards { margin-top: 40px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.vx-cards .cd { display: flex; flex-direction: column; min-height: 0; border-radius: var(--radius); overflow: hidden; }
+.vx-cards .cd-claim { flex: 1; display: flex; flex-direction: column; padding: 28px 30px; background: var(--surface); }
+.vx-cards .cd-proof { flex: 1.1; display: flex; flex-direction: column; padding: 28px 30px; background: var(--ink); color: #fff; }
+.vx-cards .cd-k { font-family: var(--mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.vx-cards .cd-proof .cd-k { color: #5d6168; }
+.vx-cards .cd-id { margin-top: 14px; display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+.vx-cards .cd-title { margin-top: 12px; font-family: var(--display); font-size: 29px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; }
+.vx-cards .cd-test { margin-top: 14px; font-family: var(--mono); font-size: 16.5px; line-height: 1.45; color: #d7d9dd; overflow-wrap: anywhere; }
+.vx-cards .cd-fail { margin-top: auto; display: flex; align-items: baseline; gap: 14px; }
+.vx-cards .cd-fail b { font-family: var(--display); font-size: 76px; font-weight: 700; letter-spacing: -0.04em; line-height: 0.9; color: var(--signal); }
+.vx-cards .cd-fail span { font-size: 17px; font-weight: 600; color: #ff8a8c; }
+.slide.active .vx-cards .cd-fail { animation: vx-pop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both; animation-delay: calc(var(--d) * 1ms); transform-origin: left bottom; }
+.vx-cards-foot { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.vx-cards-foot .cmd { margin: 0; padding: 14px 20px; border-radius: 12px; background: var(--ink); color: #d7d9dd; font-size: 18px; }
+.vx-cards-foot .cmd .sig { margin-left: 18px; }
+.vx-cards-foot p { font-size: 20px; line-height: 1.4; color: var(--muted); text-align: right; }
+.vx-cards-foot p b { color: var(--ink); font-weight: 600; }
+@keyframes vx-pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: none; } }

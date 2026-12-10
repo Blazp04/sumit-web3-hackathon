@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0b0c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>BreachZero · pitch</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%230b0b0c'/%3E%3Cpath transform='translate(100 100) scale(0.74) translate(-96 -100)' d='M 46 36 L 132 36 L 141.38 45.38 L 132.04 58 L 68 58 L 68 76 L 103.72 76 L 46 154 Z M 145.63 49.63 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 L 62.28 142 L 130 142 L 130 124 L 90.6 124 Z' fill='%23c4f829'/%3E%3C/svg%3E" />
+<style>
+/* Fonts: the web app's three families, latin + latin-ext (for č, ć, ž, š, đ). */
+@font-face { font-family: "Bricolage"; font-weight: 200 800; font-display: block; src: url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Bricolage"; font-weight: 200 800; font-display: block; src: url(fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: block; src: url(fonts/inter-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: block; src: url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains"; font-weight: 100 800; font-display: block; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains"; font-weight: 100 800; font-display: block; src: url(fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* The theme from web/src/index.css: black, white and one loud lime. Heavy display type, white tiles on grey. */
+:root {
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --display: "Bricolage", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --paper: #eceef0; --surface: #ffffff; --sunken: #f4f5f6;
+  --line: #e2e4e8; --line-strong: #c8ccd3;
+  --ink: #0b0b0c; --ink-2: #2e3136; --muted: #696e76; --faint: #a3a8b0;
+
+  --brand: #c5f82a; --brand-strong: #b3e810; --brand-soft: #f0fdc4; --on-brand: #0b0b0c;
+  --signal: #e5383b; --signal-soft: #fdebeb; --signal-line: #f5bfc0;
+  --ok: #15803d; --ok-soft: #e7f6eb; --ok-line: #b3e0bf;
+  --warn: #b45309; --warn-soft: #fef3dc; --warn-line: #f3d79a;
+  --sev-high: #e5383b; --sev-medium: #e08a00;
+
+  --side: #0b0b0c; --side-muted: #8d9199; --side-line: #222326; --side-active: #1e1f22;
+  --panel-d: #141518; /* a tile on a black slide */
+
+  --radius: 22px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow-pop: 0 30px 60px -20px rgb(11 11 12 / 0.35), 0 4px 14px rgb(11 11 12 / 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--ink); overflow: hidden; }
+body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: rgb(197 248 42 / 0.55); }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+svg { display: block; }
+
+/* The 1920×1080 canvas, scaled to fit the window. */
+#stage {
+  position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+  background: var(--paper); overflow: hidden;
+}
+body.idle, body.idle * { cursor: none !important; }
+
+/* ------------------------------------------------------------------ slides */
+.deck { position: absolute; inset: 0; }
+.slide {
+  position: absolute; inset: 0; display: flex; flex-direction: column; padding: 64px 100px 58px;
+  opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+.slide.active { opacity: 1; visibility: visible; transition: opacity 0.45s ease, visibility 0s; }
+.slide.ink { background: var(--ink); color: #fff; }
+.slide > * { position: relative; }
+
+/* entrance: .r rises in when its slide opens (delay in ms via --d) */
+.slide .r { opacity: 0; }
+.slide.active .r { animation: rise 0.8s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+/* steps: [data-step=n] appears on the n-th click */
+.slide [data-step] { opacity: 0; transform: translateY(24px); transition: opacity 0.55s var(--ease), transform 0.7s var(--ease); }
+.slide [data-step].shown { opacity: 1; transform: none; }
+
+/* the dot grid behind black slides (the app's dot-grid utility) */
+.dots-bg { position: absolute !important; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 72%); mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 72%); }
+
+/* header: the dashboard's headline, a black line and a faint grey line */
+.eyebrow { display: flex; align-items: center; gap: 14px; height: 30px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.ink .eyebrow { color: var(--side-muted); }
+.h1 { margin-top: 14px; font-family: var(--display); font-weight: 700; font-size: 76px; line-height: 0.98; letter-spacing: -0.04em; }
+.h1 .f { display: block; color: var(--faint); }
+.ink .h1 .f { color: #55595f; }
+.grid { margin-top: 40px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.col { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+
+/* tiles */
+.tile { position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 30px 34px; border-radius: var(--radius); background: var(--surface); }
+.tile.k { background: var(--ink); color: #fff; }
+.tile.l { background: var(--brand); color: var(--on-brand); }
+.tile.d { background: var(--panel-d); color: #fff; border: 1px solid var(--side-line); }
+.th { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--display); font-weight: 700; font-size: 27px; letter-spacing: -0.02em; }
+.tl { font-size: 17px; font-weight: 600; color: var(--muted); }
+.k .tl, .d .tl { color: rgb(255 255 255 / 0.6); }
+.l .tl { color: var(--on-brand); }
+.fig { font-family: var(--display); font-weight: 700; letter-spacing: -0.05em; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.disp { font-family: var(--display); font-weight: 700; letter-spacing: -0.03em; }
+.micro { font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.k .micro, .d .micro, .ink .micro { color: var(--side-muted); }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); } .faint { color: var(--faint); }
+.lime { color: var(--brand); } .sig { color: var(--signal); }
+
+/* status pills and chips, as in the app */
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid; border-radius: 8px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); }
+.pill.bad { background: var(--signal-soft); color: var(--signal); border-color: var(--signal-line); }
+.pill.live { background: var(--ink); color: #fff; border-color: var(--ink); }
+.pill.idle { background: var(--sunken); color: var(--muted); border-color: var(--line); }
+.pill.dk { background: rgb(255 255 255 / 0.06); color: #d7d9dd; border-color: #2c2e33; }
+.pill.dk-red { background: rgb(229 56 59 / 0.14); color: #ff8a8c; border-color: rgb(229 56 59 / 0.45); }
+.pill.dk-lime { background: rgb(197 248 42 / 0.1); color: var(--brand); border-color: rgb(197 248 42 / 0.4); }
+.ping { position: relative; display: inline-flex; width: 8px; height: 8px; }
+.ping::before, .ping::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; }
+.ping::before { animation: ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite; opacity: 0.6; }
+@keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; font-size: 16.5px; font-weight: 600; white-space: nowrap; }
+.chip.sun { background: var(--sunken); color: var(--ink-2); }
+.chip.brand { background: var(--brand); color: var(--on-brand); }
+.chip.k { background: var(--ink); color: #fff; }
+.chip.dk { background: #1c1d21; color: #d7d9dd; border: 1px solid #2c2e33; }
+.chip.red { background: var(--signal); color: #fff; }
+
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------------------------ 2 · the news */
+.news { margin: auto 0; }
+.h1.xl { margin-top: 0; font-size: 120px; line-height: 0.96; letter-spacing: -0.045em; }
+
+/* ------------------------------------------------------------------ 3 · impact */
+.impact { padding: 40px 48px; }
+.impact .tl { font-size: 19px; }
+.impact-row { margin-top: auto; display: flex; align-items: flex-end; gap: 30px; }
+.impact-fig { font-size: 270px; line-height: 0.8; }
+.impact-unit { padding-bottom: 12px; font-family: var(--display); font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -0.03em; color: rgb(255 255 255 / 0.5); }
+.impact-p { margin-top: 40px; max-width: 1150px; font-size: 27px; line-height: 1.4; color: rgb(255 255 255 / 0.68); }
+.impact-p b { color: #fff; font-weight: 600; }
+
+/* ------------------------------------------------------------------ 4 & 5 · the clock: forward, then rewound */
+.bigclock { margin-top: 56px; display: flex; align-items: flex-end; gap: 44px; }
+.odo { display: flex; font-family: var(--display); font-weight: 700; font-size: 420px; line-height: 0.78; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--ink); transition: color 0.5s; }
+.odo.hot { color: var(--signal); }
+/* a digit is 0.69em tall and centred in its line, so a 0.78em window shows one digit and none of its neighbours */
+.odo .dg { display: inline-block; height: 0.78em; overflow: hidden; }
+.odo .strip { display: block; transition: transform 0.22s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.odo .strip b { display: block; height: 0.78em; line-height: 0.78em; font-weight: 700; }
+.odo .sym { display: inline-block; }
+.odo-side { padding-bottom: 20px; display: flex; flex-direction: column; gap: 18px; }
+.odo-unit { font-family: var(--mono); font-size: 18px; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.rw-icon { color: var(--signal); opacity: 0; transition: opacity 0.15s; }
+.rw-icon.on { animation: rwBlink 0.5s steps(1) infinite; }
+@keyframes rwBlink { 0% { opacity: 1; } 50% { opacity: 0.2; } }
+.clk .rw-icon { display: none; }
+.clk[data-clk="rew"] .rw-icon { display: block; }
+.status { position: relative; margin-top: 56px; height: 160px; }
+.st { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 24px; font-family: var(--display); font-weight: 700; font-size: 66px; line-height: 1.05; letter-spacing: -0.035em; white-space: nowrap; font-size: 72px; opacity: 0; transform: translateY(16px); transition: opacity 0.35s ease, transform 0.45s var(--ease); }
+.st.on { opacity: 1; transform: none; }
+.st2 { color: var(--ok); }
+.st3 { display: block; }
+.st3 span { display: block; color: var(--faint); }
+.sd { width: 26px; height: 26px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; }
+.sd.red { background: var(--signal); box-shadow: 0 0 0 8px var(--signal-soft); animation: sdPulse 1.2s ease-in-out infinite; }
+.sd.ink { background: var(--ink); }
+.sd.ok { width: 56px; height: 56px; background: var(--ok); color: #fff; }
+@keyframes sdPulse { 50% { box-shadow: 0 0 0 16px rgb(229 56 59 / 0.08); } }
+.e-a, .e-b { transition: opacity 0.4s; }
+.e-b { position: absolute; opacity: 0; color: var(--ink); }
+.clk.solid .e-a { opacity: 0; }
+.clk.solid .e-b { opacity: 1; }
+.clk .eyebrow { position: relative; }
+.clk.vhs .odo, .clk.vhs .track { animation: vhs 0.24s steps(1) infinite; }
+@keyframes vhs { 0%, 100% { transform: none; } 25% { transform: translateX(-4px); } 50% { transform: translateX(3px); } 75% { transform: translateX(-2px); } }
+.track { position: relative; margin: auto 18px 86px; height: 14px; border-radius: 99px; background: #dfe2e6; }
+.seg { position: absolute; top: 0; bottom: 0; border-radius: 99px; transform: scaleX(0); transform-origin: left; }
+.seg.red { left: 0; width: 62%; background: var(--signal); }
+.seg.green { left: 62%; width: 38%; background: var(--ok); }
+.mk { position: absolute; top: 50%; opacity: 0; transform: translateY(10px); transition: opacity 0.35s ease, transform 0.45s var(--ease); }
+.mk.on { opacity: 1; transform: none; }
+.mk > b { position: absolute; left: 0; top: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--paper); border: 4px solid var(--signal); color: #fff; display: flex; align-items: center; justify-content: center; }
+.mk .lb { position: absolute; top: 36px; left: -18px; white-space: nowrap; }
+.mk em { display: block; font-style: normal; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+.mk strong { display: block; margin-top: 4px; font-size: 22px; font-weight: 700; }
+.m0, .m-sol { left: 0; } .m1 { left: 62%; } .m2 { left: 100%; }
+.m1 > b { border-color: var(--ink); }
+.m1 .lb { left: 0; transform: translateX(-50%); text-align: center; }
+.m2 > b { border-color: var(--ok); background: var(--ok); }
+.m2 .lb { left: 18px; transform: translateX(-100%); text-align: right; }
+.m-sol > b { border-color: var(--ink); background: var(--brand); }
+
+/* ------------------------------------------------------------------ 6 · Truebit: the date flies in, then what happened, then "no update" */
+.dao-stage { position: absolute !important; inset: 64px 100px 58px; }
+.dao-date { position: absolute; left: 0; top: 300px; transform-origin: 0 0; transition: top 0.9s var(--ease), transform 0.9s var(--ease); }
+.dao-date.at { top: 0; transform: scale(0.2); }
+.dd-n { display: block; font-family: var(--display); font-weight: 800; font-size: 250px; line-height: 0.9; letter-spacing: -0.05em; color: #fff; white-space: nowrap; transition: color 0.9s; }
+.dao-date.at .dd-n { color: var(--side-muted); }
+.slide.active .dd-n { animation: flyIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+@keyframes flyIn { from { opacity: 0; transform: translateX(-320px) scale(1.12); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
+.dd-s { display: block; margin-top: 34px; transition: opacity 0.3s; }
+.dao-date.at .dd-s { opacity: 0; }
+.dd-s-in { display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: 24px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--side-muted); }
+.slide.active .dd-s-in { animation: rise 0.7s var(--ease) 0.9s both; }
+.dao-what { position: absolute; left: 0; right: 0; top: 260px; opacity: 0; transform: translateY(50px); pointer-events: none; transition: top 0.9s var(--ease), opacity 0.6s ease 0.3s, transform 0.8s var(--ease) 0.3s; }
+.dao-what.at { opacity: 1; transform: none; top: 210px; }
+.dao-what.at:not(.cur) { top: 92px; transition-delay: 0s; }
+.dao-what .h1 { margin-top: 0; }
+.dao-h { font-size: 110px; letter-spacing: -0.045em; }
+.dao-desc { margin-top: 28px; max-width: 1100px; font-size: 34px; line-height: 1.35; color: rgb(255 255 255 / 0.6); }
+.dao-desc b { color: var(--signal); font-weight: 700; }
+.chain { position: relative; margin-top: 80px; display: flex; align-items: center; justify-content: space-between; max-width: 980px; transition: opacity 0.5s; }
+.dao-what.at:not(.cur) .chain, .dao-what.at:not(.cur) .dao-desc { opacity: 0; }
+.dao-desc { transition: opacity 0.5s; }
+.chain::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #26282d; }
+.blk { position: relative; width: 120px; height: 76px; border-radius: 14px; background: var(--panel-d); border: 1px solid #2c2e33; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 13px; color: #5d6168; }
+.blk.main { width: 240px; height: 136px; flex-direction: column; gap: 6px; border: 2px solid var(--signal); color: #fff; box-shadow: 0 0 50px rgb(229 56 59 / 0.18); }
+.blk.main b { font-family: var(--display); font-size: 24px; letter-spacing: -0.02em; }
+.blk.main .mono { font-size: 13px; color: var(--side-muted); }
+.lock-badge { position: absolute; top: -24px; right: -24px; width: 60px; height: 60px; border-radius: 50%; background: var(--signal); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 34px rgb(229 56 59 / 0.5); transform: scale(0) rotate(-30deg); transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 1s; }
+.dao-what.at .lock-badge { transform: none; }
+.dao-no { position: absolute; left: 0; top: 400px; font-family: var(--display); font-weight: 700; font-size: 150px; line-height: 0.98; letter-spacing: -0.045em; }
+.dao-p { position: absolute; left: 0; top: 740px; font-size: 27px; color: rgb(255 255 255 / 0.6); }
+.slide .dao-no[data-step], .slide .dao-p[data-step] { transition-delay: 0.45s; }
+
+/* ------------------------------------------------------------------ 7 · AI attackers: one card in focus at a time */
+.ai .fc { opacity: 0.2; transition: opacity 1.4s ease; }
+.ai .fc.at { opacity: 1; }
+.fc .viz { position: absolute; left: 34px; right: 34px; top: 34px; opacity: 0.3; transition: opacity 1.2s ease; }
+.fc.cur .viz { opacity: 1; }
+.fc-body { position: relative; margin-top: auto; }
+.t-big { margin-top: 14px; font-family: var(--display); font-weight: 700; font-size: 44px; line-height: 1.02; letter-spacing: -0.035em; }
+.t-mid { margin-top: 18px; font-size: 21px; line-height: 1.4; color: var(--ink-2); }
+.dots { display: grid; }
+#viz405 { grid-template-columns: repeat(27, minmax(0, 1fr)); gap: 7px; }
+#viz135 { grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 10px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: #e9ebee; transition: background 0.35s; }
+.dots.red .on { --hot: var(--signal); }
+.dots.ink .on { --hot: var(--ink); }
+.fc.at .dots .on { background: var(--hot); transition-delay: calc(0.35s + var(--k) * 4ms); }
+/* card 1: the Hugging Face mark is attacked from every side and drains from yellow to grey */
+.hfv { height: 300px; }
+.hf-rays { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hf-rays path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hf-rays .ry { stroke: var(--signal); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.hf-rays .pk { stroke: #ff9a9c; stroke-width: 5; stroke-dasharray: 0.07 0.93; stroke-dashoffset: 1; opacity: 0; }
+.hf-rays circle { fill: var(--signal); opacity: 0; }
+.slide.active .fc.at .hf-rays .ry { animation: rayIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) calc(0.7s + var(--k) * 0.12s) both, rayDim 0.8s ease 3.8s both; }
+.slide.active .fc.at .hf-rays .pk { animation: pkRun 0.85s linear calc(1.4s + var(--k) * 0.11s) 3 both; }
+.slide.active .fc.at .hf-rays circle { animation: dotIn 0.3s ease calc(0.7s + var(--k) * 0.12s) both, rayDim 0.8s ease 3.8s both; }
+@keyframes rayIn { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pkRun { 0% { stroke-dashoffset: 1; opacity: 0; } 12%, 85% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes dotIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rayDim { to { opacity: 0.22; } }
+.hf-defs { position: absolute; }
+.hf-stack { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; }
+.hf-stack svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hf-red, .hf-grey { -webkit-mask-size: 100% 300%; mask-size: 100% 300%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+.hf-grey { filter: grayscale(1) brightness(0.5); -webkit-mask-image: linear-gradient(#000 45%, transparent 55%); mask-image: linear-gradient(#000 45%, transparent 55%); }
+.hf-red { opacity: 0.92; -webkit-mask-image: linear-gradient(transparent 44%, #000 52%, #000 57%, transparent 65%); mask-image: linear-gradient(transparent 44%, #000 52%, #000 57%, transparent 65%); }
+.slide.active .fc.at .hf-red, .slide.active .fc.at .hf-grey { animation: hfWipe 1.9s cubic-bezier(0.45, 0, 0.55, 1) 2s both; }
+@keyframes hfWipe { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+.slide.active .fc.at .hf-stack { animation: hfJolt 0.5s steps(1) 1.8s forwards; }
+@keyframes hfJolt { 0% { transform: translateX(-6px); } 20% { transform: translateX(5px) skewX(4deg); } 40% { transform: translateX(-3px); } 60% { transform: translateX(2px); } 80%, 100% { transform: none; } }
+.hf-down { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 12px; height: 50px; padding: 0 22px; border-radius: 12px; border: 1px solid rgb(229 56 59 / 0.7); background: rgb(229 56 59 / 0.2); color: #ffb0b1; font-family: var(--mono); font-size: 21px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; opacity: 0; }
+.slide.active .fc.at .hf-down { animation: hfDown 0.6s var(--ease) 3.9s both; }
+@keyframes hfDown { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.hf-ring { position: absolute; left: 50%; top: 50%; width: 236px; height: 236px; margin: -118px 0 0 -118px; border-radius: 50%; border: 3px solid var(--signal); opacity: 0; }
+.slide.active .fc.at .hf-ring { animation: hfRing 1s ease-out 1.8s 3 both; }
+.slide.active .fc.at .hf-ring.r2 { animation-delay: 2.3s; }
+@keyframes hfRing { from { transform: scale(0.9); opacity: 0.85; } to { transform: scale(1.45); opacity: 0; } }
+
+/* ------------------------------------------------------------------ 4 & 13 · hero */
+.slide.center { align-items: center; justify-content: center; text-align: center; }
+.hero-wm { font-family: var(--display); font-weight: 800; font-size: 148px; line-height: 1; letter-spacing: -0.045em; margin-top: 6px; }
+.hero-wm span { color: var(--brand); }
+.hero-tag { margin-top: 26px; font-size: 36px; line-height: 1.3; color: rgb(255 255 255 / 0.55); max-width: 1100px; font-weight: 500; }
+.hero-tag b { color: #fff; font-weight: 600; }
+
+/* the animated mark (web/src/components/Brand.tsx AnimatedMark, one pass) */
+.bzm .bz-b-reveal { transform-box: fill-box; transform-origin: bottom center; transform: translateY(134px); }
+.bzm .bz-z-top { stroke-dasharray: 80; stroke-dashoffset: 80; }
+.bzm .bz-z-diag { stroke-dasharray: 185; stroke-dashoffset: 185; }
+.bzm .bz-z-bot { stroke-dasharray: 82; stroke-dashoffset: 82; }
+.bzm .bz-group { transform-box: fill-box; transform-origin: center; opacity: 0; }
+.bzm .bz-l-top { stroke-dasharray: 24 120; stroke-dashoffset: 24; opacity: 0; }
+.bzm .bz-l-diag { stroke-dasharray: 52 220; stroke-dashoffset: 52; opacity: 0; }
+.bzm .bz-l-bot { stroke-dasharray: 24 120; stroke-dashoffset: 24; opacity: 0; }
+.slide.active .bzm .bz-b-reveal { animation: bzFormB 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+.slide.active .bzm .bz-z-top { animation: bzCutTop 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both; }
+.slide.active .bzm .bz-z-diag { animation: bzCutDiag 2.4s cubic-bezier(0.25, 0.9, 0.25, 1) 0.2s both; }
+.slide.active .bzm .bz-z-bot { animation: bzCutBot 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both; }
+.slide.active .bzm .bz-group { animation: bzPulse 2.4s ease-in-out 0.2s both; }
+.slide.active .bzm .bz-l-top { animation: bzLTop 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both; }
+.slide.active .bzm .bz-l-diag { animation: bzLDiag 2.4s cubic-bezier(0.25, 0.9, 0.25, 1) 0.2s both; }
+.slide.active .bzm .bz-l-bot { animation: bzLBot 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both; }
+@keyframes bzFormB { 0%, 2% { transform: translateY(134px); } 28%, 100% { transform: translateY(0); } }
+@keyframes bzCutTop { 0%, 30% { stroke-dashoffset: 80; } 39%, 100% { stroke-dashoffset: 0; } }
+@keyframes bzCutDiag { 0%, 39% { stroke-dashoffset: 185; } 53%, 100% { stroke-dashoffset: 0; } }
+@keyframes bzCutBot { 0%, 53% { stroke-dashoffset: 82; } 62%, 100% { stroke-dashoffset: 0; } }
+@keyframes bzPulse {
+  0% { opacity: 0; transform: scale(0.95); filter: drop-shadow(0 0 0 rgba(196, 248, 41, 0)); }
+  8%, 62% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px rgba(196, 248, 41, 0.15)); }
+  73% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 22px rgba(196, 248, 41, 0.55)); }
+  86%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 10px rgba(196, 248, 41, 0.3)); }
+}
+@keyframes bzLTop { 0%, 29.5% { stroke-dashoffset: 24; opacity: 0; } 31% { opacity: 1; } 39% { stroke-dashoffset: -74; opacity: 0.9; } 41%, 100% { stroke-dashoffset: -74; opacity: 0; } }
+@keyframes bzLDiag { 0%, 38.5% { stroke-dashoffset: 52; opacity: 0; } 40.5% { opacity: 1; } 53% { stroke-dashoffset: -175; opacity: 0.95; } 55.5%, 100% { stroke-dashoffset: -175; opacity: 0; } }
+@keyframes bzLBot { 0%, 52.5% { stroke-dashoffset: 24; opacity: 0; } 54% { opacity: 1; } 62% { stroke-dashoffset: -78; opacity: 0.9; } 64.5%, 100% { stroke-dashoffset: -78; opacity: 0; } }
+
+/* ------------------------------------------------------------------ video tiles */
+.vid { padding: 12px; }
+.vid-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 4px 12px 14px; }
+.vid-bar .disp { font-size: 21px; letter-spacing: -0.02em; }
+.vwrap { position: relative; border-radius: 12px; overflow: hidden; background: var(--sunken); border: 1px solid var(--line); aspect-ratio: 16 / 9; }
+.vwrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vwrap .vmiss { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+.vwrap.nofile video { display: none; }
+.vwrap.nofile .vmiss { display: flex; }
+
+/* ------------------------------------------------------------------ 9 · attack: just the recording */
+/* the recording fills the whole slide, uncropped (contain: nothing is cut off) */
+.slide.full-vid { padding: 0; background: #000; }
+.slide.full-vid > .vwrap { position: absolute; inset: 0; aspect-ratio: auto; border: 0; border-radius: 0; background: #000; }
+.slide.full-vid .vwrap video { object-fit: contain; }
+
+/* ------------------------------------------------------------------ 6 · proof */
+.term { padding: 30px 36px; }
+.cmd { margin-top: 26px; font-family: var(--mono); font-size: 19px; color: #d7d9dd; }
+.trows { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
+.trow { display: flex; align-items: center; gap: 16px; padding: 19px 20px; border-radius: 12px; background: var(--panel-d); border: 1px solid var(--side-line); font-family: var(--mono); font-size: 18px; }
+.tag { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 28px; border-radius: 7px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; }
+.tag.fail { background: rgb(229 56 59 / 0.18); color: #ff6b6e; }
+.trow .fid { color: #5d6168; }
+.trow .tn { color: #fff; }
+.term-sum { margin-top: 18px; font-family: var(--mono); font-size: 17px; color: var(--side-muted); }
+.term-note { margin-top: auto; font-size: 21px; line-height: 1.45; color: rgb(255 255 255 / 0.62); }
+.term-note b { color: #fff; font-weight: 600; }
+.findings { list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.findings li { padding: 16px 20px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.f-top { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 14px; color: var(--muted); }
+.f-top .pill { margin-left: auto; height: 28px; font-family: var(--sans); font-size: 14px; }
+.sev { display: inline-flex; align-items: center; gap: 7px; font-family: var(--sans); font-size: 15px; font-weight: 600; }
+.sev::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
+.sev.high { color: var(--sev-high); } .sev.medium { color: var(--sev-medium); }
+.f-title { margin-top: 8px; font-size: 19px; font-weight: 600; line-height: 1.3; }
+
+/* ------------------------------------------------------------------ 11 · fix loop */
+.orbit { position: relative; width: 560px; height: 560px; margin: auto; }
+.orbit-ring { position: absolute; inset: 0; }
+.orbit-spin { position: absolute; inset: 0; animation: spin 6s linear infinite; }
+.orbit-spin i { position: absolute; left: 273px; top: 73px; width: 14px; height: 14px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 18px rgb(197 248 42 / 0.7); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.orbit-c { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+.orbit-c b { display: block; font-family: var(--display); font-size: 36px; line-height: 1.04; letter-spacing: -0.03em; }
+.orbit-c span { display: block; margin-top: 14px; font-family: var(--mono); font-size: 13.5px; color: var(--side-muted); white-space: nowrap; }
+.onode { position: absolute; z-index: 1; width: 0; height: 0; }
+.onode .ring { position: absolute; left: -44px; top: -44px; width: 88px; height: 88px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--panel-d); border: 2px solid #2c2e33; color: #d7d9dd; animation: nodeOn 6s linear infinite; animation-delay: calc(var(--i) * 1.5s); }
+@keyframes nodeOn { 0%, 22% { background: var(--brand); border-color: var(--brand); color: var(--ink); box-shadow: 0 0 30px rgb(197 248 42 / 0.4); } 27%, 100% { background: var(--panel-d); border-color: #2c2e33; color: #d7d9dd; box-shadow: none; } }
+.onode > span { position: absolute; font-size: 21px; font-weight: 600; white-space: nowrap; }
+.onode em { display: block; margin-top: 6px; font-style: normal; font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--brand); }
+.n0 { left: 280px; top: 80px; } .n0 > span { left: 0; top: -84px; transform: translateX(-50%); }
+.n1 { left: 480px; top: 280px; } .n1 > span { left: 62px; top: -14px; }
+.n2 { left: 280px; top: 480px; } .n2 > span { left: 0; top: 58px; transform: translateX(-50%); text-align: center; }
+.n3 { left: 80px; top: 280px; } .n3 > span { right: 62px; top: -14px; }
+.swap { position: relative; }
+.swap > .tile { position: absolute; inset: 0; }
+.perm-t { padding: 34px 38px; transition: opacity 0.5s ease, transform 0.6s var(--ease); }
+.perm-t.at { opacity: 0; transform: translateY(-16px); }
+.perm { margin: auto 0; display: flex; flex-direction: column; gap: 14px; }
+.perm-row { display: flex; align-items: center; gap: 20px; padding: 24px 26px; border-radius: 16px; background: var(--sunken); }
+.perm-row .ic { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex: none; }
+.perm-row .ic.ok { background: var(--ok-soft); color: var(--ok); }
+.perm-row .ic.bad { background: var(--signal-soft); color: var(--signal); }
+.perm-row b { display: block; font-family: var(--mono); font-size: 34px; }
+.perm-row small { display: block; margin-top: 2px; font-size: 18px; color: var(--muted); }
+.perm-note { font-size: 20px; line-height: 1.45; color: var(--muted); }
+.res-t { padding: 34px 38px; }
+.res-t .tl { font-size: 18px; }
+.res-fig { margin-top: auto; font-size: 230px; line-height: 0.82; }
+.res-p { margin-top: 18px; font-size: 26px; font-weight: 500; }
+.res-meta { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgb(11 11 12 / 0.15); }
+.res-meta span { padding-top: 18px; font-size: 18px; font-weight: 500; }
+.res-meta b { display: block; font-family: var(--display); font-size: 42px; letter-spacing: -0.03em; line-height: 1.05; }
+
+/* ------------------------------------------------------------------ 12 · monitor: the video, then one alert beside it */
+.mon-stage { position: relative; margin-top: 40px; flex: 1; }
+.mon-vid { position: absolute; left: 0; top: 0; width: 1160px; transform: translateX(280px); transition: transform 0.9s var(--ease); }
+.mon-vid.at { transform: none; }
+.mon-alert { position: absolute; right: 0; top: 0; width: 536px; height: 663px; padding: 32px 34px; border: 2px solid var(--signal); box-shadow: 0 24px 60px -24px rgb(229 56 59 / 0.45); }
+.slide .mon-alert[data-step] { transform: translateX(48px); transition-delay: 0.25s; }
+.slide .mon-alert.shown { transform: none; }
+.alert-top { display: flex; align-items: center; gap: 12px; font-size: 17px; }
+.alert-top .sevk { display: inline-flex; align-items: center; gap: 8px; color: var(--signal); font-weight: 600; }
+.alert-top .sevk::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.alert-title { margin-top: 18px; font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1.12; letter-spacing: -0.025em; }
+.alert-title .mono { font-size: 29px; letter-spacing: -0.02em; }
+.alert-p { margin-top: 16px; font-size: 20px; line-height: 1.45; color: var(--ink-2); }
+.alert-stats { margin-top: 26px; display: grid; grid-template-columns: 1fr 0.8fr 1.2fr; border-radius: 12px; background: var(--sunken); }
+.alert-stats div { padding: 16px 18px; border-left: 1px solid var(--line); }
+.alert-stats div:first-child { border-left: 0; }
+.alert-stats small { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.alert-stats b { display: block; margin-top: 6px; font-size: 21px; }
+.alert-stats .risk { font-family: var(--display); font-size: 42px; line-height: 1; color: var(--signal); }
+.alert-stats .risk span { font-family: var(--sans); font-size: 15px; color: var(--muted); font-weight: 500; }
+.brake-row { margin-top: auto; display: flex; align-items: center; gap: 22px; padding: 22px 24px; border-radius: 16px; background: var(--ink); color: #fff; }
+.brake-fn { font-family: var(--mono); font-weight: 700; font-size: 40px; color: var(--brand); letter-spacing: -0.02em; }
+.brake-t b { display: block; font-size: 20px; }
+.brake-t small { display: block; margin-top: 2px; font-size: 16px; color: var(--side-muted); }
+
+/* ------------------------------------------------------------------ 9 · market */
+.mkt .fig { font-size: 150px; margin-top: auto; }
+.mkt .unit { margin-top: 10px; font-family: var(--display); font-weight: 700; font-size: 40px; letter-spacing: -0.03em; }
+.mkt p { margin-top: 18px; font-size: 21px; line-height: 1.4; }
+.k.mkt p { color: rgb(255 255 255 / 0.7); }
+.l.mkt p { color: rgb(11 11 12 / 0.75); }
+.mkt-white p { color: var(--ink-2); }
+
+/* ------------------------------------------------------------------ 10 · business model */
+.plan { padding: 36px 40px; }
+.plan .name { margin-top: 10px; font-family: var(--display); font-weight: 700; font-size: 48px; letter-spacing: -0.035em; line-height: 1; }
+.plan .price { margin-top: 34px; display: flex; align-items: baseline; gap: 14px; }
+.plan .price .fig { font-size: 128px; }
+.plan .price small { font-family: var(--display); font-weight: 700; font-size: 38px; letter-spacing: -0.03em; }
+.plan .desc { margin-top: 18px; font-size: 22px; line-height: 1.4; max-width: 560px; }
+.plan ul { list-style: none; margin-top: auto; display: flex; flex-direction: column; gap: 12px; padding-top: 26px; border-top: 1px solid var(--line); }
+.plan.k ul { border-top-color: #222326; }
+.plan li { display: flex; align-items: center; gap: 14px; font-size: 19px; font-weight: 500; }
+.plan li .ck { width: 28px; height: 28px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; background: var(--ink); color: #fff; }
+.plan.k li .ck { background: var(--brand); color: var(--ink); }
+.plan.k .desc { color: rgb(255 255 255 / 0.7); }
+.plan .desc { color: var(--ink-2); }
+
+/* ------------------------------------------------------------------ 11 · competition */
+.cmp { display: grid; grid-template-columns: 1.55fr 1fr 1fr 1fr 1.05fr; padding: 10px 24px 18px; }
+.cmp > div { display: flex; align-items: center; min-height: 66px; padding: 0 22px; border-top: 1px solid var(--line); font-size: 20px; }
+.cmp > .hd { border-top: 0; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding-top: 22px; padding-bottom: 18px; min-height: 0; }
+.cmp > .hd b { font-family: var(--display); font-size: 24px; letter-spacing: -0.02em; }
+.cmp > .hd small { margin-top: 6px; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+.cmp > .rl { font-weight: 600; }
+.cmp > .bz { background: var(--ink); color: #fff; border-top-color: #222326; }
+.cmp > .bz.hd { border-radius: 18px 18px 0 0; }
+.cmp > .bz.last { border-radius: 0 0 18px 18px; }
+.cmp > .bz.hd b { display: flex; align-items: center; gap: 10px; }
+.cmp > .bz.hd small { color: var(--side-muted); }
+.m { width: 34px; height: 34px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; }
+.m.y { background: var(--ink); color: #fff; }
+.bz .m.y { background: var(--brand); color: var(--ink); }
+.m.p { border: 2px solid var(--line-strong); background: linear-gradient(90deg, var(--line-strong) 50%, transparent 50%); }
+.m.n { width: 20px; height: 3px; border-radius: 3px; background: var(--line-strong); }
+.mt { margin-left: 12px; font-size: 15px; color: var(--muted); }
+.bz .mt { color: var(--side-muted); }
+.cmp .txt { font-size: 18px; color: var(--ink-2); }
+.cmp .bz.txt { color: var(--brand); font-weight: 600; }
+.cmp .bzc { opacity: 0; }
+.slide.active .cmp .bzc { animation: pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both; animation-delay: calc(700ms + var(--i) * 130ms); }
+
+/* ------------------------------------------------------------------ 12 · team */
+.person { padding: 16px 16px 30px; }
+.photo { position: relative; aspect-ratio: 1.25; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.photo.k { background: var(--ink); color: var(--brand); }
+.photo.l { background: var(--brand); color: var(--ink); }
+.photo .ini { font-family: var(--display); font-weight: 800; font-size: 120px; letter-spacing: -0.05em; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.person .who { padding: 0 16px; }
+.person .nm { margin-top: 26px; font-family: var(--display); font-weight: 700; font-size: 38px; letter-spacing: -0.03em; line-height: 1; }
+.person .rl { margin-top: 12px; font-size: 20px; line-height: 1.35; color: var(--ink-2); }
+.person .pill { margin-top: 18px; }
+
+/* ------------------------------------------------------------------ 13 · close */
+.close-line { margin-top: 20px; font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: -0.04em; color: var(--brand); }
+.close-team { margin-top: 70px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: #5d6168; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <main class="deck" id="deck">
+
+    <!-- ============================================================ 1 · Title -->
+    <section class="slide ink center">
+      <div class="dots-bg"></div>
+      <div class="mark-anim" data-id="h0" data-size="240"></div>
+      <div class="hero-wm r" style="--d: 1000">Breach<span>Zero</span></div>
+      <div class="close-line r" style="--d: 1400">Zadnji napad prije produkcije.</div>
+    </section>
+
+    <!-- ============================================================ 2 · Problem: the news -->
+    <section class="slide ink">
+      <div class="news r">
+        <h1 class="h1 xl">13 zaraženih paketa za .NET.<span class="f">Otkriveno prije dva dana.</span></h1>
+      </div>
+    </section>
+
+    <!-- ============================================================ 3 · Problem: impact -->
+    <section class="slide">
+      <header class="r">
+        <div class="eyebrow">Prošli tjedan · 17. 11. 2026.</div>
+        <h1 class="h1">Zaražen je i Microsoftov paket.<span class="f">agent-framework na PyPI-ju.</span></h1>
+      </header>
+      <div class="grid">
+        <div class="tile k impact r" style="grid-column: span 12; --d: 250">
+          <div class="th"><span class="tl">Paket se preuzima</span><span class="pill dk-red">PyPI · verzije 1.26.1 i 1.26.2</span></div>
+          <div class="impact-row">
+            <div class="fig impact-fig"><span data-count="192534">192.534</span></div>
+            <div class="impact-unit">puta<br>mjesečno</div>
+          </div>
+          <p class="impact-p">Zaražena verzija pri svakom pokretanju Pythona krade <b>Azure, CI i npm/Git</b> vjerodajnice.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 4 · Problem: ordinary software recovers -->
+    <section class="slide clk" data-clk="fwd">
+      <div class="eyebrow r">Microsoft agent-framework · PyPI · 17. 11. 2026.</div>
+      <div class="bigclock r" style="--d: 120">
+        <div class="odo">+00:00</div>
+        <div class="odo-side">
+          <span class="rw-icon"><svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="M11 5 2 12l9 7z M22 5l-9 7 9 7z" fill="currentColor"/></svg></span>
+          <span class="odo-unit">minuta<br>od objave</span>
+        </div>
+      </div>
+      <div class="status">
+        <div class="st st0"><i class="sd red"></i>Zaražena verzija je na PyPI-ju.</div>
+        <div class="st st1"><i class="sd ink"></i>Maknuta s PyPI-ja.</div>
+        <div class="st st2"><i class="sd ok"><i data-i="check" data-s="30" data-w="3"></i></i>Ažurirano. Natrag u normalu.</div>
+      </div>
+      <div class="track">
+        <i class="seg red"></i><i class="seg green"></i>
+        <span class="mk m0"><b></b><span class="lb"><em>+00:00</em><strong>Zaražena verzija objavljena</strong></span></span>
+        <span class="mk m1"><b></b><span class="lb"><em>+40:00</em><strong>Maknuta s PyPI-ja</strong></span></span>
+        <span class="mk m2"><b><i data-i="check" data-s="16" data-w="3"></i></b><span class="lb"><em>zakrpa</em><strong>Natrag u normalu</strong></span></span>
+      </div>
+    </section>
+
+    <!-- ============================================================ 5 · Problem: rewind to the same scenario on-chain -->
+    <section class="slide clk" data-clk="rew">
+      <div class="eyebrow r"><span class="e-a">Microsoft agent-framework · PyPI · 17. 11. 2026.</span><span class="e-b">Premotajmo · pametni ugovor · Solidity</span></div>
+      <div class="bigclock r" style="--d: 120">
+        <div class="odo">+00:00</div>
+        <div class="odo-side">
+          <span class="rw-icon"><svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="M11 5 2 12l9 7z M22 5l-9 7 9 7z" fill="currentColor"/></svg></span>
+          <span class="odo-unit">minuta<br>od objave</span>
+        </div>
+      </div>
+      <div class="status">
+        <div class="st st0"><i class="sd red"></i>Zaražena verzija je na PyPI-ju.</div>
+        <div class="st st1"><i class="sd ink"></i>Maknuta s PyPI-ja.</div>
+        <div class="st st2"><i class="sd ok"><i data-i="check" data-s="30" data-w="3"></i></i>Ažurirano. Natrag u normalu.</div>
+        <div class="st st3">Zamislite isti scenarij.<span>Samo u Solidityju.</span></div>
+      </div>
+      <div class="track">
+        <i class="seg red"></i><i class="seg green"></i>
+        <span class="mk m0"><b></b><span class="lb"><em>+00:00</em><strong>Zaražena verzija objavljena</strong></span></span>
+        <span class="mk m1"><b></b><span class="lb"><em>+40:00</em><strong>Maknuta s PyPI-ja</strong></span></span>
+        <span class="mk m2"><b><i data-i="check" data-s="16" data-w="3"></i></b><span class="lb"><em>zakrpa</em><strong>Natrag u normalu</strong></span></span>
+        <span class="mk m-sol"><b></b><span class="lb"><em>+00:00</em><strong>Deploy ugovora</strong></span></span>
+      </div>
+    </section>
+
+    <!-- ============================================================ 6 · Problem: it already happened -->
+    <section class="slide ink" data-steps="2">
+      <div class="dao-stage">
+        <div class="dao-date" data-at="1">
+          <span class="dd-n">8. 1. 2026.</span>
+          <span class="dd-s"><span class="dd-s-in">Truebit · Ethereum</span></span>
+        </div>
+        <div class="dao-what" data-at="1">
+          <h1 class="h1 dao-h">Truebit je opljačkan.</h1>
+          <p class="dao-desc">Napadač je kroz integer overflow izvukao <b>8.535 ETH</b> (oko 26 milijuna $) iz ugovora koji se ne može mijenjati.</p>
+          <div class="chain">
+            <div class="blk">blok</div>
+            <div class="blk">blok</div>
+            <div class="blk main bad">
+              <i data-i="code" data-s="26" style="color: var(--signal)"></i>
+              <b>Truebit</b><span class="mono">0x764c…2ef2</span>
+              <span class="lock-badge bad"><i data-i="lock" data-s="28" data-w="2.25"></i></span>
+            </div>
+            <div class="blk">blok</div>
+            <div class="blk">blok</div>
+          </div>
+        </div>
+        <div class="dao-no" data-step="2">Nema updatea.<br><span class="sig">Nema ispravka.</span></div>
+        <p class="dao-p" data-step="2">Bug je u ugovoru čekao od 2021. Novac je otišao kroz Tornado Cash.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ 7 · Problem: AI attackers -->
+    <section class="slide" data-steps="2">
+      <header class="r">
+        <div class="eyebrow">01 · Problem</div>
+        <h1 class="h1">Napadači više nisu samo ljudi.<span class="f">A audit nije štit.</span></h1>
+      </header>
+      <div class="grid ai">
+        <div class="tile k fc" data-at="0" style="grid-column: span 4">
+          <div class="viz hfv">
+            <svg class="hf-rays" id="hfRays" viewBox="0 0 493 300" aria-hidden="true"></svg>
+            <span class="hf-ring"></span><span class="hf-ring r2"></span>
+            <svg class="hf-defs" width="0" height="0" aria-hidden="true">
+              <symbol id="hfMark" viewBox="0 0 96 96">
+                <circle cx="48" cy="44" r="36" fill="#FFD21E"/>
+                <ellipse cx="35" cy="37" rx="4.6" ry="5.4" fill="#32343D"/>
+                <ellipse cx="61" cy="37" rx="4.6" ry="5.4" fill="#32343D"/>
+                <circle cx="36.6" cy="35" r="1.6" fill="#fff"/><circle cx="62.6" cy="35" r="1.6" fill="#fff"/>
+                <path d="M33 49 Q48 67 63 49 Q48 55 33 49 Z" fill="#32343D"/>
+                <ellipse cx="48" cy="55.6" rx="5" ry="2.2" fill="#FF323D"/>
+                <path d="M9 67c3-9 13-12 20-7l7 5c3 3 1 8-3 9H20c-7 0-13-2-11-7z" fill="#FF9D0B"/>
+                <path d="M9 67c3-9 13-12 20-7l7 5c3 3 1 8-3 9H20c-7 0-13-2-11-7z" fill="#FF9D0B" transform="matrix(-1 0 0 1 96 0)"/>
+              </symbol>
+              <filter id="hfRedF"><feFlood flood-color="#e5383b"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+            </svg>
+            <div class="hf-stack" role="img" aria-label="Hugging Face">
+              <svg viewBox="0 0 96 96"><use href="#hfMark"/></svg>
+              <svg viewBox="0 0 96 96" class="hf-red"><use href="#hfMark" filter="url(#hfRedF)"/></svg>
+              <svg viewBox="0 0 96 96" class="hf-grey"><use href="#hfMark"/></svg>
+            </div>
+            <span class="hf-down"><span class="ping"></span>Hugging Face is down</span>
+          </div>
+          <div class="fc-body">
+            <div class="micro">Srpanj 2026.</div>
+            <div class="t-big">Autonomni AI agent provalio je u Hugging Face.</div>
+          </div>
+        </div>
+        <div class="tile fc" data-at="1" style="grid-column: span 4">
+          <div class="viz dots red" id="viz405" aria-hidden="true"></div>
+          <div class="fc-body">
+            <div class="fig" style="font-size: 150px"><span data-count="207">207</span><span class="faint" style="font-size: 64px">/405</span></div>
+            <p class="t-mid">stvarno hakiranih ugovora: AI agenti napisali su exploit za <b>više od pola</b>.</p>
+          </div>
+        </div>
+        <div class="tile fc" data-at="2" style="grid-column: span 4">
+          <div class="viz dots ink" id="viz135" aria-hidden="true"></div>
+          <div class="fc-body">
+            <div class="fig" style="font-size: 150px"><span data-count="68">68</span><span class="faint" style="font-size: 64px">/135</span></div>
+            <p class="t-mid">hakiranih protokola u prvoj polovici 2026. <b>imalo je audit</b>. CoinGecko u kolovozu: 60&nbsp;%.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 8 · Solution -->
+    <section class="slide ink center">
+      <div class="mark-anim" data-id="h1" data-size="250"></div>
+      <div class="hero-wm r" style="--d: 1100">Breach<span>Zero</span></div>
+      <p class="hero-tag r" style="--d: 1400">Napada vaš pametni ugovor <b>prije nego što to učini netko drugi.</b></p>
+    </section>
+
+    <!-- ============================================================ 9 · Demo: attack -->
+    <section class="slide full-vid" aria-label="Napadamo ga na sve poznate načine. U izoliranom sandboxu.">
+      <div class="vwrap"><video data-src="media/run.mp4" poster="media/run.jpg" muted loop playsinline preload="auto"></video><div class="vmiss">media/run.mp4 nije pronađen</div></div>
+    </section>
+
+    <!-- ============================================================ 10 · Demo: proof -->
+    <section class="slide">
+      <header class="r">
+        <div class="eyebrow">03 · Demo · dokaz</div>
+        <h1 class="h1">Nijedan nalaz ne prihvaćamo na riječ.<span class="f">Svaki mora srušiti ugovor.</span></h1>
+      </header>
+      <div class="grid">
+        <div class="tile k term r" style="grid-column: span 7; --d: 150">
+          <div class="th" style="font-size: 23px"><span>Exploit testovi · originalni ugovor</span><span class="pill dk-red">4 pala</span></div>
+          <div class="cmd"><span class="lime">$</span> forge test --match-path "test/security/*"</div>
+          <div class="trows">
+            <div class="trow r" style="--d: 500"><span class="tag fail">FAIL</span><span class="fid">F-001</span><span class="tn">test_outsiderCannotRedirectFees()</span></div>
+            <div class="trow r" style="--d: 700"><span class="tag fail">FAIL</span><span class="fid">F-002</span><span class="tn">test_outsiderCannotTakeOwnershipDirectly()</span></div>
+            <div class="trow r" style="--d: 900"><span class="tag fail">FAIL</span><span class="fid">F-003</span><span class="tn">test_withdrawCannotBeReentered()</span></div>
+            <div class="trow r" style="--d: 1100"><span class="tag fail">FAIL</span><span class="fid">F-004</span><span class="tn">test_rejectingFeeRecipientCannotBlockWithdrawals()</span></div>
+          </div>
+          <div class="term-sum r" style="--d: 1300">Suite result: <span class="sig">FAILED</span>. 0 passed; 4 failed</div>
+          <p class="term-note">Svaki test tvrdi <b>sigurno</b> ponašanje: pada dok bug postoji, a prolazi tek kad je popravljen. Harness ga pokreće sam.</p>
+        </div>
+        <div class="tile r" style="grid-column: span 5; --d: 300">
+          <div class="th">Nalazi <span class="mono" style="font-size: 16px; font-weight: 500; color: var(--muted)">3 high · 1 medium</span></div>
+          <ul class="findings">
+            <li class="r" style="--d: 600"><div class="f-top">F-001 <span class="sev high">High</span><span class="pill bad">Potvrđeno</span></div><div class="f-title">Bilo tko može preusmjeriti naknade protokola</div></li>
+            <li class="r" style="--d: 750"><div class="f-top">F-002 <span class="sev high">High</span><span class="pill bad">Potvrđeno</span></div><div class="f-title">Vlasništvo se može preuzeti preko tx.origin</div></li>
+            <li class="r" style="--d: 900"><div class="f-top">F-003 <span class="sev medium">Medium</span><span class="pill bad">Potvrđeno</span></div><div class="f-title">withdraw() se može ponovno pozvati prije ažuriranja salda</div></li>
+            <li class="r" style="--d: 1050"><div class="f-top">F-004 <span class="sev high">High</span><span class="pill bad">Potvrđeno</span></div><div class="f-title">Primatelj naknade koji odbija ETH blokira sva povlačenja</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 11 · Demo: fix, re-attack, result -->
+    <section class="slide" data-steps="1">
+      <header class="r">
+        <div class="eyebrow">03 · Demo · popravak</div>
+        <h1 class="h1">Popravlja samo kod, nikad testove.<span class="f">Pa ne može varati.</span></h1>
+      </header>
+      <div class="grid">
+        <div class="tile k r" style="grid-column: span 7; --d: 150">
+          <div class="orbit">
+            <svg class="orbit-ring" viewBox="0 0 560 560" aria-hidden="true"><circle cx="280" cy="280" r="200" fill="none" stroke="#2c2e33" stroke-width="2" stroke-dasharray="6 9"/></svg>
+            <div class="orbit-spin"><i></i></div>
+            <div class="orbit-c"><b>dok ne prođu<br>svi kriteriji</b><span>novi sandbox za svaku verziju</span></div>
+            <div class="onode n0" style="--i: 0"><div class="ring"><i data-i="crosshair" data-s="32"></i></div><span>Napad</span></div>
+            <div class="onode n1" style="--i: 1"><div class="ring"><i data-i="flask" data-s="32"></i></div><span>Dokaz</span></div>
+            <div class="onode n2" style="--i: 2"><div class="ring"><i data-i="wrench" data-s="32"></i></div><span>Popravak<em>Claude Opus 5.5</em></span></div>
+            <div class="onode n3" style="--i: 3"><div class="ring"><i data-i="rotate" data-s="32"></i></div><span>Ponovni napad</span></div>
+          </div>
+        </div>
+        <div class="swap r" style="grid-column: span 5; --d: 300">
+          <div class="tile perm-t" data-at="1">
+            <div class="th">Što agent smije dirati</div>
+            <div class="perm big">
+              <div class="perm-row"><span class="ic ok"><i data-i="unlock" data-s="30"></i></span><span><b>src/</b><small>izvorni kod: smije mijenjati</small></span></div>
+              <div class="perm-row"><span class="ic bad"><i data-i="lock" data-s="30"></i></span><span><b>test/</b><small>testovi: zaključani</small></span></div>
+            </div>
+            <p class="perm-note">Funkcionalni i exploit testovi ostaju isti, pa popravak mora proći sve.</p>
+          </div>
+          <div class="tile l res-t" data-step="1">
+            <div class="tl">Rezultat · CommunityVault</div>
+            <div class="fig res-fig">4/4</div>
+            <p class="res-p">ranjivosti dokazane i popravljene.</p>
+            <div class="res-meta"><span><b>3</b>ozbiljne</span><span><b>2</b>kruga</span><span><b>6/6</b>kriterija</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 12 · After deployment: monitor -->
+    <section class="slide" data-steps="2">
+      <header class="r">
+        <div class="eyebrow">04 · Nakon deploya</div>
+        <h1 class="h1">Nakon deploya počinje pravi rat.<span class="f">Monitor prati svaku transakciju.</span></h1>
+      </header>
+      <div class="mon-stage">
+        <div class="mon-vid" data-at="1">
+          <div class="tile vid r" style="--d: 200">
+            <div class="vwrap"><video data-src="media/monitor.mp4" poster="media/monitor.jpg" muted loop playsinline preload="auto"></video><div class="vmiss">media/monitor.mp4 nije pronađen</div></div>
+          </div>
+        </div>
+        <div class="tile mon-alert" data-step="1">
+          <div class="alert-top"><span class="sevk">Kritično</span><span class="muted">Privilegirani poziv</span></div>
+          <div class="alert-title"><span class="mono">setFeeRecipient(address)</span><br>s nepouzdane adrese</div>
+          <p class="alert-p">Nepoznata adresa pozvala je funkciju koju smije pozvati samo admin.</p>
+          <div class="alert-stats">
+            <div><small>Rizik</small><b class="risk">90<span> / 100</span></b></div>
+            <div><small>Blok</small><b>7</b></div>
+            <div><small>Poslao</small><b>Napadač</b></div>
+          </div>
+          <div class="brake-row" data-step="2">
+            <span class="brake-fn">pause()</span>
+            <span class="brake-t"><b>Ugovor pauziran</b><small>uz vaše ovlaštenje</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 13 · Market -->
+    <section class="slide">
+      <header class="r">
+        <div class="eyebrow">05 · Tržište</div>
+        <h1 class="h1">Ugovora je sve više.<span class="f">Revizori imaju listu čekanja.</span></h1>
+      </header>
+      <div class="grid">
+        <div class="tile k mkt r" style="grid-column: span 4; --d: 150">
+          <div class="tl">U stablecoinima</div>
+          <div class="fig"><span data-count="284">284</span></div>
+          <div class="unit">mlrd $</div>
+          <p>stoji u pametnim ugovorima, samo u stablecoinima.</p>
+        </div>
+        <div class="tile l mkt r" style="grid-column: span 5; --d: 300">
+          <div class="tl">Novih ugovora</div>
+          <div class="fig"><span data-count="52000">52.000</span></div>
+          <div class="unit">mjesečno</div>
+          <p>verificiranih ugovora na Ethereumu, Baseu, Arbitrumu i BNB-u.</p>
+        </div>
+        <div class="tile mkt mkt-white r" style="grid-column: span 3; --d: 450">
+          <div class="tl">Čekanje na audit</div>
+          <div class="fig">1–3</div>
+          <div class="unit">mjeseca</div>
+          <p>i preko <b>100 tisuća $</b> po auditu u vrhunskim kućama.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 14 · Business model -->
+    <section class="slide">
+      <header class="r">
+        <div class="eyebrow">06 · Poslovni model</div>
+        <h1 class="h1">Prodajemo izravno timovima<span class="f">koji grade na pametnim ugovorima.</span></h1>
+      </header>
+      <div class="grid">
+        <div class="tile plan r" style="grid-column: span 6; --d: 150">
+          <div class="micro">Jednokratno · prije deploya</div>
+          <div class="name">Single Pass</div>
+          <div class="price"><span class="muted disp" style="font-size: 38px">od</span><span class="fig"><span data-count="990">990</span></span><small>$</small></div>
+          <p class="desc">Jednokratni pentest prije deploya.</p>
+          <ul>
+            <li><span class="ck"><i data-i="check" data-s="16" data-w="2.75"></i></span>Napad u izoliranom sandboxu</li>
+            <li><span class="ck"><i data-i="check" data-s="16" data-w="2.75"></i></span>Exploit test za svaki nalaz</li>
+            <li><span class="ck"><i data-i="check" data-s="16" data-w="2.75"></i></span>Popravak i ponovni napad</li>
+            <li><span class="ck"><i data-i="check" data-s="16" data-w="2.75"></i></span>Izvještaj s ograničenjima</li>
+          </ul>
+        </div>
+        <div class="tile k plan r" style="grid-column: span 6; --d: 300">
+          <div class="micro" style="color: var(--brand)">Mjesečno · stalno</div>
+          <div class="name">Pretplata</div>
+          <div class="price"><span class="fig lime"><span data-count="490">490</span></span><small class="lime">$</small><small style="color: #55595f">/ mj.</small></div>
+          <p class="desc">Stalni audit svakog releasea i nadzor u stvarnom vremenu.</p>
+          <ul>
+            <li><span class="ck"><i data-i="check" data-s="16" data-w="2.75"></i></span>Audit svakog releasea</li>
+            <li><span class="ck"><i data-i="check" data-s="16" data-w="2.75"></i></span>Monitor svake transakcije</li>
+            <li><span class="ck"><i data-i="check" data-s="16" data-w="2.75"></i></span>Upozorenja u stvarnom vremenu</li>
+            <li><span class="ck"><i data-i="check" data-s="16" data-w="2.75"></i></span>Pauza ugovora uz vaše ovlaštenje</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 15 · Competition -->
+    <section class="slide">
+      <header class="r">
+        <div class="eyebrow">07 · Konkurencija</div>
+        <h1 class="h1">Drugi rade dio posla.<span class="f">Mi zatvaramo petlju.</span></h1>
+      </header>
+      <div class="grid">
+        <div class="tile r" style="grid-column: span 12; --d: 150; padding: 0">
+          <div class="cmp" id="cmp"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 16 · Team -->
+    <section class="slide">
+      <header class="r">
+        <div class="eyebrow">08 · Tim</div>
+        <h1 class="h1">Mi gradimo BreachZero.<span class="f">Sigurnost, AI i vodstvo.</span></h1>
+      </header>
+      <div class="grid" style="align-content: start">
+        <div class="tile person r" style="grid-column: span 4; --d: 150">
+          <div class="photo k"><span class="ini">O</span><img src="team/oliver.jpg" alt="Oliver" onerror="this.remove()"></div>
+          <div class="who"><div class="nm">Oliver</div><div class="rl">DevOps inženjer, zadužen za sigurnost infrastrukture</div><span class="pill idle">Spot Radar</span></div>
+        </div>
+        <div class="tile person r" style="grid-column: span 4; --d: 300">
+          <div class="photo l"><span class="ini">AC</span><img src="team/antonio.jpg" alt="Antonio Cojul" onerror="this.remove()"></div>
+          <div class="who"><div class="nm">Antonio Cojul</div><div class="rl">Inženjer za strojno učenje i AI</div><span class="pill idle">ML · AI</span></div>
+        </div>
+        <div class="tile person r" style="grid-column: span 4; --d: 450">
+          <div class="photo k"><span class="ini">BP</span><img src="team/blaz.jpg" alt="Blaž Perić" onerror="this.remove()"></div>
+          <div class="who"><div class="nm">Blaž Perić</div><div class="rl">Team lead</div><span class="pill idle">ITO</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 17 · Close -->
+    <section class="slide ink center">
+      <div class="dots-bg"></div>
+      <div class="mark-anim" data-id="h2" data-size="230"></div>
+      <div class="hero-wm r" style="--d: 1000">Breach<span>Zero</span>.</div>
+      <div class="close-line r" style="--d: 1400">Zadnji napad prije produkcije.</div>
+      <div class="close-team r" style="--d: 1900">Oliver · Antonio Cojul · Blaž Perić</div>
+    </section>
+
+  </main>
+</div>
+
+<!-- dev-only: studio screen variants (?variant=<id> on localhost). Remove together with _variants/ once one is chosen. -->
+<script>
+if (/(^|\.)localhost$|^127\.0\.0\.1$/.test(location.hostname) && /[?&]variant=/.test(location.search))
+  document.write('<link rel="stylesheet" href="_variants/demo-proof.css"><script src="_variants/demo-proof.js"><\/script>');
+</script>
+
+<script>
+(() => {
+  /* ---------------------------------------------------------------- icons (lucide, 24px grid) */
+  const I = {
+    lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    unlock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    rotate: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+    flask: '<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+    crosshair: '<circle cx="12" cy="12" r="10"/><path d="M22 12h-4"/><path d="M6 12H2"/><path d="M12 6V2"/><path d="M12 22v-4"/>',
+    code: '<path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/>',
+  };
+  const icon = (n, s = 20, w = 1.75) =>
+    `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+
+  /* ---------------------------------------------------------------- the mark (web/src/components/Brand.tsx) */
+  const B_PATH = "M 46 36 L 132 36 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 Z";
+  const MARK_PATH = "M 46 36 L 132 36 L 141.38 45.38 L 132.04 58 L 68 58 L 68 76 L 103.72 76 L 46 154 Z M 145.63 49.63 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 L 62.28 142 L 130 142 L 130 124 L 90.6 124 Z";
+  const staticMark = (h) => `<svg viewBox="34 28 128 144" width="${h * 128 / 144}" height="${h}" aria-hidden="true"><path d="${MARK_PATH}" fill="#c5f82a"/></svg>`;
+  const animMark = (p, size) => `
+<svg class="bzm" viewBox="0 0 200 200" width="${size}" height="${size}" fill="none" role="img" aria-label="BreachZero" style="overflow:visible">
+  <defs>
+    <clipPath id="${p}b"><rect class="bz-b-reveal" x="40" y="32" width="120" height="136"/></clipPath>
+    <clipPath id="${p}zt"><path d="M 68 58 L 139.44 58 L 126.12 76 L 68 76 Z"/></clipPath>
+    <clipPath id="${p}zd"><path d="M 148.32 36 L 155.72 36 L 138.7 59 L 131.3 59 Z"/><path d="M 117.04 58 L 139.44 58 L 77.28 142 L 54.88 142 Z"/><path d="M 55.62 141 L 63.02 141 L 44.52 166 L 37.12 166 Z"/></clipPath>
+    <clipPath id="${p}zb"><path d="M 68.2 124 L 130 124 L 130 142 L 54.88 142 Z"/></clipPath>
+    <filter id="${p}g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <mask id="${p}m">
+      <rect width="200" height="200" fill="#fff"/>
+      <line class="bz-z-top" x1="68" y1="67" x2="142" y2="67" stroke="#000" stroke-width="22" clip-path="url(#${p}zt)"/>
+      <line class="bz-z-diag" x1="154" y1="34" x2="36" y2="168" stroke="#000" stroke-width="34" clip-path="url(#${p}zd)"/>
+      <line class="bz-z-bot" x1="54" y1="133" x2="132" y2="133" stroke="#000" stroke-width="22" clip-path="url(#${p}zb)"/>
+    </mask>
+  </defs>
+  <g class="bz-group">
+    <g clip-path="url(#${p}b)"><path d="${B_PATH}" fill="#c4f829" mask="url(#${p}m)"/></g>
+    <g filter="url(#${p}g)">
+      <line class="bz-l-top" x1="68" y1="67" x2="136" y2="67" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      <line class="bz-l-diag" x1="151" y1="37" x2="40" y2="165" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <line class="bz-l-bot" x1="58" y1="133" x2="130" y2="133" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>`;
+
+  /* ---------------------------------------------------------------- static content built in JS */
+  document.querySelectorAll(".mark-anim").forEach((el) => (el.innerHTML = animMark(el.dataset.id, +el.dataset.size)));
+
+  // AI attackers: 207 of 405 contracts exploited, 68 of 135 hacked protocols audited, and an intrusion path for the agent.
+  const dots = (el, total, on) => (el.innerHTML = Array.from({ length: total }, (_, k) => (k < on ? `<i class="on" style="--k:${k}"></i>` : "<i></i>")).join(""));
+  dots(document.getElementById("viz405"), 405, 207);
+  dots(document.getElementById("viz135"), 135, 68);
+  (function rays(svg) {
+    const c = [246.5, 150], R = 118;
+    const from = [[0, 26], [0, 274], [493, 40], [493, 262], [150, 0], [350, 300]];
+    const wave = [[13, 3.2, 0], [11, 2.6, 1.3], [14, 3.6, 2.1], [12, 2.9, 0.7], [10, 2.2, 1.9], [11, 2.5, 0.4]];
+    svg.innerHTML = from.map(([x, y], k) => {
+      const dx = c[0] - x, dy = c[1] - y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      const ex = c[0] - ux * R, ey = c[1] - uy * R, [A, f, ph] = wave[k];
+      let d = "";
+      for (let i = 0; i <= 56; i++) {
+        const t = i / 56, o = A * Math.sin(Math.PI * t) * Math.sin(2 * Math.PI * f * t + ph);
+        d += `${i ? " L" : "M"}${(x + (ex - x) * t - uy * o).toFixed(1)} ${(y + (ey - y) * t + ux * o).toFixed(1)}`;
+      }
+      return `<path class="ry" pathLength="1" style="--k:${k}" d="${d}"/><path class="pk" pathLength="1" style="--k:${k}" d="${d}"/><circle style="--k:${k}" cx="${x}" cy="${y}" r="5"/>`;
+    }).join("");
+  })(document.getElementById("hfRays"));
+
+  // Competition: y = yes, p = partly (with a note), n = no; the last row is text.
+  const CMP = {
+    cols: [
+      ["Revizorske kuće", "OpenZeppelin, Trail of Bits, CertiK, Cantina"],
+      ["AI skeneri", "V12, Olympix, Octane, AuditAgent"],
+      ["Monitoring", "Hypernative, Forta, BlockSec Phalcon"],
+    ],
+    rows: [
+      ["Napad prije deploya", ["y"], ["y"], ["n"]],
+      ["Exploit dokaz za svaki nalaz", ["p", "ručno"], ["p", "samo neki"], ["n"]],
+      ["Popravak koda", ["n"], ["p", "prijedlozi"], ["n"]],
+      ["Ponovni napad do kriterija", ["p", "ručni re-audit"], ["n"], ["n"]],
+      ["Nadzor nakon deploya", ["p", "djelomično"], ["n"], ["y"]],
+      ["Pauza ugovora", ["n"], ["n"], ["y"]],
+    ],
+    time: ["Do rezultata", "tjedni čekanja", "minute", "stalno", "oko sat vremena"],
+  };
+  const mark = ([k, note]) => `<span class="m ${k}">${k === "y" ? icon("check", 18, 3) : ""}</span>${note ? `<span class="mt">${note}</span>` : ""}`;
+  let cmp = `<div class="hd"></div>` + CMP.cols.map(([t, s]) => `<div class="hd"><b>${t}</b><small>${s}</small></div>`).join("") +
+    `<div class="hd bz"><b>${staticMark(22)}BreachZero</b><small>dokaži · popravi · napadni · čuvaj</small></div>`;
+  CMP.rows.forEach((r, i) => {
+    cmp += `<div class="rl">${r[0]}</div>` + r.slice(1).map((c) => `<div>${mark(c)}</div>`).join("") +
+      `<div class="bz"><span class="m y bzc" style="--i:${i}">${icon("check", 18, 3)}</span></div>`;
+  });
+  cmp += `<div class="rl">${CMP.time[0]}</div>` + CMP.time.slice(1, 4).map((t) => `<div class="txt">${t}</div>`).join("") + `<div class="bz txt last">${CMP.time[4]}</div>`;
+  document.getElementById("cmp").innerHTML = cmp;
+
+  document.querySelectorAll("i[data-i]").forEach((el) => {
+    const span = document.createElement("span");
+    span.style.display = "inline-flex";
+    if (el.getAttribute("style")) span.setAttribute("style", el.getAttribute("style") + ";display:inline-flex");
+    span.innerHTML = icon(el.dataset.i, +(el.dataset.s || 20), +(el.dataset.w || 1.75));
+    el.replaceWith(span);
+  });
+
+  const slides = [...document.querySelectorAll(".slide")];
+
+  /* ---------------------------------------------------------------- per-slide behaviour */
+  // Count-ups for [data-count] once they are on screen.
+  function countUp(el) {
+    const target = +el.dataset.count, t1 = performance.now(), dur = 1300;
+    const fmt = (n) => Math.round(n).toLocaleString("hr-HR");
+    cancelAnimationFrame(el._raf);
+    const f = (t) => {
+      const p = Math.min(1, (t - t1) / dur);
+      el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) el._raf = requestAnimationFrame(f);
+    };
+    el.textContent = fmt(0);
+    el._raf = requestAnimationFrame(f);
+  }
+
+  // The clock slides. Forward: the clock runs to +40:00 like a scale settling, the version is pulled, then patched.
+  // Rewind: the same clock and track run backwards to +00:00, and the slide turns into the Solidity question.
+  const TOTAL = 40 * 60;
+  const ease = { out: (p) => 1 - Math.pow(1 - p, 3), in: (p) => p * p, inOut: (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2) };
+  document.querySelectorAll(".odo").forEach((el) => {
+    const strip = () => `<span class="dg"><span class="strip">${Array.from({ length: 10 }, (_, d) => `<b>${d}</b>`).join("")}</span></span>`;
+    el.innerHTML = `<span class="sym">+</span>${strip()}${strip()}<span class="sym">:</span>${strip()}${strip()}`;
+  });
+  function setOdo(el, sec) {
+    sec = Math.max(0, Math.min(TOTAL, Math.round(sec)));
+    const m = Math.floor(sec / 60), x = sec % 60;
+    [Math.floor(m / 10), m % 10, Math.floor(x / 10), x % 10].forEach((d, i) => (el.querySelectorAll(".strip")[i].style.transform = `translateY(${-d * 10}%)`));
+  }
+  function clockSlide(s) {
+    const odo = s.querySelector(".odo"), segR = s.querySelector(".seg.red"), segG = s.querySelector(".seg.green");
+    const st = [...s.querySelectorAll(".st")], mk = (c) => s.querySelector(".mk." + c), icon = s.querySelector(".rw-icon");
+    const show = (i) => st.forEach((el, k) => el.classList.toggle("on", k === i));
+    const timers = [];
+    let raf = 0;
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const tween = (ms, dur, fn, done) => at(ms, () => {
+      const t0 = performance.now();
+      const f = (t) => { const p = Math.min(1, (t - t0) / dur); fn(p); if (p < 1) raf = requestAnimationFrame(f); else if (done) done(); };
+      raf = requestAnimationFrame(f);
+    });
+    const stop = () => { timers.forEach(clearTimeout); cancelAnimationFrame(raf); };
+    const instant = (el, on) => { el.style.transition = "none"; on(); void el.offsetWidth; el.style.transition = ""; };
+
+    if (s.dataset.clk === "fwd") {
+      instant(odo, () => { odo.querySelectorAll(".strip").forEach((x) => (x.style.transition = "none")); setOdo(odo, 0); });
+      requestAnimationFrame(() => odo.querySelectorAll(".strip").forEach((x) => (x.style.transition = "")));
+      segR.style.transform = segG.style.transform = "scaleX(0)";
+      ["m0", "m1", "m2"].forEach((c) => mk(c).classList.remove("on"));
+      show(-1);
+      odo.classList.add("hot");
+      at(300, () => { show(0); mk("m0").classList.add("on"); });
+      tween(600, 2300, (p) => { const e = ease.out(p); setOdo(odo, TOTAL * e); segR.style.transform = `scaleX(${e})`; },
+        () => { odo.classList.remove("hot"); show(1); mk("m1").classList.add("on"); });
+      tween(3300, 800, (p) => (segG.style.transform = `scaleX(${ease.inOut(p)})`), () => { show(2); mk("m2").classList.add("on"); });
+    } else {
+      odo.querySelectorAll(".strip").forEach((x) => (x.style.transition = "none"));
+      setOdo(odo, TOTAL);
+      requestAnimationFrame(() => odo.querySelectorAll(".strip").forEach((x) => (x.style.transition = "")));
+      odo.classList.remove("hot");
+      segR.style.transform = segG.style.transform = "scaleX(1)";
+      ["m0", "m1", "m2"].forEach((c) => mk(c).classList.add("on"));
+      mk("m-sol").classList.remove("on");
+      s.classList.remove("solid", "vhs");
+      icon.classList.remove("on");
+      show(2);
+      at(500, () => { icon.classList.add("on"); s.classList.add("vhs"); });
+      tween(600, 450, (p) => (segG.style.transform = `scaleX(${1 - ease.in(p)})`), () => { show(1); mk("m2").classList.remove("on"); });
+      tween(1050, 1700, (p) => {
+        const e = ease.in(p);
+        setOdo(odo, TOTAL * (1 - e));
+        segR.style.transform = `scaleX(${1 - e})`;
+        if (p > 0.08) mk("m1").classList.remove("on");
+        if (p > 0.45) show(0);
+      }, () => {
+        icon.classList.remove("on");
+        s.classList.remove("vhs");
+        mk("m0").classList.remove("on");
+        at(250, () => { show(3); s.classList.add("solid"); mk("m-sol").classList.add("on"); });
+      });
+    }
+    return stop;
+  }
+  let stopClock = null;
+
+  /* ---------------------------------------------------------------- navigation */
+  let cur = 0, step = 0;
+  const maxStep = (i) => +(slides[i].dataset.steps || 0);
+
+  function render(slideChanged) {
+    slides.forEach((s, i) => s.classList.toggle("active", i === cur));
+    const s = slides[cur];
+    s.querySelectorAll("[data-step]").forEach((el) => el.classList.toggle("shown", +el.dataset.step <= step));
+    s.querySelectorAll("[data-at]").forEach((el) => {
+      el.classList.toggle("at", +el.dataset.at <= step);
+      el.classList.toggle("cur", +el.dataset.at === step);
+    });
+
+    if (slideChanged) {
+      slides.forEach((other, i) => {
+        if (i === cur) return;
+        other.querySelectorAll("[data-count]").forEach((el) => (el._done = false));
+        other.querySelectorAll("video").forEach((v) => v.pause());
+      });
+      s.querySelectorAll("video").forEach((v) => { try { v.currentTime = 0; } catch (e) {} v.play().catch(() => {}); });
+      if (stopClock) { stopClock(); stopClock = null; }
+      if (s.classList.contains("clk")) stopClock = clockSlide(s);
+      history.replaceState(null, "", "#" + (cur + 1));
+    }
+    s.querySelectorAll("[data-count]").forEach((el) => {
+      const host = el.closest("[data-step], [data-at]");
+      if ((!host || host.matches(".shown, .at")) && !el._done) { el._done = true; countUp(el); }
+    });
+  }
+
+  function go(i, st = 0) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    const changed = i !== cur;
+    cur = i; step = Math.max(0, Math.min(maxStep(i), st));
+    render(changed);
+  }
+  function next() {
+    if (step < maxStep(cur)) { step++; render(false); } else if (cur < slides.length - 1) go(cur + 1, 0);
+  }
+  function prev() {
+    if (step > 0) { step--; render(false); } else if (cur > 0) go(cur - 1, maxStep(cur - 1));
+  }
+
+  /* ---------------------------------------------------------------- input: click, wheel, keys */
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === "Home") go(0, 0);
+    else if (k === "End") go(slides.length - 1, maxStep(slides.length - 1));
+    else if (k === "f" || k === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+  });
+  // Left click forward, right click back.
+  document.addEventListener("click", (e) => { if (e.button === 0) next(); });
+  document.addEventListener("contextmenu", (e) => { e.preventDefault(); prev(); });
+  // One wheel gesture (or trackpad swipe) moves one step: wait for it to settle before taking the next.
+  let wheelLock = 0, wheelSum = 0;
+  addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const now = performance.now();
+    if (now < wheelLock) { wheelLock = Math.max(wheelLock, now + 250); wheelSum = 0; return; }
+    wheelSum += e.deltaY || e.deltaX;
+    if (Math.abs(wheelSum) < 30) return;
+    wheelSum > 0 ? next() : prev();
+    wheelSum = 0;
+    wheelLock = now + 650;
+  }, { passive: false });
+  // The cursor hides after two seconds without moving.
+  let idleTimer;
+  addEventListener("mousemove", () => {
+    document.body.classList.remove("idle");
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => document.body.classList.add("idle"), 2000);
+  });
+
+  // Chrome pauses video while the window is hidden; pick the current slide's video back up when it shows again.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) slides[cur].querySelectorAll("video").forEach((v) => v.play().catch(() => {}));
+  });
+  document.querySelectorAll("video").forEach((v) => {
+    v.src = v.dataset.src;
+    v.addEventListener("error", () => v.parentElement.classList.add("nofile"));
+  });
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    document.getElementById("stage").style.setProperty("--s", s);
+  }
+  addEventListener("resize", fit);
+  fit();
+
+  const start = parseInt(location.hash.slice(1), 10);
+  cur = -1;
+  go(Number.isFinite(start) ? start - 1 : 0, 0);
+})();
+</script>
+<script src="present.js" defer></script>
+</body>
+</html>

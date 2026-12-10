@@ -1,0 +1,1718 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0b0c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>BreachZero · pitch · 2 min</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%230b0b0c'/%3E%3Cpath transform='translate(100 100) scale(0.74) translate(-96 -100)' d='M 46 36 L 132 36 L 141.38 45.38 L 132.04 58 L 68 58 L 68 76 L 103.72 76 L 46 154 Z M 145.63 49.63 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 L 62.28 142 L 130 142 L 130 124 L 90.6 124 Z' fill='%23c4f829'/%3E%3C/svg%3E" />
+<style>
+/* The 2-minute deck. Same fonts, tokens and slide system as index.html (the 3-minute deck); new slides. */
+@font-face { font-family: "Bricolage"; font-weight: 200 800; font-display: block; src: url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Bricolage"; font-weight: 200 800; font-display: block; src: url(fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: block; src: url(fonts/inter-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: block; src: url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains"; font-weight: 100 800; font-display: block; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains"; font-weight: 100 800; font-display: block; src: url(fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --display: "Bricolage", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --paper: #eceef0; --surface: #ffffff; --sunken: #f4f5f6;
+  --line: #e2e4e8; --line-strong: #c8ccd3;
+  --ink: #0b0b0c; --ink-2: #2e3136; --muted: #696e76; --faint: #a3a8b0;
+
+  --brand: #c5f82a; --brand-strong: #b3e810; --brand-soft: #f0fdc4; --on-brand: #0b0b0c;
+  --signal: #e5383b; --signal-soft: #fdebeb; --signal-line: #f5bfc0;
+  --ok: #15803d; --ok-soft: #e7f6eb; --ok-line: #b3e0bf;
+
+  --side-muted: #8d9199; --side-line: #222326;
+  --panel-d: #141518;
+
+  --radius: 22px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--ink); overflow: hidden; }
+body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: rgb(197 248 42 / 0.55); }
+svg { display: block; }
+
+#stage {
+  position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+  background: var(--paper); overflow: hidden;
+}
+body.idle, body.idle * { cursor: none !important; }
+
+/* ------------------------------------------------------------------ slides */
+.deck { position: absolute; inset: 0; }
+.slide {
+  position: absolute; inset: 0; display: flex; flex-direction: column; padding: 64px 100px 58px;
+  opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+.slide.active { opacity: 1; visibility: visible; transition: opacity 0.45s ease, visibility 0s; }
+.slide.ink { background: var(--ink); color: #fff; }
+.slide > * { position: relative; }
+.slide .r { opacity: 0; }
+.slide.active .r { animation: rise 0.8s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.slide [data-step] { opacity: 0; transform: translateY(24px); transition: opacity 0.55s var(--ease), transform 0.7s var(--ease); }
+.slide [data-step].shown { opacity: 1; transform: none; }
+.note { display: none; }
+
+.dots-bg { position: absolute !important; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 72%); mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 72%); }
+
+.h1 { margin-top: 14px; font-family: var(--display); font-weight: 700; font-size: 76px; line-height: 0.98; letter-spacing: -0.04em; }
+.h1 .f { display: block; color: var(--faint); }
+.h1 .f.s { color: var(--ink); }
+.ink .h1 .f { color: #55595f; }
+.h1.xl { font-size: 110px; line-height: 0.96; letter-spacing: -0.045em; }
+.grid { margin-top: 40px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+
+.tile { position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 30px 34px; border-radius: var(--radius); background: var(--surface); }
+.tile.k { background: var(--ink); color: #fff; }
+.tile.l { background: var(--brand); color: var(--on-brand); }
+.th { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--display); font-weight: 700; font-size: 27px; letter-spacing: -0.02em; }
+.fig { font-family: var(--display); font-weight: 700; letter-spacing: -0.05em; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.micro { font-family: var(--mono); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.k .micro, .ink .micro { color: var(--side-muted); }
+.mono { font-family: var(--mono); }
+.sig { color: var(--signal); } .lime { color: var(--brand); }
+
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid; border-radius: 8px; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); }
+.pill.bad { background: var(--signal-soft); color: var(--signal); border-color: var(--signal-line); }
+.pill.dk { background: rgb(255 255 255 / 0.06); color: #d7d9dd; border-color: #2c2e33; }
+.pill.dk-red { background: rgb(229 56 59 / 0.14); color: #ff8a8c; border-color: rgb(229 56 59 / 0.45); }
+.pill.dk-lime { background: rgb(197 248 42 / 0.1); color: var(--brand); border-color: rgb(197 248 42 / 0.4); }
+.ping { position: relative; display: inline-flex; width: 8px; height: 8px; }
+.ping::before, .ping::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; }
+.ping::before { animation: ping 1.2s cubic-bezier(0, 0, 0.2, 1) infinite; opacity: 0.6; }
+@keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------------------------ hero (title, reveal, close) */
+.slide.center { align-items: center; justify-content: center; text-align: center; }
+.hero-wm { font-family: var(--display); font-weight: 800; font-size: 148px; line-height: 1; letter-spacing: -0.045em; margin-top: 6px; }
+.hero-wm span { color: var(--brand); }
+.hero-tag { margin-top: 26px; font-size: 38px; line-height: 1.3; color: rgb(255 255 255 / 0.55); max-width: 1200px; font-weight: 500; text-wrap: balance; }
+.hero-tag b { color: #fff; font-weight: 600; }
+.sol-stmt { font-family: var(--display); font-weight: 800; font-size: 112px; line-height: 1.02; letter-spacing: -0.04em; color: #fff; max-width: 1500px; text-wrap: balance; }
+.sol-stmt b { color: var(--brand); font-weight: 800; }
+.sol-lock { display: flex; align-items: center; gap: 22px; margin-top: 90px; }
+.sol-wm { font-family: var(--display); font-weight: 800; font-size: 60px; line-height: 1; letter-spacing: -0.045em; }
+.sol-wm span { color: var(--brand); }
+.close-line { margin-top: 20px; font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: -0.04em; color: var(--brand); }
+/* 1 · title: the line is the hero, the lockup sits small in the corner */
+.t0-lock { position: absolute !important; top: 64px; left: 100px; display: flex; align-items: center; gap: 8px; }
+.t0-wm { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: -0.04em; }
+.t0-wm span { color: var(--brand); }
+.t0-tag { font-family: var(--display); font-weight: 800; font-size: 104px; line-height: 1.02; letter-spacing: -0.045em; color: #fff; text-wrap: balance; }
+.t0-tag span { color: var(--brand); }
+.close-team { margin-top: 70px; font-family: var(--mono); font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: #5d6168; }
+
+.bzm .bz-b-reveal { transform-box: fill-box; transform-origin: bottom center; transform: translateY(134px); }
+.bzm .bz-z-top { stroke-dasharray: 80; stroke-dashoffset: 80; }
+.bzm .bz-z-diag { stroke-dasharray: 185; stroke-dashoffset: 185; }
+.bzm .bz-z-bot { stroke-dasharray: 82; stroke-dashoffset: 82; }
+.bzm .bz-group { transform-box: fill-box; transform-origin: center; opacity: 0; }
+.bzm .bz-l-top { stroke-dasharray: 24 120; stroke-dashoffset: 24; opacity: 0; }
+.bzm .bz-l-diag { stroke-dasharray: 52 220; stroke-dashoffset: 52; opacity: 0; }
+.bzm .bz-l-bot { stroke-dasharray: 24 120; stroke-dashoffset: 24; opacity: 0; }
+.slide.active .bzm .bz-b-reveal { animation: bzFormB 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+.slide.active .bzm .bz-z-top { animation: bzCutTop 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both; }
+.slide.active .bzm .bz-z-diag { animation: bzCutDiag 2.4s cubic-bezier(0.25, 0.9, 0.25, 1) 0.2s both; }
+.slide.active .bzm .bz-z-bot { animation: bzCutBot 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both; }
+.slide.active .bzm .bz-group { animation: bzPulse 2.4s ease-in-out 0.2s both; }
+.slide.active .bzm .bz-l-top { animation: bzLTop 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both; }
+.slide.active .bzm .bz-l-diag { animation: bzLDiag 2.4s cubic-bezier(0.25, 0.9, 0.25, 1) 0.2s both; }
+.slide.active .bzm .bz-l-bot { animation: bzLBot 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both; }
+@keyframes bzFormB { 0%, 2% { transform: translateY(134px); } 28%, 100% { transform: translateY(0); } }
+@keyframes bzCutTop { 0%, 30% { stroke-dashoffset: 80; } 39%, 100% { stroke-dashoffset: 0; } }
+@keyframes bzCutDiag { 0%, 39% { stroke-dashoffset: 185; } 53%, 100% { stroke-dashoffset: 0; } }
+@keyframes bzCutBot { 0%, 53% { stroke-dashoffset: 82; } 62%, 100% { stroke-dashoffset: 0; } }
+@keyframes bzPulse {
+  0% { opacity: 0; transform: scale(0.95); filter: drop-shadow(0 0 0 rgba(196, 248, 41, 0)); }
+  8%, 62% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 2px rgba(196, 248, 41, 0.15)); }
+  73% { opacity: 1; transform: scale(1.03); filter: drop-shadow(0 0 22px rgba(196, 248, 41, 0.55)); }
+  86%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 10px rgba(196, 248, 41, 0.3)); }
+}
+@keyframes bzLTop { 0%, 29.5% { stroke-dashoffset: 24; opacity: 0; } 31% { opacity: 1; } 39% { stroke-dashoffset: -74; opacity: 0.9; } 41%, 100% { stroke-dashoffset: -74; opacity: 0; } }
+@keyframes bzLDiag { 0%, 38.5% { stroke-dashoffset: 52; opacity: 0; } 40.5% { opacity: 1; } 53% { stroke-dashoffset: -175; opacity: 0.95; } 55.5%, 100% { stroke-dashoffset: -175; opacity: 0; } }
+@keyframes bzLBot { 0%, 52.5% { stroke-dashoffset: 24; opacity: 0; } 54% { opacity: 1; } 62% { stroke-dashoffset: -78; opacity: 0.9; } 64.5%, 100% { stroke-dashoffset: -78; opacity: 0; } }
+
+/* ------------------------------------------------------------------ 3 · the number: the dates fly in, move up, the counter runs, then it turns into euros */
+.hk-date { position: absolute !important; left: 100px; top: 430px; transform-origin: 0 0; white-space: nowrap; transition: top 0.9s var(--ease), transform 0.9s var(--ease); }
+.hk-date span { display: block; font-family: var(--display); font-weight: 800; font-size: 208px; line-height: 0.9; letter-spacing: -0.05em; color: #fff; transition: color 0.9s; }
+html[lang="en"] .hk-date span { font-size: 188px; }
+.slide.active .hk-date span { animation: flyIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+@keyframes flyIn { from { opacity: 0; transform: translateX(-320px) scale(1.12); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
+.st1 .hk-date { top: 62px; transform: scale(0.17); }
+.st1 .hk-date span { color: var(--side-muted); }
+.hk-body { margin-top: 60px; opacity: 0; transform: translateY(40px); transition: opacity 0.5s ease, transform 0.7s var(--ease); }
+.st1 .hk-body { opacity: 1; transform: none; transition-delay: 0.3s; }
+.hook-num { display: flex; align-items: flex-end; gap: 26px; font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.8; font-variant-numeric: tabular-nums; }
+.hook-num .ap { font-size: 130px; color: #55595f; padding-bottom: 28px; }
+.hook-num .n { font-size: 330px; }
+.hook-num .u { font-size: 130px; color: var(--signal); padding-bottom: 12px; letter-spacing: -0.04em; white-space: nowrap; }
+.hk-roll { position: relative; display: flex; }
+.hk-val { display: flex; align-items: flex-end; gap: 26px; white-space: nowrap; transition: opacity 0.4s ease, transform 0.6s var(--ease), filter 0.4s; }
+.hk-eur { position: absolute; left: 0; bottom: 0; opacity: 0; transform: translateY(80px); filter: blur(10px); }
+.st2 .hk-eth { opacity: 0; transform: translateY(-80px); filter: blur(10px); }
+.st2 .hk-eur { opacity: 1; transform: none; filter: none; transition-delay: 0.12s; }
+.hook-h { margin-top: 30px; }
+.hook-h .f { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.7s var(--ease); }
+.hook.done .hook-h .f { opacity: 1; transform: none; }
+.tl { position: absolute !important; left: 100px; right: 100px; bottom: 104px; height: 230px; opacity: 0; transition: opacity 0.5s ease; }
+.st1 .tl { opacity: 1; transition-delay: 0.4s; }
+.tl-base { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: #26282d; }
+.tl-sq { position: absolute; width: 22px; height: 22px; border-radius: 5px; background: var(--signal); opacity: 0; transform: scale(0.2); }
+.tl-sq.on { animation: sqPop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.tl-sq:hover { box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px #fff; }
+@keyframes sqPop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
+.tl-mo { position: absolute; bottom: -38px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: #5d6168; }
+.tl-tick { position: absolute; bottom: -10px; width: 2px; height: 10px; background: #26282d; }
+.tl-tip { position: absolute; z-index: 5; pointer-events: none; padding: 10px 14px; border-radius: 10px; background: #fff; color: var(--ink); white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s; }
+.tl-tip.on { opacity: 1; transform: none; }
+.tl-tip b { display: block; font-size: 16px; }
+.tl-tip span { display: block; margin-top: 2px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+
+/* ------------------------------------------------------------------ 2 · one transaction: the clock from the 3-minute deck, now 12 seconds long */
+.bigclock { margin-top: 56px; display: flex; align-items: flex-end; gap: 44px; }
+.odo { display: flex; font-family: var(--display); font-weight: 700; font-size: 420px; line-height: 0.78; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--ink); transition: color 0.5s; }
+.odo.hot { color: var(--signal); }
+/* a barely-there beat on the clock as each step of the attack lands (Glasovi, Prijedlog, Isplata) */
+.odo.beat { transform-origin: left bottom; animation: odoBeat 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
+@keyframes odoBeat { 0% { transform: none; } 35% { transform: translateY(-3px) scale(1.012); } 100% { transform: none; } }
+.odo .dg { display: inline-block; height: 0.78em; overflow: hidden; }
+.odo .strip { display: block; transition: transform 0.22s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.odo .strip b { display: block; height: 0.78em; line-height: 0.78em; font-weight: 700; }
+.odo .sym { display: inline-block; }
+.odo-side { padding-bottom: 20px; display: flex; flex-direction: column; gap: 18px; }
+/* the payout: once the clock stops it gives way to "Ukradeno." and the status line spins up the real loss (X100), with a burst of $ */
+.bigclock { position: relative; }
+.odo, .odo-side { transition: opacity 0.4s ease, transform 0.5s var(--ease), color 0.5s; }
+.bigclock.gone .odo, .bigclock.gone .odo-side { opacity: 0; transform: translateY(-24px); }
+.stolen { position: absolute; left: 0; bottom: 0; font-family: var(--display); font-weight: 700; font-size: 300px; line-height: 0.78; letter-spacing: -0.04em; color: var(--signal); opacity: 0; transform: translateY(30px) scale(0.96); transform-origin: left bottom; transition: opacity 0.3s ease, transform 0.55s cubic-bezier(0.3, 1.4, 0.5, 1); pointer-events: none; }
+.bigclock.gone .stolen { opacity: 1; transform: none; }
+.st.loot { display: block; }
+.st.loot b { font-variant-numeric: tabular-nums; }
+.st.loot > span { display: block; color: var(--faint); }
+/* confetti: a full-slide layer, two cannons from the bottom corners plus a burst out of "Ukradeno." */
+.slide > .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
+.confetti i { position: absolute; left: 0; top: 0; display: block; border-radius: 2px; will-change: transform; }
+.confetti i.coin { border-radius: 50%; }
+.confetti b { position: absolute; left: 0; top: 0; font-family: var(--display); font-weight: 700; line-height: 1; will-change: transform; }
+.bigclock.gone .stolen.pump { animation: stolenPump 0.26s cubic-bezier(0.3, 1.6, 0.5, 1) 6; }
+@keyframes stolenPump { 0% { transform: scale(1); } 40% { transform: scale(1.07); } 100% { transform: scale(1); } }
+.odo-unit { font-family: var(--mono); font-size: 18px; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.status { position: relative; margin-top: 56px; height: 160px; }
+.st { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 24px; font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1.05; letter-spacing: -0.035em; white-space: nowrap; opacity: 0; transform: translateY(16px); transition: opacity 0.3s ease, transform 0.4s var(--ease); }
+.st.on { opacity: 1; transform: none; }
+.st.fin { display: block; }
+.st.fin span { display: block; color: var(--faint); }
+.track { position: relative; margin: auto 18px 86px; height: 14px; border-radius: 99px; background: #dfe2e6; }
+.seg { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 99px; background: var(--signal); transform: scaleX(0); transform-origin: left; }
+.mk { position: absolute; top: 50%; opacity: 0; transform: translateY(10px); transition: opacity 0.35s ease, transform 0.45s var(--ease); }
+.mk.on { opacity: 1; transform: none; }
+.mk > b { position: absolute; left: 0; top: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--paper); border: 4px solid var(--signal); }
+.mk .lb { position: absolute; top: 36px; left: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+.mk em { display: block; font-style: normal; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+.mk strong { display: block; margin-top: 4px; font-size: 22px; font-weight: 700; }
+.mk.first .lb { left: -18px; transform: none; text-align: left; }
+.mk.last .lb { left: 18px; transform: translateX(-100%); text-align: right; }
+.mk.last > b { background: var(--signal); }
+
+/* ------------------------------------------------------------------ 4 · AI attackers */
+.ai-body { margin-top: 30px; flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; padding-bottom: 30px; }
+.ai-fig { font-size: 330px; }
+.ai-fig .of { font-size: 120px; color: #55595f; }
+.ai-p { margin-top: 30px; max-width: 700px; font-size: 36px; line-height: 1.28; font-weight: 500; color: rgb(255 255 255 / 0.6); }
+.ai-p b { color: #fff; font-weight: 600; }
+.ai-dots { flex: none; width: 880px; display: grid; grid-template-columns: repeat(27, minmax(0, 1fr)); gap: 8px; padding-bottom: 6px; }
+.ai-dots i { aspect-ratio: 1; border-radius: 50%; background: #1e1f22; transition: background 0.35s; }
+.ai2.st1 .ai-dots .on { background: color-mix(in srgb, var(--signal) 55%, #1e1f22); transition-delay: calc(0.8s + var(--k) * 6ms); }
+.ai-h { position: absolute !important; left: 100px; top: 440px; margin: 0; white-space: nowrap; transition: top 0.9s var(--ease); }
+.slide.active .ai-h { animation: flyIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.ai2.st1 .ai-h { top: 78px; }
+.slide .ai-body[data-step] { transition-delay: 0.4s; }
+
+/* ------------------------------------------------------------------ 6 · the app's run view (web/src/run/Stage.tsx), drawn large:
+   sources send pulses into the contract, the ring is the acceptance criteria, a red band carries open findings, a green band the fixed ones */
+.sg { position: relative; flex: none; height: 690px; border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.sg-grid { position: absolute; inset: 0; pointer-events: none; opacity: 0.6; background-image: radial-gradient(rgb(11 11 12 / 0.13) 1.5px, transparent 1.5px); background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(circle at 826px 351px, #000 0, #000 280px, transparent 540px); mask-image: radial-gradient(circle at 826px 351px, #000 0, #000 280px, transparent 540px); }
+#sgSvg { position: absolute; left: 0; top: 0; }
+.sg-src .ln { fill: none; stroke: var(--line-strong); stroke-width: 2; transition: stroke 0.3s, stroke-opacity 0.3s, stroke-width 0.3s; }
+.sg-src.run .ln { stroke: var(--ink); stroke-width: 3; }
+.sg-src.done .ln { stroke: var(--ink); stroke-opacity: 0.5; }
+.sg-spine { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 7; }
+.sg-band { fill: none; stroke-width: 0; transition: stroke-width 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.sg-band.open { stroke: var(--signal); } .sg-band.fixed { stroke: var(--ok); }
+.sg-flow { fill: none; stroke: #fff; stroke-opacity: 0.65; stroke-width: 2.5; stroke-dasharray: 4 24; opacity: 0; transition: opacity 0.4s; animation: sgDash 1.4s linear infinite; }
+.sg.hasO .sg-flow.open, .sg.hasF .sg-flow.fixed { opacity: 1; }
+@keyframes sgDash { to { stroke-dashoffset: -28; } }
+.sg-tick { stroke: var(--line-strong); stroke-width: 2; transition: stroke 0.5s; }
+.sg.scan .sg-tick { animation: tickChase 2.6s linear infinite; animation-delay: calc(var(--i) / 72 * 2.6s); }
+@keyframes tickChase { 0% { stroke: var(--ink); } 22%, 100% { stroke: var(--line-strong); } }
+.sg.ok .sg-tick { stroke: var(--ok); }
+.sg-seg { fill: none; stroke: var(--line); stroke-width: 9; transition: stroke 0.35s; transition-delay: calc(var(--i) * 70ms); }
+.sg-seg.bad { stroke: var(--signal); } .sg-seg.good { stroke: var(--ok); }
+.sg-name { position: absolute; left: 36px; width: 300px; text-align: right; font-size: 30px; line-height: 44px; font-weight: 500; color: var(--muted); white-space: nowrap; transition: color 0.3s; }
+.sg-name.run, .sg-name.done { color: var(--ink); }
+.sg-name.run { font-weight: 700; }
+.sg-dot { position: absolute; left: 350px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); transition: background 0.3s, border-color 0.3s; }
+.sg-dot.done { border-color: var(--ink); background: var(--ink); }
+.sg-dot.run { border-color: var(--signal); background: var(--signal); }
+.sg-dot.run::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--signal); animation: ping 1.1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.sg-face { position: absolute; left: 666px; top: 191px; width: 320px; height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; transform: scale(0.86); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.sg.dep .sg-face { opacity: 1; transform: none; }
+.sg-face .nm { font-size: 24px; font-weight: 600; }
+.sg-fig { position: relative; width: 260px; height: 1em; margin-top: 6px; overflow: hidden; font-family: var(--display); font-weight: 800; font-size: 170px; line-height: 1; letter-spacing: -0.05em; color: var(--ink); transition: color 0.4s; }
+.sg-fig[data-tone="bad"] { color: var(--signal); } .sg-fig[data-tone="ok"] { color: var(--ok); }
+.sg-fig span { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+.sg-face .un { margin-top: 2px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.sg-ver { margin-top: 10px; padding: 0 9px; border-radius: 6px; background: var(--ink); color: #fff; font-family: var(--mono); font-size: 17px; line-height: 26px; }
+.sg-check { position: absolute; left: 941px; top: 188px; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--ok); color: #fff; box-shadow: 0 0 0 5px var(--surface); transform: scale(0); transition: transform 0.5s cubic-bezier(0.3, 1.7, 0.5, 1) 0.3s; }
+.sg.ok .sg-check { transform: none; }
+.sg-oc { position: absolute; left: 1354px; width: 330px; height: 220px; padding: 22px 26px; border-radius: 18px; border: 1.5px solid var(--line); background: var(--sunken); display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.3s, background 0.3s; }
+.sg-oc.open { top: 70px; } .sg-oc.fixed { top: 400px; }
+.sg-oc .lb { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 600; }
+.sg-oc .lb i { width: 12px; height: 12px; border-radius: 50%; background: var(--line-strong); transition: background 0.3s; }
+.sg-oc b { font-family: var(--display); font-weight: 800; font-size: 118px; line-height: 0.82; letter-spacing: -0.05em; color: var(--line-strong); transition: color 0.3s; }
+.sg.hasO .sg-oc.open, .sg.hasF .sg-oc.fixed { border-color: var(--line-strong); background: var(--surface); }
+.sg.hasO .sg-oc.open b, .sg.hasO .sg-oc.open .lb i { color: var(--signal); background-color: var(--signal); }
+.sg.hasO .sg-oc.open b { background: none; }
+.sg.hasF .sg-oc.fixed b, .sg.hasF .sg-oc.fixed .lb i { color: var(--ok); background-color: var(--ok); }
+.sg.hasF .sg-oc.fixed b { background: none; }
+.sg-bar { position: absolute; left: 1334px; width: 5px; height: 220px; border-radius: 3px; background: var(--line); transition: background 0.4s; }
+.sg-bar.open { top: 70px; } .sg-bar.fixed { top: 400px; }
+.sg.hasO .sg-bar.open { background: var(--signal); } .sg.hasF .sg-bar.fixed { background: var(--ok); }
+.sg-fix { position: absolute; left: 1372px; top: 311px; width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--line-strong); background: var(--surface); color: var(--faint); transition: border-color 0.3s, color 0.3s; }
+.sg.fixing .sg-fix { border-color: var(--ok); color: var(--ok); }
+.sg.fixing .sg-fix::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid var(--ok); animation: ping 1.1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.stg .status { margin-top: 30px; }
+.st.fin.ok { color: var(--ok); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-90px) scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes nodeShake { 0% { transform: translate(-7px, 2px); } 25% { transform: translate(6px, -2px); } 50% { transform: translate(-4px, 1px); } 75% { transform: translate(2px, 0); } 100% { transform: none; } }
+.ink .st.fin span { color: #55595f; }
+
+/* ------------------------------------------------------------------ 7 · the turn: a pipeline goes green, one check every half second, in step with the spoken words.
+   All green, the list is pushed up and out by the trouble, which lands centred on the whole screen. */
+.tr-list { margin: auto; display: flex; flex-direction: column; gap: 26px; }
+.tr-w { display: flex; align-items: center; gap: 44px; font-family: var(--display); font-weight: 700; font-size: 132px; line-height: 1; letter-spacing: -0.045em; color: #55595f; opacity: 0; }
+.tr-ck { flex: none; width: 112px; height: 112px; overflow: visible; }   /* the pop overshoots the box */
+.tr-ck circle { fill: none; stroke: #2a2d31; stroke-width: 6; }
+.tr-ck .ok { fill: var(--brand); stroke: none; transform-origin: 56px 56px; transform: scale(0); }
+.tr-ck path { fill: none; stroke: var(--on-brand); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.slide.active .tr-w { animation: trIn 0.32s var(--ease) both, trLit 0.2s ease forwards; animation-delay: calc(0.12s + var(--i) * 0.5s), calc(0.34s + var(--i) * 0.5s); }
+.slide.active .tr-ck .ok { animation: trPop 0.26s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; animation-delay: calc(0.3s + var(--i) * 0.5s); }
+.slide.active .tr-ck path { animation: trTick 0.18s ease-out forwards; animation-delay: calc(0.38s + var(--i) * 0.5s); }
+@keyframes trIn { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@keyframes trLit { to { color: #fff; } }
+/* the word answers its check: a quick swell and back */
+.tr-w span { display: inline-block; transform-origin: 0 55%; }
+.slide.active .tr-w span { animation: trBump 0.42s cubic-bezier(0.3, 0, 0.3, 1) both; animation-delay: calc(0.34s + var(--i) * 0.5s); }
+@keyframes trBump { 0% { transform: none; } 35% { transform: scale(1.09); } 100% { transform: none; } }
+@keyframes trPop { to { transform: scale(1); } }
+@keyframes trTick { to { stroke-dashoffset: 0; } }
+/* all green, a beat, then one push: the list goes up and out while the line rises into its place, same curve, same time */
+.slide.active .tr-list { animation: trOut 0.6s cubic-bezier(0.75, 0, 0.15, 1) 1.9s forwards; }
+@keyframes trOut { to { opacity: 0; transform: translateY(-420px); } }
+.tr-q { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: 230px; line-height: 1; letter-spacing: -0.05em; color: #fff; opacity: 0; }
+.tr-q b { font-weight: 700; color: var(--signal); }
+html[lang="en"] .tr-q { font-size: 176px; }   /* the English line is longer */
+.slide.active .tr-q { animation: trPush 0.6s cubic-bezier(0.75, 0, 0.15, 1) 1.9s both; }
+@keyframes trPush { from { opacity: 0; transform: translateY(420px); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+/* the crack: once the line has landed (2.5s) one crack runs from the text up and down through the middle of the screen.
+   ENTER.crack builds two halves (the line + the crack, each clipped to its side of the crack); on the click EXIT.crack splits them apart over the next slide. */
+.tr-q.src { visibility: hidden; }
+/* until the crack starts the whole line shows, so no seam between the two clipped halves runs through it */
+.slide.active .tr-q.src { animation: trPush 0.6s cubic-bezier(0.75, 0, 0.15, 1) 1.9s both, trSrc 0.6s step-end 1.9s; }
+@keyframes trSrc { from, to { visibility: visible; } }
+.slide.active .split { animation: trSplitOn 0s 2.5s both; }
+@keyframes trSplitOn { from { visibility: hidden; } to { visibility: visible; } }
+.split, .split .half, .split .pane { position: absolute; inset: 0; pointer-events: none; }
+.crack { position: absolute; inset: 0; width: 100%; height: 100%; }
+.split .pane { inset: -60px; }   /* 60px of bleed, so no edge shows while the halves turn */
+.split .pane > .tr-q, .split .pane > .crack { inset: auto; left: 60px; top: 60px; width: 1920px; height: 1080px; }
+.crack line { stroke: #fff; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+.slide.active .crack line { animation-name: crackDraw; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes crackDraw { to { stroke-dashoffset: 0; } }
+.slide.active .tr-q > span { animation: crackJolt 0.26s ease-out 2.5s; }
+@keyframes crackJolt { 0%, 100% { transform: none; } 18% { transform: translate(-5px, 2px); } 42% { transform: translate(4px, -2px); } 70% { transform: translate(-2px, 1px); } }
+.split .half-l { --nx: -2px; --ny: 0px; }
+.split .half-r { --nx: 2px; --ny: 1px; }
+.slide.active .split .half { animation: crackNudge 0.3s ease-out 2.72s forwards; }   /* the two sides settle a hair apart: it is broken */
+@keyframes crackNudge { to { transform: translate(var(--nx), var(--ny)); } }
+/* the split: this slide stays on top of the next one, frozen at its final frame, and the halves fall apart */
+.slide.splitting { opacity: 1; visibility: visible; transition: none; z-index: 5; background: transparent; }
+.splitting .tr-list { opacity: 0; }
+.splitting .tr-q, .splitting .tr-q > span { animation: none; opacity: 1; transform: none; }
+.splitting .crack line { animation: none; stroke-dashoffset: 0; }
+.splitting .pane { background: var(--ink); }
+.splitting .half { filter: drop-shadow(0 24px 60px rgb(0 0 0 / 0.45)); will-change: transform; }
+.splitting .half-l { transform-origin: 0 100%; animation: splitL 0.95s cubic-bezier(0.55, 0, 0.8, 0.3) forwards; }
+.splitting .half-r { transform-origin: 100% 100%; animation: splitR 0.95s cubic-bezier(0.55, 0, 0.8, 0.3) forwards; }
+@keyframes splitL { 0% { transform: translate(-2px, 0); } 14% { transform: translate(-18px, 2px) rotate(-0.6deg); } 100% { transform: translate(-64%, 10%) rotate(-8deg); } }
+@keyframes splitR { 0% { transform: translate(2px, 1px); } 14% { transform: translate(18px, 3px) rotate(0.6deg); } 100% { transform: translate(64%, 10%) rotate(8deg); } }
+
+/* ------------------------------------------------------------------ 8, 9 · one lane per slide: the web has a middleman; your contract stands alone, then the Guard (particles on a canvas) */
+.swap-h { position: relative; height: 150px; margin-top: 14px; }
+.swap-h.one { height: 106px; }
+.swap-h .h1 { position: absolute; left: 0; top: 0; margin: 0; white-space: nowrap; transition: opacity 0.45s ease, transform 0.6s var(--ease); }
+.swap-h .hb { opacity: 0; transform: translateY(18px); }
+.st1 .swap-h .ha { opacity: 0; transform: translateY(-18px); }
+.st1 .swap-h .hb { opacity: 1; transform: none; transition-delay: 0.25s; }
+.lanes { margin-top: 40px; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.lane { position: relative; flex: 1; border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.lane.b { background: var(--panel-d); color: #fff; }
+.lane canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; }
+.lane-line { position: absolute; left: 300px; right: 300px; top: 50%; height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 10px, transparent 10px 24px); }
+.lane.b .lane-line { background: repeating-linear-gradient(90deg, #34363b 0 10px, transparent 10px 24px); }
+.lane-safe { position: absolute; left: 946px; right: 296px; top: 50%; height: 4px; margin-top: -2px; z-index: 1; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease) 0.3s; }
+.st1 .lane-safe { transform: scaleX(1); }
+.node { position: absolute; top: 50%; z-index: 2; width: 172px; height: 172px; margin: -86px 0 0 -86px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--sunken); color: var(--ink); }
+.lane.b .node { background: #222429; color: #d7d9dd; box-shadow: inset 0 0 0 1.5px #34363b; transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+.node.mid { background: var(--ink); color: #fff; }
+.lane.a .node.mid { background: #f38020; color: #fff; } /* Cloudflare orange */
+.node-l { position: absolute; top: calc(50% + 106px); z-index: 2; transform: translateX(-50%); font-size: 32px; font-weight: 600; white-space: nowrap; }
+.x0 { left: 210px; } .x1 { left: 860px; } .x2 { left: 1510px; }
+.node.shake { animation: nodeShake 0.35s steps(1); }
+.lane.b .node.tg.hurt { background: rgb(229 56 59 / 0.2); color: #ff8a8c; box-shadow: inset 0 0 0 3px var(--signal); }
+.st1 .lane.b .node.tg { background: #222429; color: var(--brand); box-shadow: inset 0 0 0 3px var(--brand); transition-delay: 0.5s; }
+.tvl { position: absolute; left: 1510px; top: calc(50% + 152px); z-index: 2; transform: translateX(-50%); font-family: var(--display); font-weight: 700; font-size: 60px; letter-spacing: -0.04em; white-space: nowrap; font-variant-numeric: tabular-nums; color: #fff; transition: color 0.3s; }
+.tvl.hurt { color: var(--signal); }
+.st1 .tvl { color: var(--brand); transition-delay: 0.5s; }
+.node.gap { background: transparent !important; box-shadow: none !important; border: 3px dashed #3a3d43; color: #5d6168 !important; font-family: var(--display); font-weight: 700; font-size: 72px; transition: opacity 0.3s; }
+.node.guard { background: var(--brand) !important; color: var(--ink) !important; box-shadow: 0 0 0 14px rgb(197 248 42 / 0.14) !important; transform: scale(0); transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) 0.1s; }
+.st1 .node.gap { opacity: 0; }
+.st1 .node.guard { transform: none; }
+.node-l.swap span { display: block; transition: opacity 0.4s; }
+.node-l.swap .lb2 { position: absolute; left: 50%; top: 0; transform: translateX(-50%); opacity: 0; color: var(--brand); }
+.node-l.swap .lb1 { color: #5d6168; }
+.st1 .node-l.swap .lb1 { opacity: 0; }
+.st1 .node-l.swap .lb2 { opacity: 1; transition-delay: 0.4s; }
+
+/* ------------------------------------------------------------------ 10 · how the Guard stops it. Step 0: the audit proves an exploit (a red card of four
+   calls), the card turns into a lime rule and moves inside the contract's box: the contract carries it. Step 1: the attacker's transaction (a red card with
+   the same four calls) slides up to the contract, each call lines up with its twin in the rule and lights it, then REVERT: the transaction is struck out
+   and the balance never moves. Flat, no glow */
+.gd { position: relative; flex: 1; min-height: 0; margin-top: 24px; border-radius: var(--radius); background: var(--panel-d); overflow: hidden; }
+.gd * { transition-timing-function: var(--ease); }
+.gd.snap, .gd.snap * { transition: none !important; animation: none !important; }
+.gd-n { position: absolute; z-index: 3; width: 128px; height: 128px; margin: -64px 0 0 -64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #222429; color: #d7d9dd; box-shadow: inset 0 0 0 1.5px #34363b; transition: opacity 0.4s, background 0.4s, color 0.4s, box-shadow 0.4s; }
+.gd-n.shake { animation: nodeShake 0.35s steps(1); }
+.gd-n.big { width: 150px; height: 150px; margin: -75px 0 0 -75px; }
+.gd-l { position: absolute; z-index: 3; transform: translateX(-50%); font-size: 28px; font-weight: 600; white-space: nowrap; color: #d7d9dd; transition: opacity 0.4s; }
+.gd-at, .gd-l.at { opacity: 0; }
+.gd.tx .gd-au, .gd.tx .gd-l.au { opacity: 0; }
+.gd.tx .gd-at, .gd.tx .gd-l.at { opacity: 1; }
+.gd-at { color: #ff8a8c; box-shadow: inset 0 0 0 2.5px var(--signal); }
+.gd-base { position: absolute; z-index: 1; height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, #34363b 0 10px, transparent 10px 24px); }
+/* the contract: a box that holds the rule on its left and the balance on its right */
+.gd-ct { position: absolute; z-index: 1; border: 2.5px solid #2e3035; border-radius: 28px; background: #16171b; transition: border-color 0.4s; }
+.gd.rev .gd-ct { border-color: rgb(197 248 42 / 0.55); transition-delay: 0.1s; }
+.gd.rule .gd-k { background: #222429; color: var(--brand); box-shadow: inset 0 0 0 3px var(--brand); transition-delay: 1.5s; }
+.gd-badge { position: absolute; z-index: 4; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--brand); color: var(--ink); box-shadow: 0 0 0 6px #16171b; transform: scale(0); transition: transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.gd.rule .gd-badge { transform: none; transition-delay: 1.6s; }
+.gd-wave { position: absolute; z-index: 2; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 4px solid var(--brand); opacity: 0; }
+.gd.rev .gd-wave { animation: gdWave 0.8s var(--ease) both; }
+@keyframes gdWave { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(2.1); } }
+.gd-tvl { position: absolute; z-index: 3; transform: translateX(-50%); font-family: var(--display); font-weight: 700; font-size: 56px; letter-spacing: -0.04em; white-space: nowrap; font-variant-numeric: tabular-nums; color: #fff; transition: color 0.3s; }
+.gd.rev .gd-tvl { color: var(--brand); transition-delay: 0.2s; }
+/* the two cards: a header and the four calls */
+.gd-card { position: absolute; z-index: 3; width: 300px; margin-left: -150px; padding: 0 14px 14px; border-radius: 20px; border: 2.5px solid var(--signal); background: #241a1d; opacity: 0;
+  transition: opacity 0.4s, transform 0.9s, border-color 0.4s, background 0.4s; }
+.gd-card.on { opacity: 1; }
+.gd-h { position: relative; height: 56px; font-family: var(--mono); font-size: 19px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #ff8a8c; }
+.gd-h span { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); white-space: nowrap; transition: opacity 0.3s; }
+.gd-h .b { opacity: 0; }
+.gd-r { position: relative; display: flex; align-items: center; height: 56px; margin-top: 6px; padding: 0 18px; border-radius: 12px; font-family: var(--mono); font-size: 25px; font-weight: 600; letter-spacing: -0.01em;
+  background: rgb(229 56 59 / 0.2); color: #ffb3b4; opacity: 0; transform: translateY(10px); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), background 0.3s, color 0.3s; }
+.gd-r.on { opacity: 1; transform: none; }
+/* the exploit becomes the rule: it goes lime and dashed, then travels into the contract */
+.gd.rule .gd-ex { border-style: dashed; border-color: rgb(197 248 42 / 0.75); background: #16171b; transform: translateX(var(--fly));
+  transition: opacity 0.4s, border-color 0.4s, background 0.4s, transform 0.9s 0.6s; }
+.gd.rule .gd-ex .gd-h { color: var(--brand); }
+.gd.rule .gd-ex .gd-h .a { opacity: 0; }
+.gd.rule .gd-ex .gd-h .b { opacity: 1; }
+.gd.rule .gd-ex .gd-r { background: rgb(197 248 42 / 0.1); color: rgb(197 248 42 / 0.85); }
+.gd.rule .gd-ex .gd-r.hit { background: var(--brand); color: var(--ink); transition-delay: 0.15s; }
+/* the attack: slides in from the attacker, each call meets its twin over a short lime link */
+.gd-tx { z-index: 4; background: #241a1d; transform: translateX(var(--from)); }
+.gd.tx .gd-tx { opacity: 1; transform: none; }
+.gd-tx .gd-r { background: var(--signal); color: #fff; text-decoration: line-through 3px transparent; transition-property: opacity, transform, background, color, text-decoration-color; }
+.gd-m { position: absolute; left: 100%; top: 50%; width: 63px; height: 4px; margin-top: -2px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform 0.25s 0.1s; }
+.gd-tx .gd-r.on .gd-m { transform: none; }
+.gd.rev .gd-tx { border-color: #34363b; background: var(--panel-d); }
+.gd.rev .gd-tx .gd-h { color: #5d6168; }
+.gd.rev .gd-tx .gd-r { background: #1f2024; color: #5d6168; text-decoration-color: #5d6168; transition-delay: calc((3 - var(--k)) * 90ms + 0.2s); }
+.gd.rev .gd-m { opacity: 0.4; transition: opacity 0.5s 0.3s; }
+.gd-stamp { position: absolute; z-index: 5; padding: 6px 26px 10px; border: 4px solid var(--brand); border-radius: 14px; font-family: var(--mono); font-weight: 700; font-size: 64px; letter-spacing: 0.06em; color: var(--brand); background: var(--panel-d);
+  opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(1.6); transition: opacity 0.2s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.gd.rev .gd-stamp { opacity: 1; transform: translate(-50%, -50%) rotate(-6deg); transition-delay: 0.1s; }
+
+@keyframes rayIn { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ------------------------------------------------------------------ 9 · community funding (optional slide) */
+.cm { padding: 34px 38px; }
+.cm .big { margin-top: auto; font-family: var(--display); font-weight: 700; font-size: 44px; line-height: 1.03; letter-spacing: -0.035em; }
+.cm .viz { position: absolute; left: 38px; top: 86px; height: 260px; display: flex; align-items: center; gap: 26px; }
+.cm-ring { position: relative; width: 220px; height: 220px; }
+.cm-ring svg { transform: rotate(-90deg); }
+.cm-ring circle { fill: none; stroke-width: 20; }
+.cm-ring .bg { stroke: var(--sunken); }
+.cm-ring .fg { stroke: var(--ink); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.slide.active .cm-ring .fg { animation: rayIn 2.2s cubic-bezier(0.5, 0, 0.2, 1) 0.6s both; }
+.cm-ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 56px; letter-spacing: -0.04em; }
+.cm-don { display: flex; flex-direction: column; gap: 10px; }
+.cm-don span { opacity: 0; height: 40px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; background: var(--sunken); font-family: var(--mono); font-size: 16px; font-weight: 600; }
+.slide.active .cm-don span { animation: rise 0.5s var(--ease) both; animation-delay: calc(0.8s + var(--k) * 0.5s); }
+.cm .ic { color: var(--brand); }
+.cm.l .ic { color: var(--ink); }
+
+/* ------------------------------------------------------------------ team */
+/* dark card: the photo's black backdrop runs into the card, the name sits on the fade */
+.person { padding: 0; background: var(--ink); color: #fff; }
+.photo { position: relative; aspect-ratio: 1.23; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.photo.k { background: var(--ink); color: var(--brand); }
+.photo.l { background: var(--brand); color: var(--ink); }
+.photo .ini { font-family: var(--display); font-weight: 800; font-size: 210px; letter-spacing: -0.05em; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 55%, rgb(11 11 12 / 0.75) 82%, var(--ink) 100%); }
+.person .who { position: relative; z-index: 1; margin-top: -58px; padding: 0 44px 42px; }
+.person .nm { font-family: var(--display); font-weight: 700; font-size: 64px; letter-spacing: -0.04em; line-height: 1; }
+.person .xp { margin-top: 20px; font-family: var(--display); font-weight: 700; font-size: 40px; letter-spacing: -0.03em; line-height: 1; color: #fff; }
+.person .xp b { color: var(--brand); font-weight: 800; }
+.person .rl { margin-top: 18px; display: flex; align-items: center; gap: 16px; font-size: 26px; line-height: 1.3; font-weight: 500; color: #c9ccd1; }
+.person .rl .pill { height: 34px; font-family: var(--mono); font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
+/* focus: step 0 is Oliver, step 1 Blaž; the other card goes grey and dark (ENTER.team / STEP.team set .off) */
+.team .photo img { transform-origin: 50% 30%; transform: scale(1.03); transition: filter 0.9s var(--ease), transform 1.4s var(--ease); }
+.team .who, .team .rl .pill { transition: opacity 0.9s var(--ease), filter 0.9s var(--ease); }
+.team .person.off .photo img { filter: grayscale(1) brightness(0.45); transform: none; }
+.team .person.off .who { opacity: 0.35; }
+.team .person.off .rl .pill { filter: grayscale(1); }
+.team.intro .person.off .photo img, .team.intro .person.off .who, .team.intro .person.off .rl .pill { transition-delay: 1s; }
+.team.snap .photo img, .team.snap .who, .team.snap .rl .pill { transition: none; }
+
+/* ------------------------------------------------------------------ appendix: answers for the jury (keys 1 to 7) */
+.apx .h1 { font-size: 70px; }
+.qt { padding: 36px 38px 38px; }
+.qt .ic { width: 92px; height: 92px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: var(--sunken); }
+.qt .ic.num { width: auto; height: auto; background: none !important; justify-content: flex-start; font-family: var(--display); font-weight: 800; font-size: 200px; line-height: 0.8; letter-spacing: -0.05em; }
+.qt.k .ic.num { color: var(--brand); }
+.qt.k .ic { background: #1c1d21; color: var(--brand); }
+.qt.l .ic { background: rgb(11 11 12 / 0.1); }
+.qt .big { margin-top: auto; font-family: var(--display); font-weight: 700; font-size: 54px; line-height: 1.02; letter-spacing: -0.035em; }
+.qt p { margin-top: 20px; font-size: 29px; line-height: 1.36; color: var(--ink-2); }
+.qt.k p { color: rgb(255 255 255 / 0.7); }
+.qt.l p { color: rgb(11 11 12 / 0.8); }
+.qt p b { font-weight: 700; }
+.qt.sm .big { font-size: 42px; }
+.qt.sm p { font-size: 24.5px; }
+.qarrow { position: absolute; right: -27px; top: 50%; z-index: 3; width: 36px; height: 36px; margin-top: -18px; border-radius: 50%; background: var(--paper); color: var(--ink); display: flex; align-items: center; justify-content: center; }
+.grid.gates .tile { overflow: visible; }
+.qfoot { margin-top: 18px; padding: 24px 32px; border-radius: var(--radius); background: var(--surface); font-size: 27px; line-height: 1.4; color: var(--ink-2); }
+.qfoot b { color: var(--ink); }
+.qa-t { display: grid; padding: 6px 12px 12px; }
+.qa-t > div { display: flex; align-items: center; padding: 15px 20px; border-top: 1px solid var(--line); font-size: 20px; line-height: 1.34; color: var(--ink-2); }
+.qa-t > .hd { border-top: 0; padding-top: 20px; padding-bottom: 12px; font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sources { grid-template-columns: 600px 1fr; }
+.sources b { font-weight: 700; font-size: 21px; color: var(--ink); }
+
+/* ------------------------------------------------------------------ rehearsal aids: timer (T), notes (N), toast */
+#hud { position: absolute; right: 28px; top: 22px; z-index: 50; display: none; padding: 8px 14px; border-radius: 10px; font-family: var(--mono); font-size: 18px; background: rgb(11 11 12 / 0.85); color: #fff; border: 1px solid #2c2e33; }
+body.hud #hud { display: block; }
+#hud.late { color: #ff8a8c; border-color: rgb(229 56 59 / 0.6); }
+#notes { position: absolute; left: 100px; right: 100px; bottom: 24px; z-index: 50; display: none; padding: 18px 26px; border-radius: 16px; font-size: 25px; line-height: 1.4; background: rgb(11 11 12 / 0.94); color: #e9ebee; border: 1px solid #2c2e33; }
+body.notes #notes { display: block; }
+#notes small { display: block; margin-top: 10px; font-family: var(--mono); font-size: 13px; color: #696e76; }
+#toast { position: absolute; left: 50%; top: 26px; z-index: 60; transform: translate(-50%, -12px); padding: 10px 18px; border-radius: 10px; font-family: var(--mono); font-size: 16px; background: #fff; color: var(--ink); box-shadow: 0 10px 30px rgb(0 0 0 / 0.3); opacity: 0; transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <main class="deck" id="deck">
+
+    <!-- ============================================================ 1 · Title (holding slide) -->
+    <section class="slide ink center t0" data-t="0">
+      <div class="dots-bg"></div>
+      <div class="t0-lock"><div class="mark-anim" data-id="h0" data-size="64"></div><div class="t0-wm r" style="--d: 900">Breach<span>Zero</span></div></div>
+      <div class="t0-tag r" style="--d: 600" data-en="AI attacks your smart contract before hackers do<br><span>After deploy, it guards it.</span>">AI napada tvoj smart contract prije hakera<br><span>Poslije deploya ga čuva.</span></div>
+      <aside class="note" data-en="Holding slide. The clock starts with your first click.">Početni slajd. Sat kreće s prvim klikom.</aside>
+    </section>
+
+    <!-- ============================================================ 2 · Problem: how (a flash loan, one transaction). The deck opens with it -->
+    <section class="slide clk" data-enter="flash" data-t="13">
+      <div class="bigclock r" style="--d: 120">
+        <div class="odo">+00:00</div>
+        <div class="odo-side"><span class="odo-unit" data-en="seconds<br>one block">sekundi<br>jedan blok</span></div>
+        <div class="stolen" data-en="Stolen.">Ukradeno.</div>
+      </div>
+      <div class="status">
+        <div class="st"><span data-en="Borrow two million. No collateral.">Posudi dva milijuna. Bez pologa.</span></div>
+        <div class="st"><span data-en="Buy the majority of votes.">Kupi većinu glasova.</span></div>
+        <div class="st"><span data-en="Vote yourself a payout.">Izglasaj si isplatu.</span></div>
+        <div class="st"><span data-en="Pull the money out of the treasury.">Izvuci novac iz riznice.</span></div>
+        <div class="st"><span data-en="Repay the loan.">Vrati zajam.</span></div>
+        <div class="st fin" data-en="All in a single transaction.<span>Nobody has time to react.</span>">Sve u jednoj transakciji.<span>Nitko ne stigne reagirati.</span></div>
+        <div class="st loot"><b class="jp-sum">0,00</b> <em class="jp-unit" style="font-style: normal" data-en="million $">mil. $</em><span data-en="X100 · Oct 24, 2026">X100 · 24. 10. 2026.</span></div>
+      </div>
+      <div class="track">
+        <i class="seg"></i>
+        <span class="mk first" style="left: 0"><b></b><span class="lb"><em>+00:00</em><strong data-en="Flash loan">Flash loan</strong></span></span>
+        <span class="mk" style="left: 25%"><b></b><span class="lb"><strong data-en="Votes">Glasovi</strong></span></span>
+        <span class="mk" style="left: 50%"><b></b><span class="lb"><strong data-en="Proposal">Prijedlog</strong></span></span>
+        <span class="mk" style="left: 75%"><b></b><span class="lb"><strong data-en="Payout">Isplata</strong></span></span>
+        <span class="mk last" style="left: 100%"><b></b><span class="lb"><em>+00:12</em><strong data-en="Loan repaid">Zajam vraćen</strong></span></span>
+      </div>
+      <aside class="note" data-en="A flash loan. The attacker borrows two million with no collateral, buys the majority of votes, votes himself a payout, pulls the money out of the treasury and repays the loan. All in a single transaction, in one block of twelve seconds. That is exactly what happened to X100 on October 24: 4.75 million stolen.">Flash loan. Napadač posudi dva milijuna bez pologa, kupi većinu glasova, izglasa si isplatu, izvuče novac iz riznice i vrati zajam. Sve u jednoj transakciji, u jednom bloku od dvanaest sekundi. Točno to se 24. listopada dogodilo X100: ukradeno 4,75 milijuna.</aside>
+    </section>
+
+    <!-- ============================================================ 3 · Problem: the dates, then the number, then the same number in euros -->
+    <section class="slide ink hook" data-enter="hook" data-steps="2" data-t="15">
+      <div class="hk-date"><span data-en="Oct 1 – Nov 27, 2026">1. 10. – 27. 11. 2026.</span></div>
+      <div class="hk-body">
+        <div class="hook-num"><span class="ap">≈</span>
+          <div class="hk-roll">
+            <div class="hk-val hk-eth"><span class="n" id="ethNum">13.600</span><span class="u">ETH</span></div>
+            <div class="hk-val hk-eur"><span class="n" id="eurNum">27</span><span class="u" data-en="M €">mil. €</span></div>
+          </div>
+        </div>
+        <h1 class="h1 hook-h" data-en="stolen through bugs in code.<span class='f'>Every other day, a new exploit.</span>">ukradeno kroz greške u kodu.<span class="f">Svaki drugi dan novi exploit.</span></h1>
+      </div>
+      <div class="tl" id="tl"></div>
+      <aside class="note" data-en="In the last two months, [CLICK] more than thirteen thousand ether was stolen through bugs in the code of DeFi protocols. Every other day, a new exploit. [CLICK] That is twenty-seven million euros.">U zadnja dva mjeseca, [KLIK] kroz greške u kodu DeFi protokola ukradeno je više od trinaest tisuća ethera. Svaki drugi dan novi exploit. [KLIK] To je dvadeset sedam milijuna eura.</aside>
+    </section>
+
+    <!-- ============================================================ 4 · Problem: the attacker is an agent (the sentence alone, then on the click the numbers) -->
+    <section class="slide ink ai2" data-steps="1" data-t="11">
+      <h1 class="h1 xl ai-h" data-en="The attacker need not be human.">Napadač više ne mora biti čovjek.</h1>
+      <div class="ai-body" data-step="1">
+        <div>
+          <div class="fig ai-fig"><span data-count="207">207</span><span class="of">/405</span></div>
+          <p class="ai-p" data-en="AI agents <b>found the exploit on their own.</b>">AI agenti <b>sami su našli exploit.</b></p>
+        </div>
+        <div class="ai-dots" id="viz405" aria-hidden="true"></div>
+      </div>
+      <aside class="note" data-en="And the attacker need not be human any more. [CLICK] In Anthropic's test, AI agents found the exploit on their own for more than half of four hundred contracts.">A napadač više ne mora biti čovjek. [KLIK] U Anthropicovom testu AI agenti sami su našli exploit za više od pola od četiristo ugovora.</aside>
+    </section>
+
+    <!-- ============================================================ 5 · Solution -->
+    <section class="slide ink center" data-t="6">
+      <h1 class="sol-stmt r" style="--d: 150" data-en="AI that attacks your smart&nbsp;contract <b>before anyone else does.</b>">AI koji napada vaš smart&nbsp;contract <b>prije svih drugih.</b></h1>
+      <div class="sol-lock r" style="--d: 1300"><div class="mark-anim" data-id="h1" data-size="84"></div><div class="sol-wm">Breach<span>Zero</span></div></div>
+      <aside class="note" data-en="That is why we built BreachZero. AI that attacks your smart contract before anyone else does.">Zato smo napravili BreachZero. AI koji napada vaš smart contract prije svih drugih.</aside>
+    </section>
+
+    <!-- ============================================================ 6 · Before deploy: the app's run view. Attack until four findings, then fix and re-attack until zero -->
+    <section class="slide stg" data-enter="stage" data-steps="1" data-t="24">
+      <div class="sg" id="sg">
+        <div class="sg-grid"></div>
+        <svg id="sgSvg" viewBox="0 0 1720 690" width="1720" height="690" aria-hidden="true"></svg>
+        <div id="sgSrc"></div>
+        <div class="sg-face">
+          <div class="nm">Vault.sol</div>
+          <div class="sg-fig" id="sgFig"><span>0</span></div>
+          <div class="un" data-en="vulnerabilities">ranjivosti</div>
+          <div class="sg-ver" id="sgVer">v0</div>
+        </div>
+        <span class="sg-check"><i data-i="check" data-s="26" data-w="3.5"></i></span>
+        <i class="sg-bar open"></i><i class="sg-bar fixed"></i>
+        <div class="sg-oc open"><span class="lb"><i></i><span data-en="Open">Otvoreno</span></span><b id="sgOpen">0</b></div>
+        <div class="sg-fix"><i data-i="wrench" data-s="30"></i></div>
+        <div class="sg-oc fixed"><span class="lb"><i></i><span data-en="Fixed">Popravljeno</span></span><b id="sgFixed">0</b></div>
+      </div>
+      <div class="status">
+        <div class="st"><span data-en="Spinning up a virtual blockchain.">Dižemo virtualni blockchain.</span></div>
+        <div class="st"><span data-en="Deploying your contract.">Deployamo vaš ugovor.</span></div>
+        <div class="st"><span data-en="Attack: static analysis.">Napad: statička analiza.</span></div>
+        <div class="st"><span data-en="Attack: fuzzing.">Napad: fuzzing.</span></div>
+        <div class="st"><span data-en="Attack: GLM-5.3 agent.">Napad: GLM-5.3 agent.</span></div>
+        <div class="st fin" data-en="Four vulnerabilities.<span>Each one proven by an exploit.</span>">Četiri ranjivosti.<span>Svaka dokazana exploitom.</span></div>
+        <div class="st"><span data-en="A second agent fixes the code.">Drugi agent popravlja kod.</span></div>
+        <div class="st"><span data-en="We attack again.">Napadamo ponovno.</span></div>
+        <div class="st fin ok" data-en="Zero.<span>Every test passes.</span>">Nula.<span>Svi testovi prolaze.</span></div>
+      </div>
+      <aside class="note" data-en="We spin up a virtual blockchain, deploy the contract and attack it: static analysis, fuzzing and an autonomous agent on GLM-5.3. Every vulnerability needs an exploit that really breaks the contract. [CLICK] A second agent fixes the code and we attack again: zero. This is our demo contract, with four bugs planted on purpose.">Podignemo virtualni blockchain, deployamo ugovor i napadnemo ga: statička analiza, fuzzing i autonomni agent na GLM-5.3. Svaka ranjivost mora imati exploit koji stvarno ruši ugovor. [KLIK] Drugi agent popravi kod, pa napadamo ponovno: nula. Ovo je naš demo ugovor, s četiri namjerno ubačene greške.</aside>
+    </section>
+
+    <!-- ============================================================ 7 · The turn: tested, fixed, deployed, each checked green. Then the trouble starts, and the screen cracks from its full stop -->
+    <section class="slide ink" data-enter="crack" data-t="6">
+      <div class="tr-list">
+        <div class="tr-w" style="--i: 0"><svg class="tr-ck" viewBox="0 0 112 112"><circle cx="56" cy="56" r="52"/><circle class="ok" cx="56" cy="56" r="54"/><path d="M33 58 L49 73 L80 41" pathLength="1"/></svg><span data-en="Tested.">Testirano.</span></div>
+        <div class="tr-w" style="--i: 1"><svg class="tr-ck" viewBox="0 0 112 112"><circle cx="56" cy="56" r="52"/><circle class="ok" cx="56" cy="56" r="54"/><path d="M33 58 L49 73 L80 41" pathLength="1"/></svg><span data-en="Fixed.">Popravljeno.</span></div>
+        <div class="tr-w" style="--i: 2"><svg class="tr-ck" viewBox="0 0 112 112"><circle cx="56" cy="56" r="52"/><circle class="ok" cx="56" cy="56" r="54"/><path d="M33 58 L49 73 L80 41" pathLength="1"/></svg><span data-en="Deployed.">Deployano.</span></div>
+      </div>
+      <div class="tr-q"><span data-en="Now the <b>trouble</b> starts.">Sad kreće <b>belaj.</b></span></div>
+      <aside class="note" data-en="Tested, fixed, deployed. And this is where the trouble starts: you cannot patch a deployed contract the way you patch an ordinary app.">Testirano, popravljeno, deployano. I tu kreće belaj: deployan ugovor ne možete zakrpati kao običnu aplikaciju.</aside>
+    </section>
+
+    <!-- ============================================================ 8 · The web has a middleman -->
+    <section class="slide" data-enter="lanes" data-t="7">
+      <h1 class="h1 xl r" data-en="The web has Cloudflare.">Web ima Cloudflare.</h1>
+      <div class="lanes">
+        <div class="lane a r" style="--d: 250">
+          <i class="lane-line"></i>
+          <canvas></canvas>
+          <div class="node x0"><i data-i="users" data-s="70"></i></div><span class="node-l x0" data-en="Requests">Zahtjevi</span>
+          <div class="node mid x1"><svg width="108" height="108" viewBox="0 0 24 24" fill="currentColor" aria-label="Cloudflare" style="margin-top:-6px"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg></div><span class="node-l x1">Cloudflare</span>
+          <div class="node x2"><i data-i="server" data-s="68"></i></div><span class="node-l x2" data-en="Your app">Vaša aplikacija</span>
+        </div>
+      </div>
+      <aside class="note" data-en="On the web, Cloudflare stands in front of your app and stops the bad requests before they reach you.">Na webu ispred aplikacije stoji Cloudflare i zaustavlja loše zahtjeve prije nego što dođu do vas.</aside>
+    </section>
+
+    <!-- ============================================================ 9 · Your contract stands alone; on the click, the Guard -->
+    <section class="slide ink cf" data-enter="lanes" data-steps="1" data-t="12">
+      <div class="swap-h one r">
+        <h1 class="h1 xl ha" data-en="Your contract stands alone.">Vaš ugovor stoji sam.</h1>
+        <h1 class="h1 xl hb" data-en="Not any more. <span class='lime'>BreachZero Guard.</span>">Više ne. <span class="lime">BreachZero Guard.</span></h1>
+      </div>
+      <div class="lanes">
+        <div class="lane b r" style="--d: 250">
+          <i class="lane-line"></i><i class="lane-safe"></i>
+          <canvas></canvas>
+          <div class="node x0"><i data-i="tx" data-s="68"></i></div><span class="node-l x0" data-en="Transactions">Transakcije</span>
+          <div class="node gap x1">?</div><div class="node guard x1" id="guardNode"></div>
+          <span class="node-l swap x1"><span class="lb1" data-en="nothing">ništa</span><span class="lb2">BreachZero Guard</span></span>
+          <div class="node tg x2"><i data-i="code" data-s="70"></i></div><span class="node-l x2" data-en="Your contract">Vaš ugovor</span>
+          <span class="tvl" id="tvl">1.240 ETH</span>
+        </div>
+      </div>
+      <aside class="note" data-en="Your contract stands alone: nothing sits between the attacker and the money. [CLICK] That is why we are building BreachZero Guard, a prototype today: the contract asks it before the money leaves.">Vaš ugovor stoji sam: između napadača i novca nema ničega. [KLIK] Zato gradimo BreachZero Guard, danas prototip: ugovor pita njega prije nego što novac izađe.</aside>
+    </section>
+
+    <!-- ============================================================ 10 · How the Guard stops it: the audit's exploit becomes a rule inside the contract; on the click the same attack runs as one transaction and is reverted -->
+    <section class="slide ink" data-enter="guard" data-steps="1" data-t="13">
+      <div class="swap-h r">
+        <h1 class="h1 ha" data-en="The audit's exploit becomes a rule.<span class='f'>The contract carries it.</span>">Exploit iz audita postaje pravilo.<span class="f">Ugovor ga nosi sa sobom.</span></h1>
+        <h1 class="h1 hb" data-en="Same attack, one transaction.<span class='f'>The contract spots it and undoes it all.</span>">Isti napad, jedna transakcija.<span class="f">Ugovor ga prepozna i sve poništi.</span></h1>
+      </div>
+      <div class="gd r" id="gdStage" style="--d: 150"></div>
+      <aside class="note" data-en="The audit does not just find the bug: it proves it with a real exploit. That exploit becomes a rule, and the contract carries it with it. [CLICK] When the same attack comes, it all happens inside one transaction: flash loan, deposit, donate, withdraw. The guard in the contract recognises the pattern and reverts the whole transaction. Not a cent leaves.">Audit ne nađe samo grešku: dokaže je pravim exploitom. Taj exploit postaje pravilo, i ugovor ga nosi sa sobom. [KLIK] Kad dođe isti napad, sve se događa u jednoj transakciji: flash loan, depozit, donacija, isplata. Guard u ugovoru prepozna obrazac i poništi cijelu transakciju. Ne izađe ni cent.</aside>
+    </section>
+
+    <!-- ============================================================ 11 · Community-funded audit (optional: key O) -->
+    <section class="slide" data-optional data-t="8">
+      <h1 class="h1 r" data-en="No budget for an audit?<span class='f'>The community funds it.</span>">Nema budžeta za audit?<span class="f">Financira ga zajednica.</span></h1>
+      <div class="grid">
+        <div class="tile cm r" style="grid-column: span 4; --d: 150">
+          <div class="viz">
+            <div class="cm-ring"><svg viewBox="0 0 220 220" width="220" height="220"><circle class="bg" cx="110" cy="110" r="96"/><circle class="fg" cx="110" cy="110" r="96" pathLength="1"/></svg><b><span data-count="100">100</span>&nbsp;%</b></div>
+            <div class="cm-don"><span style="--k: 0">+ 250 USDC</span><span style="--k: 1">+ 40 USDC</span><span style="--k: 2">+ 700 USDC</span></div>
+          </div>
+          <div class="big" data-en="The community pays into a smart contract.">Zajednica uplaćuje u pametni ugovor.</div>
+        </div>
+        <div class="tile k cm r" style="grid-column: span 4; --d: 300">
+          <div class="viz ic"><i data-i="crosshair" data-s="170" data-w="1.1"></i></div>
+          <div class="big" data-en="Goal reached: the audit starts by itself.">Cilj skupljen: audit kreće sam.</div>
+        </div>
+        <div class="tile l cm r" style="grid-column: span 4; --d: 450">
+          <div class="viz ic"><i data-i="eyeoff" data-s="170" data-w="1.1"></i></div>
+          <div class="big" data-en="Proof the bug exists. The public does not see it until the fix or the deadline.">Dokaz da greška postoji. Javnost je ne vidi do popravka ili isteka roka.</div>
+        </div>
+      </div>
+      <aside class="note" data-en="And if you have no budget for an audit: the community funds it, through an escrow contract. Findings stay hidden until the fix is out.">A tko nema budžet za audit: financira ga zajednica, kroz escrow ugovor. Nalazi ostaju skriveni dok popravak ne izađe.</aside>
+    </section>
+
+    <!-- ============================================================ 12 · Team (photos: drop team/blaz.jpg and team/oliver.jpg next to this file; step 0 puts Oliver in focus, step 1 Blaž) -->
+    <section class="slide team" data-enter="team" data-steps="1" data-t="5">
+      <h1 class="h1 r" data-en="We are building BreachZero.">Mi gradimo BreachZero.</h1>
+      <div class="grid" style="align-content: start">
+        <div class="tile person r" style="grid-column: span 6; --d: 150">
+          <div class="photo k"><span class="ini">OV</span><img src="team/oliver.jpg" alt="Oliver Vujica" onerror="this.remove()"></div>
+          <div class="who"><div class="nm">Oliver Vujica</div><div class="xp" data-en="4× hackathon winner"><b>4×</b> pobjednik hackathona</div><div class="rl"><span data-en="DevOps and infrastructure security">DevOps i sigurnost infrastrukture</span><span class="pill dk-lime">Sportradar</span></div></div>
+        </div>
+        <div class="tile person r" style="grid-column: span 6; --d: 300">
+          <div class="photo k"><span class="ini">BP</span><img src="team/blaz.jpg" alt="Blaž Perić" onerror="this.remove()"></div>
+          <div class="who"><div class="nm">Blaž Perić</div><div class="xp" data-en="4 years in the industry"><b>4</b> godine u industriji</div><div class="rl"><span data-en="Team lead · hackathon organiser">Team lead · organizator hackathona</span><span class="pill dk-lime">IT.O</span></div></div>
+        </div>
+      </div>
+      <aside class="note" data-en="We are Oliver Vujica and Blaž Perić.">Mi smo Oliver Vujica i Blaž Perić.</aside>
+    </section>
+
+    <!-- ============================================================ 13 · Close -->
+    <section class="slide ink center" data-t="5">
+      <div class="dots-bg"></div>
+      <div class="mark-anim" data-id="h2" data-size="230"></div>
+      <div class="hero-wm r" style="--d: 1000">Breach<span>Zero</span>.</div>
+      <div class="close-line r" style="--d: 1400" data-en="We attack before deploy. We guard after.">Prije deploya napadamo. Poslije čuvamo.</div>
+      <aside class="note" data-en="BreachZero. We attack before deploy. We guard after. Thank you.">BreachZero. Prije deploya napadamo. Poslije čuvamo. Hvala.</aside>
+    </section>
+
+    <!-- ============================================================ Q1 · How does the Guard stop a transaction? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="A hook, not a gateway.<span class='f'>The contract checks itself, inside the same transaction.</span>">Hook, a ne gateway.<span class="f">Ugovor provjerava sam sebe, u istoj transakciji.</span></h1>
+      <div class="grid gates">
+        <div class="tile k qt r" style="grid-column: span 4; --d: 150">
+          <div class="ic num">1</div>
+          <div class="big" data-en="Rules inside the contract">Pravila u ugovoru</div>
+          <p data-en="Outflow caps, invariants, a reentrancy lock. They are set before deploy and <b>work even when we are offline.</b>">Limiti odljeva, invarijante, reentrancy lock. Postavljaju se prije deploya i <b>rade i kad nas nema.</b></p>
+          <span class="qarrow"><i data-i="arrow" data-s="20" data-w="2.5"></i></span>
+        </div>
+        <div class="tile qt r" style="grid-column: span 4; --d: 300">
+          <div class="ic num">2</div>
+          <div class="big" data-en="A signature above the threshold">Potpis iznad praga</div>
+          <p data-en="For large amounts and admin functions our screener simulates the transaction and signs it. <b>The contract verifies the signature.</b>">Za velike iznose i admin funkcije naš screener simulira transakciju i potpiše je. <b>Ugovor provjeri potpis.</b></p>
+          <span class="qarrow"><i data-i="arrow" data-s="20" data-w="2.5"></i></span>
+        </div>
+        <div class="tile l qt r" style="grid-column: span 4; --d: 450">
+          <div class="ic num">3</div>
+          <div class="big" data-en="A hold on the largest payouts">Odgoda najvećih isplata</div>
+          <p data-en="The payout waits for a verdict. After the deadline anyone can finalize it, so <b>money can never stay locked.</b>">Isplata čeka presudu. Nakon roka svatko je može dovršiti, pa <b>novac ne može ostati zarobljen.</b></p>
+        </div>
+      </div>
+      <div class="qfoot r" style="--d: 600" data-en="Fails a check: <b>revert, in the same transaction.</b> Small, ordinary transactions need nothing from us. The monitor can also pause one part of the contract, for a bounded time.">Ne prođe provjeru: <b>revert, u istoj transakciji.</b> Male, obične transakcije ne trebaju ništa od nas. Monitor uz to može pauzirati jedan dio ugovora, na ograničeno vrijeme.</div>
+      <aside class="note" data-en="Question 1: how does the Guard actually stop a transaction?">Pitanje 1: kako Guard zapravo zaustavi transakciju?</aside>
+    </section>
+
+    <!-- ============================================================ Q2 · What if BreachZero itself is hacked or down? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="The Guard can block or delay.<span class='f'>It can never move money.</span>">Guard može blokirati ili odgoditi.<span class="f">Nikad ne može pomaknuti novac.</span></h1>
+      <div class="grid">
+        <div class="tile k qt r" style="grid-column: span 4; --d: 150">
+          <div class="ic"><i data-i="lock" data-s="42"></i></div>
+          <div class="big" data-en="If someone steals our key">Ako nam ukradu ključ</div>
+          <p data-en="They can approve only what your contract would allow anyway. No role can move funds or change who gets paid.">Mogu odobriti samo ono što bi vaš ugovor ionako dopustio. Nijedna uloga ne može pomaknuti sredstva ni promijeniti primatelja.</p>
+        </div>
+        <div class="tile qt r" style="grid-column: span 4; --d: 300">
+          <div class="ic"><i data-i="clock" data-s="42"></i></div>
+          <div class="big" data-en="If our service goes down">Ako nam servis padne</div>
+          <p data-en="Small amounts keep flowing: the on-chain rules need nothing from us. Large ones go into a hold with a deadline, then anyone can finalize them. Admin functions wait in the meantime.">Mali iznosi prolaze dalje: pravila u ugovoru ne trebaju ništa od nas. Veliki idu na odgodu s rokom, a zatim ih svatko može dovršiti. Admin funkcije za to vrijeme čekaju.</p>
+        </div>
+        <div class="tile l qt r" style="grid-column: span 4; --d: 450">
+          <div class="ic"><i data-i="key" data-s="42"></i></div>
+          <div class="big" data-en="Who controls the settings">Tko upravlja postavkama</div>
+          <p data-en="You do. Every change of limits and roles goes through your own timelock. One switch turns the Guard off completely.">Vi. Svaka promjena limita i uloga ide kroz vaš timelock. Jedan prekidač potpuno isključuje Guard.</p>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 2: what if BreachZero itself is hacked, or goes down?">Pitanje 2: što ako hakiraju ili sruše sam BreachZero?</aside>
+    </section>
+
+    <!-- ============================================================ Q3 · Can the AI invent a finding? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="No exploit, no finding.<span class='f'>No passing tests, no fix.</span>">Bez exploita nema nalaza.<span class="f">Bez prolaska testova nema popravka.</span></h1>
+      <div class="grid">
+        <div class="tile k qt r" style="grid-column: span 4; --d: 150">
+          <div class="ic"><i data-i="flask" data-s="42"></i></div>
+          <div class="big" data-en="Proof">Dokaz</div>
+          <p data-en="The harness runs the agent's exploit test itself. It has to fail on the original contract, or the finding does not count.">Harness sam pokreće exploit test agenta. Mora pasti na originalnom ugovoru, inače se nalaz ne priznaje.</p>
+        </div>
+        <div class="tile qt r" style="grid-column: span 4; --d: 300">
+          <div class="ic"><i data-i="wrench" data-s="42"></i></div>
+          <div class="big" data-en="Fix">Popravak</div>
+          <p data-en="The fix agent gets a tool that writes only source code in <b>src/</b>, not tests. Every earlier test has to keep passing.">Agent za popravak dobiva alat samo za pisanje izvornog koda u <b>src/</b>, ne i testova. Svi raniji testovi moraju i dalje prolaziti.</p>
+        </div>
+        <div class="tile l qt r" style="grid-column: span 4; --d: 450">
+          <div class="ic"><i data-i="rotate" data-s="42"></i></div>
+          <div class="big" data-en="Attack again">Ponovni napad</div>
+          <p data-en="New version, fresh sandbox, every test from every earlier round. The report says “criteria met”, never “secure”.">Nova verzija, novi sandbox, svi testovi iz svih prijašnjih krugova. Izvještaj kaže „kriteriji ispunjeni”, nikad „sigurno”.</p>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 3: can the AI make a vulnerability up, or break the contract while fixing it?">Pitanje 3: može li AI izmisliti ranjivost ili popravkom pokvariti ugovor?</aside>
+    </section>
+
+    <!-- ============================================================ Q4 · Why GLM-5.3? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="An open model.<span class='f'>The client's code does not have to go anywhere.</span>">Otvoren model.<span class="f">Kod klijenta ne mora nikamo.</span></h1>
+      <div class="grid">
+        <div class="tile k qt r" style="grid-column: span 4; --d: 150">
+          <div class="ic"><i data-i="server" data-s="42"></i></div>
+          <div class="big" data-en="Open weights">Otvorene težine</div>
+          <p data-en="GLM-5.3 can run on your own servers, so unpublished contract source does not have to be sent to a third party.">GLM-5.3 se može vrtjeti na vlastitim serverima, pa neobjavljeni kod ugovora ne mora ići trećoj strani.</p>
+        </div>
+        <div class="tile qt r" style="grid-column: span 4; --d: 300">
+          <div class="ic"><i data-i="shield" data-s="42"></i></div>
+          <div class="big" data-en="Used in defence">Korišten u obrani</div>
+          <p data-en="In July 2026 Hugging Face used its predecessor, GLM-5.2, to investigate an attack by an autonomous AI agent, because the safeguards of commercial models blocked such requests.">Hugging Face je u srpnju 2026. njegovim prethodnikom, GLM-5.2, istražio napad autonomnog AI agenta, jer su zaštite komercijalnih modela blokirale takve zahtjeve.</p>
+        </div>
+        <div class="tile l qt r" style="grid-column: span 4; --d: 450">
+          <div class="ic"><i data-i="layers" data-s="42"></i></div>
+          <div class="big" data-en="The model is a setting">Model je postavka</div>
+          <p data-en="The finding agent works with any model: it is one setting. And whatever the model claims, the harness checks every finding with a test.">Agent za nalaze radi s bilo kojim modelom: mijenja se postavkom. A što god model tvrdio, harness svaki nalaz provjeri testom.</p>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 4: which model, and why GLM-5.3?">Pitanje 4: koji model i zašto baš GLM-5.3?</aside>
+    </section>
+
+    <!-- ============================================================ Q5 · What do you not solve? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="We never say a contract is secure.<span class='f'>Here is where the limits are.</span>">Nikad ne kažemo da je ugovor siguran.<span class="f">Evo gdje su granice.</span></h1>
+      <div class="grid">
+        <div class="tile qt sm r" style="grid-column: span 3; --d: 150">
+          <div class="ic"><i data-i="key" data-s="42"></i></div>
+          <div class="big" data-en="Keys and infrastructure">Ključevi i infrastruktura</div>
+          <p data-en="Binance, Oct 29: about <b>$6.3B</b>. A breach of infrastructure, not a contract bug. We do not solve that.">Binance, 29. 10.: oko <b>6,3 mlrd $</b>. Proboj infrastrukture, a ne greška u ugovoru. To ne rješavamo.</p>
+        </div>
+        <div class="tile qt sm r" style="grid-column: span 3; --d: 250">
+          <div class="ic"><i data-i="code" data-s="42"></i></div>
+          <div class="big" data-en="Contracts already live">Već deployani ugovori</div>
+          <p data-en="The Guard goes in before deploy or through a proxy (no holds on that route yet). An immutable contract that is already live cannot get it.">Guard se ugrađuje prije deploya ili kroz proxy (tim putem zasad bez odgode). Nepromjenjiv ugovor koji je već vani ne može ga dobiti.</p>
+        </div>
+        <div class="tile qt sm r" style="grid-column: span 3; --d: 350">
+          <div class="ic"><i data-i="layers" data-s="42"></i></div>
+          <div class="big" data-en="Our reach">Naš doseg</div>
+          <p data-en="Code exploits are <b>59% of incidents</b> but about <b>11.5% of the money</b>. CertiK, first half of 2026.">Exploiti koda su <b>59 % incidenata</b>, ali oko <b>11,5 % novca</b>. CertiK, prva polovica 2026.</p>
+        </div>
+        <div class="tile k qt sm r" style="grid-column: span 3; --d: 450">
+          <div class="ic"><i data-i="zap" data-s="42"></i></div>
+          <div class="big" data-en="The Guard is a prototype">Guard je prototip</div>
+          <p data-en="The audit loop works today. The Guard contract is written and has not yet stopped a real attack.">Audit petlja radi danas. Guard ugovor je napisan, a pravi napad još nije zaustavio.</p>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 5: what does BreachZero not solve?">Pitanje 5: što BreachZero ne rješava?</aside>
+    </section>
+
+    <!-- ============================================================ Q6 · Who is the competition? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="Others sell the firewall.<span class='f'>Our goal: the rules that go into it.</span>">Drugi prodaju firewall.<span class="f">Naš cilj: pravila koja u njega idu.</span></h1>
+      <div class="grid">
+        <div class="tile qt r" style="grid-column: span 4; --d: 150">
+          <div class="ic"><i data-i="search" data-s="42"></i></div>
+          <div class="big" data-en="Audit firms">Revizorske kuće</div>
+          <p data-en="OpenZeppelin, Trail of Bits, CertiK. A classic audit: weeks of waiting and a one-off report. The big ones now offer an AI auditor and monitoring, but they do not prove every finding with an exploit, nor fix the code and attack it again themselves.">OpenZeppelin, Trail of Bits, CertiK. Klasičan audit: tjedni čekanja i jednokratan izvještaj. Veliki sada nude AI auditor i praćenje, ali ne dokazuju svaki nalaz exploitom niti sami popravljaju i ponovno napadaju.</p>
+        </div>
+        <div class="tile qt r" style="grid-column: span 4; --d: 300">
+          <div class="ic"><i data-i="shield" data-s="42"></i></div>
+          <div class="big" data-en="Firewalls and monitoring">Firewall i monitoring</div>
+          <p data-en="Forta, Venn, Hypernative. We found no independently verified case of an in-contract firewall stopping an exploit on mainnet.">Forta, Venn, Hypernative. Nismo pronašli neovisno potvrđen slučaj da je firewall u ugovoru zaustavio exploit na mainnetu.</p>
+        </div>
+        <div class="tile k qt r" style="grid-column: span 4; --d: 450">
+          <div class="ic" id="qMark"></div>
+          <div class="big">BreachZero</div>
+          <p data-en="The goal: rules that come out of the audit of that exact contract, measured by replaying exploits before deploy. A prototype today.">Cilj: pravila koja izlaze iz audita baš tog ugovora, izmjerena ponavljanjem exploita prije deploya. Danas prototip.</p>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 6: who is the competition, and how are you different?">Pitanje 6: tko je konkurencija i po čemu ste drugačiji?</aside>
+    </section>
+
+    <!-- ============================================================ Q7 · Where do the numbers come from? -->
+    <section class="slide apx">
+      <h1 class="h1 r" data-en="Don't take our word for it.<span class='f'>Every number has a source.</span>">Ne vjerujte nam na riječ.<span class="f">Svaka brojka ima izvor.</span></h1>
+      <div class="grid">
+        <div class="tile r" style="grid-column: span 12; --d: 150; padding: 0">
+          <div class="qa-t sources">
+            <div class="hd" data-en="Claim">Tvrdnja</div><div class="hd" data-en="Source">Izvor</div>
+            <div><b data-en="≈ 13,600 ETH · €27M · 37 exploits">≈ 13.600 ETH · 27 mil. € · 37 exploita</b></div><div data-en="DefiLlama Hacks, Oct 1 – Nov 27, 2026: code exploits of DeFi protocols with a known cause and loss (no stolen keys, no infrastructure), $29.6M. ETH at the price on the day of each theft (CoinGecko). By DefiLlama's classification without that clean-up: 45 exploits, $34.5M.">DefiLlama Hacks, 1. 10. – 27. 11. 2026.: exploiti koda DeFi protokola s poznatim uzrokom i gubitkom (bez ukradenih ključeva i infrastrukture), 29,6 mil. $. ETH po cijeni na dan svake krađe (CoinGecko). Po DefiLlaminoj klasifikaciji bez tog čišćenja: 45 exploita, 34,5 mil. $.</div>
+            <div><b data-en="Every other day">Svaki drugi dan</b></div><div data-en="Same data: an exploit on 30 of the 58 days.">Isti podaci: exploit na 30 od 58 dana.</div>
+            <div><b data-en="X100 · $4.75M · one transaction">X100 · 4,75 mil. $ · jedna transakcija</b></div><div data-en="DefiLlama, Oct 24, 2026: with a flash loan of about 1.94M USDT the attacker won two of three Senate seats and passed a treasury proposal in the same transaction.">DefiLlama, 24. 10. 2026.: flash loanom od oko 1,94 mil. USDT napadač je osvojio dva od tri mjesta u Senatu i u istoj transakciji izglasao prijedlog nad riznicom.</div>
+            <div><b data-en="207 of 405">207 od 405</b></div><div data-en="Anthropic, SCONE-bench, Dec 1, 2025: ten models together, on contracts that had already been hacked, simulated funds.">Anthropic, SCONE-bench, 1. 12. 2025.: deset modela zajedno, na ugovorima koji su već bili hakirani, simulirana sredstva.</div>
+            <div><b data-en="Same category of bug, five protocols">Ista kategorija greške, pet protokola</b></div><div data-en="DefiLlama, technique “Incorrect Share Accounting”: GoldPesa, UNCX Network, AlpsCon, Fence Finance, Biswap V3. The category is the same; the root causes differ.">DefiLlama, tehnika „Incorrect Share Accounting”: GoldPesa, UNCX Network, AlpsCon, Fence Finance, Biswap V3. Kategorija je ista, a uzroci se razlikuju.</div>
+            <div><b>GLM-5.3</b></div><div data-en="Z.ai, open weights, August 2026. Hugging Face security incident report, July 16, 2026 (GLM-5.2).">Z.ai, otvorene težine, kolovoz 2026. Hugging Face, izvještaj o sigurnosnom incidentu, 16. 7. 2026. (GLM-5.2).</div>
+            <div><b data-en="4 of 4 · one fix round">4 od 4 · jedan krug popravka</b></div><div data-en="Our runs on the demo contract CommunityVault, which has four bugs planted on purpose (3 high, 1 medium). In those runs the agents' decisions come from a playbook written in advance; the build, the tools and the tests are real.">Naši runovi na demo ugovoru CommunityVault, koji ima četiri namjerno ubačene greške (3 high, 1 medium). U tim runovima odluke agenata dolaze iz unaprijed napisanog playbooka; build, alati i testovi su stvarni.</div>
+            <div><b data-en="59% of incidents · 11.5% of the money">59 % incidenata · 11,5 % novca</b></div><div data-en="CertiK Hack3d, H1 2026: 204 of 344 incidents were code vulnerabilities, $151.6M of $1.316B.">CertiK Hack3d, prva polovica 2026.: 204 od 344 incidenta bile su ranjivosti koda, 151,6 mil. $ od 1,316 mlrd $.</div>
+          </div>
+        </div>
+      </div>
+      <aside class="note" data-en="Question 7: where do the numbers come from?">Pitanje 7: odakle brojke?</aside>
+    </section>
+
+  </main>
+
+  <div id="hud"></div>
+  <div id="notes"></div>
+  <div id="toast"></div>
+</div>
+
+<!-- dev-only: studio screen variants of slide 8 (?variant=shield|scanner on localhost). Remove together with _variants/cloudflare.* once one is chosen. -->
+<script>
+if (/(^|\.)localhost$|^127\.0\.0\.1$/.test(location.hostname) && /[?&]variant=/.test(location.search))
+  document.write('<link rel="stylesheet" href="_variants/cloudflare.css"><script src="_variants/cloudflare.js"><\/script>');
+</script>
+<script>
+(() => {
+  /* ---------------------------------------------------------------- icons (lucide, 24px grid) */
+  const I = {
+    lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+    wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    rotate: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+    flask: '<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+    crosshair: '<circle cx="12" cy="12" r="10"/><path d="M22 12h-4"/><path d="M6 12H2"/><path d="M12 6V2"/><path d="M12 22v-4"/>',
+    code: '<path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    server: '<rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/>',
+    cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+    bot: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
+    eyeoff: '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    layers: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>',
+    key: '<path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>',
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    tx: '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+    arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  };
+  const icon = (n, s = 20, w = 1.75) =>
+    `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+
+  /* ---------------------------------------------------------------- the mark (web/src/components/Brand.tsx) */
+  const B_PATH = "M 46 36 L 132 36 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 Z";
+  const MARK_PATH = "M 46 36 L 132 36 L 141.38 45.38 L 132.04 58 L 68 58 L 68 76 L 103.72 76 L 46 154 Z M 145.63 49.63 L 152 56 L 152 85 L 137 100 L 152 115 L 152 144 L 132 164 L 46 164 L 62.28 142 L 130 142 L 130 124 L 90.6 124 Z";
+  const staticMark = (h, fill = "#c5f82a") => `<svg viewBox="34 28 128 144" width="${h * 128 / 144}" height="${h}" aria-hidden="true"><path d="${MARK_PATH}" fill="${fill}"/></svg>`;
+  const animMark = (p, size) => `
+<svg class="bzm" viewBox="0 0 200 200" width="${size}" height="${size}" fill="none" role="img" aria-label="BreachZero" style="overflow:visible">
+  <defs>
+    <clipPath id="${p}b"><rect class="bz-b-reveal" x="40" y="32" width="120" height="136"/></clipPath>
+    <clipPath id="${p}zt"><path d="M 68 58 L 139.44 58 L 126.12 76 L 68 76 Z"/></clipPath>
+    <clipPath id="${p}zd"><path d="M 148.32 36 L 155.72 36 L 138.7 59 L 131.3 59 Z"/><path d="M 117.04 58 L 139.44 58 L 77.28 142 L 54.88 142 Z"/><path d="M 55.62 141 L 63.02 141 L 44.52 166 L 37.12 166 Z"/></clipPath>
+    <clipPath id="${p}zb"><path d="M 68.2 124 L 130 124 L 130 142 L 54.88 142 Z"/></clipPath>
+    <filter id="${p}g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <mask id="${p}m">
+      <rect width="200" height="200" fill="#fff"/>
+      <line class="bz-z-top" x1="68" y1="67" x2="142" y2="67" stroke="#000" stroke-width="22" clip-path="url(#${p}zt)"/>
+      <line class="bz-z-diag" x1="154" y1="34" x2="36" y2="168" stroke="#000" stroke-width="34" clip-path="url(#${p}zd)"/>
+      <line class="bz-z-bot" x1="54" y1="133" x2="132" y2="133" stroke="#000" stroke-width="22" clip-path="url(#${p}zb)"/>
+    </mask>
+  </defs>
+  <g class="bz-group">
+    <g clip-path="url(#${p}b)"><path d="${B_PATH}" fill="#c4f829" mask="url(#${p}m)"/></g>
+    <g filter="url(#${p}g)">
+      <line class="bz-l-top" x1="68" y1="67" x2="136" y2="67" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      <line class="bz-l-diag" x1="151" y1="37" x2="40" y2="165" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <line class="bz-l-bot" x1="58" y1="133" x2="130" y2="133" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>`;
+
+  /* ---------------------------------------------------------------- language (L): Croatian in the markup, English in data-en */
+  const qs = new URLSearchParams(location.search);
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  let lang = qs.get("lang") || store.get("bz2.lang") || "hr";
+  const tr = (hr, en) => (lang === "en" ? en : hr);
+  const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "en" ? "," : ".");
+  const money = (usd) => {
+    if (!usd) return tr("iznos nepoznat", "amount undisclosed");
+    if (usd >= 1e6) { const m = (usd / 1e6).toFixed(2).replace(/0$/, ""); return lang === "en" ? `$${m}M` : `${m.replace(".", ",")} mil. $`; }
+    return lang === "en" ? `$${fmt(usd)}` : `${fmt(usd)} $`;
+  };
+
+  /* ---------------------------------------------------------------- data: DefiLlama Hacks (api.llama.fi/hacks), 1 Oct – 27 Nov 2026
+     Code exploits of DeFi protocols: classification in Protocol Logic, Access Control, Token & Share Accounting, Oracle
+     Manipulation, Governance, Input Validation, Bridge & Cross-Chain; target type "DeFi Protocol"; minus eight entries whose
+     own description does not support a code bug with a loss (a stolen key, an off-chain pricing module, causes not yet known).
+     Key compromises and front-end or infrastructure attacks are left out. ETH is each loss at the average ETH price of its own
+     day (CoinGecko), not at today's price. [day since 1 Oct, name, USD, technique, ETH] */
+  const ETH_SHOWN = 13600, EUR_M = 27;   // 37 exploits, $29.6M, 13,637 ETH at the day's price, EUR 27.1M
+  const HACKS = [[0,"FlashLoopAdapter",305000,"Improper Access Control",113.2],[0,"NEAR Intents",3800000,"Bridge Logic Flaw",1410.5],[1,"GoldPesa",114900,"Incorrect Share Accounting",42.4],[5,"Set Protocol",21873,"Rounding Error",8.1],[5,"MakerDAO ETH-A Keeper Bot",538000,"Improper Access Control",198.9],[7,"BitBay",14838,"Withdrawal Logic Flaw",5.9],[7,"Ethervista",18600,"Arithmetic Error",7.4],[9,"Papertrade",1280000,"Spot Price Manipulation",512.4],[13,"UNCX Network V2",86000,"Incorrect Share Accounting",34.8],[15,"Affluent",1053000,"Unbacked Mint",431.9],[17,"Coffer",1,"Rounding Error",0.0],[18,"Vara Bridge",12776,"Proof Verifier Bug",5.3],[18,"AlpsCon AI Trade Hub",152809,"Incorrect Share Accounting",63.3],[21,"WAX Multi-Chain Bridge",90500,"Missing Input Validation",37.5],[23,"X100",4750000,"Flashloan Governance Attack",2014.7],[24,"Yapeswap",21900,"Malicious Proposal",9.3],[26,"Fence Finance",1010000,"Incorrect Share Accounting",434.3],[27,"zkLink Nova",783100,"Cross-Chain Message Spoofing",333.0],[30,"Sovryn Lend",914000,"Unknown",406.9],[30,"Troves",666935,"Improper Access Control",296.9],[31,"Sovryn Dex",538749,"Unknown",237.9],[31,"Premia V3",437000,"Withdrawal Logic Flaw",192.9],[35,"TENDRIL",550000,"Swap Logic Flaw",233.3],[38,"ACryptoS",665429,"Missing Input Validation",299.1],[39,"Ankr Bridge",304500,"Cross-Chain Message Spoofing",143.2],[40,"Curve Finance (CowSwapBurner)",38206,"Signature Verification Flaw",18.3],[40,"Arcus Perps",2234391,"Withdrawal Logic Flaw",1071.7],[41,"Rujira AMM Strategies",200000,"Swap Logic Flaw",97.0],[43,"Pennysia",5131,"Arbitrary External Call",2.6],[44,"Kava Lend",3700000,"Arithmetic Error",1976.9],[45,"Chain Games",20000,"Reward Logic Flaw",11.1],[46,"MORE Markets",308000,"Unknown",169.5],[47,"B18 TimeBank",404540,"Unknown",223.4],[48,"K3 Capital",3428800,"Missing Input Validation",1916.4],[52,"Endurance Bridge",1040000,"Unbacked Cross-Chain Mint",613.6],[54,"Biswap V3",51000,"Incorrect Share Accounting",30.2],[56,"SVT",56800,"Swap Logic Flaw",33.5]];
+  const TECH_HR = { "Improper Access Control": "kontrola pristupa", "Bridge Logic Flaw": "greška u logici mosta", "Incorrect Share Accounting": "greška u obračunu udjela", "Rounding Error": "greška zaokruživanja", "Withdrawal Logic Flaw": "greška u isplati", "Arithmetic Error": "aritmetička greška", "Spot Price Manipulation": "manipulacija cijene", "Unbacked Mint": "mint bez pokrića", "Proof Verifier Bug": "greška verifikatora dokaza", "Missing Input Validation": "nema validacije ulaza", "Flashloan Governance Attack": "flash loan napad na upravljanje", "Malicious Proposal": "zlonamjerni prijedlog", "Cross-Chain Message Spoofing": "lažne cross-chain poruke", "Unknown": "tehnika nepoznata", "Swap Logic Flaw": "greška u zamjeni", "Signature Verification Flaw": "greška provjere potpisa", "Arbitrary External Call": "proizvoljni vanjski poziv", "Reward Logic Flaw": "greška u nagradama", "Oracle Misconfiguration": "kriva konfiguracija oraclea", "Unbacked Cross-Chain Mint": "cross-chain mint bez pokrića" };
+  const DAYS = 58, MON_EN = ["Oct", "Nov"];
+  const dayLabel = (d) => { const nov = d >= 31, n = nov ? d - 30 : d + 1; return lang === "en" ? `${MON_EN[+nov]} ${n}` : `${n}. ${nov ? 11 : 10}.`; };
+
+  /* ---------------------------------------------------------------- static content built in JS */
+  document.querySelectorAll(".mark-anim").forEach((el) => (el.innerHTML = animMark(el.dataset.id, +el.dataset.size)));
+  document.getElementById("guardNode").innerHTML = staticMark(90, "#0b0b0c");
+  document.getElementById("qMark").innerHTML = staticMark(44);
+
+  // 2 · the timeline: one square per exploit, stacked on its day; a tooltip on hover names it.
+  (function timeline(el) {
+    const W = 1720, slot = W / DAYS, level = {};
+    let h = `<i class="tl-base"></i><i class="tl-tick" style="left:0"></i><i class="tl-tick" style="left:${(31 * slot).toFixed(1)}px"></i>` +
+      `<span class="tl-mo" style="left:0" data-en="October">Listopad</span><span class="tl-mo" style="left:${(31 * slot).toFixed(1)}px" data-en="November">Studeni</span>`;
+    HACKS.forEach(([d], i) => {
+      const lv = level[d] = (level[d] || 0) + 1;
+      h += `<i class="tl-sq" data-i2="${i}" style="left:${(d * slot + (slot - 22) / 2).toFixed(1)}px;bottom:${12 + (lv - 1) * 28}px"></i>`;
+    });
+    el.innerHTML = h + `<div class="tl-tip"></div>`;
+    const tip = el.querySelector(".tl-tip");
+    el.addEventListener("mouseover", (e) => {
+      const sq = e.target.closest(".tl-sq");
+      if (!sq) return tip.classList.remove("on");
+      const [day, name, usd, tech] = HACKS[+sq.dataset.i2];
+      tip.innerHTML = `<b>${name}</b><span>${dayLabel(day)} · ${tr(TECH_HR[tech] || tech, tech.toLowerCase())} · ${money(usd)}</span>`;
+      tip.style.left = Math.min(W - tip.offsetWidth, Math.max(0, parseFloat(sq.style.left) - 20)) + "px";
+      tip.style.bottom = parseFloat(sq.style.bottom) + 34 + "px";
+      tip.classList.add("on");
+    });
+    el.addEventListener("mouseleave", () => tip.classList.remove("on"));
+  })(document.getElementById("tl"));
+
+  // 4 · 207 of 405.
+  document.getElementById("viz405").innerHTML = Array.from({ length: 405 }, (_, k) => (k < 207 ? `<i class="on" style="--k:${k}"></i>` : "<i></i>")).join("");
+
+  // 6 · the app's run view (web/src/run/Stage.tsx), same geometry scaled up: curves from the sources into the contract,
+  // tick ring, acceptance ring of eight segments, and the two bands that carry findings out to the right.
+  const SG = { xDot: 358, cx: 826, cy: 351, R: 196, RO: 230, xBar: 1334, yOpen: 180, yFixed: 510, rowY: (i) => 96 + i * 99.6 };
+  const SG_SOURCES = ["Slither", "Mythril", "Foundry", "Echidna", "Medusa", "GLM-5.3 agent"];
+  (function stage(svg) {
+    const { xDot, cx, cy, R, RO, xBar } = SG, rad = Math.PI / 180;
+    const px = (r, a) => (cx + r * Math.cos(a * rad)).toFixed(1), py = (r, a) => (cy + r * Math.sin(a * rad)).toFixed(1);
+    let h = "";
+    for (let i = 0; i < 6; i++) {
+      const th = 212 - i * (64 / 5), ex = cx + RO * Math.cos(th * rad), ey = cy + RO * Math.sin(th * rad), dx = ex - xDot, y = SG.rowY(i).toFixed(1);
+      h += `<g class="sg-src"><path class="ln" d="M ${xDot} ${y} C ${(xDot + dx * 0.6).toFixed(1)} ${y}, ${(ex - dx * 0.5).toFixed(1)} ${ey.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}"/></g>`;
+    }
+    const x1 = cx + R * 0.86, mid = (xBar - x1) * 0.55;
+    const spine = (y0, y1) => `M ${x1.toFixed(1)} ${y0.toFixed(1)} C ${(x1 + mid).toFixed(1)} ${y0.toFixed(1)}, ${(xBar - mid).toFixed(1)} ${y1}, ${xBar} ${y1}`;
+    const dO = spine(cy - R * 0.36, SG.yOpen), dF = spine(cy + R * 0.36, SG.yFixed);
+    h += `<path class="sg-spine" d="${dO}"/><path class="sg-spine" d="${dF}"/>` +
+      `<path class="sg-band open" id="sgBandO" d="${dO}"/><path class="sg-flow open" d="${dO}"/>` +
+      `<path class="sg-band fixed" id="sgBandF" d="${dF}"/><path class="sg-flow fixed" d="${dF}"/>` +
+      `<g id="sgFx"></g><circle cx="${cx}" cy="${cy}" r="${RO - 3}" fill="#fff"/>`;
+    for (let i = 0; i < 72; i++) {
+      const a = i * 5 - 90, r1 = R + (i % 6 === 0 ? 30 : 24);
+      h += `<line class="sg-tick" style="--i:${i}" x1="${px(R + 16, a)}" y1="${py(R + 16, a)}" x2="${px(r1, a)}" y2="${py(r1, a)}"/>`;
+    }
+    for (let i = 0; i < 8; i++) {
+      const a0 = -90 + i * 45 + 3, a1 = -90 + (i + 1) * 45 - 3;
+      h += `<path class="sg-seg" style="--i:${i}" d="M ${px(R, a0)} ${py(R, a0)} A ${R} ${R} 0 0 1 ${px(R, a1)} ${py(R, a1)}"/>`;
+    }
+    svg.innerHTML = h + `<circle cx="${cx}" cy="${cy}" r="${R - 18}" fill="#fff" stroke="#e2e4e8" stroke-width="1.5"/><g id="sgDots"></g>`;
+    document.getElementById("sgSrc").innerHTML = SG_SOURCES.map((n, i) =>
+      `<span class="sg-name" style="top:${(SG.rowY(i) - 22).toFixed(1)}px">${n}</span><i class="sg-dot" style="top:${(SG.rowY(i) - 8).toFixed(1)}px"></i>`).join("");
+  })(document.getElementById("sgSvg"));
+
+  // 10 · the Guard slide: the same four calls (a share-accounting attack: borrow, deposit, inflate the share price by a donation, withdraw more than was
+  // put in) on two cards. The exploit card starts at XE and flies to XR inside the contract box; the attack card slides from the attacker to XT, right
+  // beside the rule, so each call sits level with its twin. GD holds the geometry (px in the panel); Y is the centre line.
+  const GD = { CALLS: ["flashLoan()", "deposit()", "donate()", "withdraw()"], XL: 170, XE: 620, XT: 840, XR: 1170, XB: 1490, Y: 385, CT: { l: 1000, t: 130, w: 640, h: 510 } };
+  (function guardStage(el) {
+    const { CALLS, XL, XE, XT, XR, XB, Y, CT } = GD, at = (x, y) => `left:${x}px;top:${y}px`, top = Y - 161.5;
+    const rows = (m) => CALLS.map((c, k) => `<div class="gd-r" style="--k:${k}">${c}${m ? '<i class="gd-m"></i>' : ""}</div>`).join("");
+    el.innerHTML =
+      `<i class="gd-base" style="left:${XL + 64}px;width:${CT.l - XL - 64}px;top:${Y}px"></i>` +
+      `<div class="gd-ct" style="left:${CT.l}px;top:${CT.t}px;width:${CT.w}px;height:${CT.h}px"></div>` +
+      `<div class="gd-n gd-au" style="${at(XL, Y)}"><i data-i="crosshair" data-s="54"></i></div><span class="gd-l au" style="${at(XL, Y + 80)}">Audit</span>` +
+      `<div class="gd-n gd-at" style="${at(XL, Y)}"><i data-i="bot" data-s="54"></i></div><span class="gd-l at" style="${at(XL, Y + 80)}" data-en="Attacker">Napadač</span>` +
+      `<div class="gd-card gd-ex" style="left:${XE}px;top:${top}px;--fly:${XR - XE}px"><div class="gd-h"><span class="a">Exploit</span><span class="b" data-en="Rule">Pravilo</span></div>${rows(false)}</div>` +
+      `<div class="gd-card gd-tx" style="left:${XT}px;top:${top}px;--from:${XL + 220 - XT}px"><div class="gd-h"><span data-en="1 transaction">1 transakcija</span></div>${rows(true)}</div>` +
+      `<i class="gd-wave" style="${at(XB, Y - 85)}"></i>` +
+      `<div class="gd-n big gd-k" style="${at(XB, Y - 85)}"><i data-i="code" data-s="64"></i></div>` +
+      `<div class="gd-badge" style="${at(XB + 54, Y - 139)}"><i data-i="shield" data-s="28" data-w="2.2"></i></div>` +
+      `<span class="gd-l" style="${at(XB, Y + 10)}" data-en="Your contract">Vaš ugovor</span>` +
+      `<span class="gd-tvl" id="gdTvl" style="${at(XB, Y + 50)}">1.240 ETH</span>` +
+      `<div class="gd-stamp" style="${at(XT, Y)}">REVERT</div>`;
+  })(document.getElementById("gdStage"));
+  lang = qs.get("lang") || store.get("bz2.lang") || "hr";
+
+  document.querySelectorAll("i[data-i]").forEach((el) => {
+    const span = document.createElement("span");
+    span.style.display = "inline-flex";
+    span.innerHTML = icon(el.dataset.i, +(el.dataset.s || 20), +(el.dataset.w || 1.75));
+    el.replaceWith(span);
+  });
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-en]").forEach((el) => {
+      if (el.dataset.hr === undefined) el.dataset.hr = el.innerHTML;
+      el.innerHTML = lang === "en" ? el.dataset.en : el.dataset.hr;
+    });
+  }
+  applyLang();
+
+  const all = [...document.querySelectorAll(".slide")];
+  let optOn = (qs.get("community") ?? store.get("bz2.opt") ?? "0") === "1";
+  let slides = [];
+  const rebuild = () => (slides = all.filter((s) => !s.hasAttribute("data-optional") || optOn));
+  rebuild();
+
+  /* ---------------------------------------------------------------- per-slide behaviour */
+  function countUp(el) {
+    const target = +el.dataset.count, t1 = performance.now(), dur = 1300;
+    cancelAnimationFrame(el._raf);
+    const f = (t) => {
+      const p = Math.min(1, (t - t1) / dur);
+      el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) el._raf = requestAnimationFrame(f);
+    };
+    el.textContent = fmt(0);
+    el._raf = requestAnimationFrame(f);
+  }
+
+  const strip = () => `<span class="dg"><span class="strip">${Array.from({ length: 10 }, (_, d) => `<b>${d}</b>`).join("")}</span></span>`;
+  document.querySelectorAll(".odo").forEach((el) => {
+    el.innerHTML = el.classList.contains("z-odo") ? strip() : `<span class="sym">+</span>${strip()}${strip()}<span class="sym">:</span>${strip()}${strip()}`;
+  });
+  function setOdo(el, sec) {
+    sec = Math.max(0, Math.round(sec));
+    const m = Math.floor(sec / 60), x = sec % 60;
+    [Math.floor(m / 10), m % 10, Math.floor(x / 10), x % 10].forEach((d, i) => (el.querySelectorAll(".strip")[i].style.transform = `translateY(${-d * 10}%)`));
+  }
+
+  // ENTER[name](slide) runs when its slide opens and returns a stop function; STEP[name](slide, step, entered) runs on every step.
+  const ENTER = {
+    // 3 · step 0 is the dates alone; step 1 runs the counter (squares land in date order, each adds its value in ETH); step 2 is the same sum in euros.
+    hook(s) {
+      const sq = [...s.querySelectorAll(".tl-sq")], num = s.querySelector("#ethNum"), eur = s.querySelector("#eurNum"), timers = [];
+      let started = false, eurOn = false, raf = 0;
+      const clear = () => { timers.forEach(clearTimeout); timers.length = 0; cancelAnimationFrame(raf); };
+      const eurText = (v) => String(Math.round(v));
+      s._hook = {
+        reset() { clear(); started = false; eurOn = false; s.classList.remove("done"); sq.forEach((x) => x.classList.remove("on")); num.textContent = fmt(ETH_SHOWN); },
+        run(instant) {
+          if (started) return;
+          started = true;
+          if (instant) { sq.forEach((x) => x.classList.add("on")); num.textContent = fmt(ETH_SHOWN); s.classList.add("done"); return; }
+          // the number is shown as is from the start; only the squares land in date order
+          HACKS.forEach((h, i) => timers.push(setTimeout(() => sq[i].classList.add("on"), 600 + i * 28)));
+          timers.push(setTimeout(() => s.classList.add("done"), 600 + HACKS.length * 28 + 150));
+        },
+        eur(on, instant) {
+          if (on === eurOn) return;
+          eurOn = on;
+          cancelAnimationFrame(raf);
+          if (!on) return;
+          eur.textContent = eurText(EUR_M);
+        },
+      };
+      s._hook.reset();
+      return clear;
+    },
+    // 2 · one block, twelve seconds: the clock runs once, the five steps of the attack light up along the track.
+    flash(s) {
+      const odo = s.querySelector(".odo"), seg = s.querySelector(".seg"), st = [...s.querySelectorAll(".st")], mk = [...s.querySelectorAll(".mk")];
+      const show = (i) => st.forEach((el, k) => el.classList.toggle("on", k === i));
+      const clock = s.querySelector(".bigclock"), jp = s.querySelector(".st.loot"), jpSum = s.querySelector(".jp-sum");
+      const timers = [];
+      let raf = 0;
+      clock.classList.remove("gone");
+      jpSum.textContent = "0,00";
+      const stolen = s.querySelector(".stolen");
+      stolen.classList.remove("pump");
+      s.querySelector(".confetti")?.remove();
+      // jackpot (the moment the clock hits +00:12): the clock gives way to "Ukradeno." which pumps while confetti, coins and $ rain over the slide
+      const jackpot = () => {
+        clock.classList.add("gone");
+        show(6);
+        timers.push(setTimeout(() => { stolen.classList.remove("pump"); void stolen.offsetWidth; stolen.classList.add("pump"); }, 280));
+        const t1 = performance.now();
+        const g = (t) => { const p = Math.min(1, (t - t1) / 1100); jpSum.textContent = (4.75 * (1 - Math.pow(1 - p, 3))).toFixed(2).replace(".", ","); if (p < 1) raf = requestAnimationFrame(g); };
+        raf = requestAnimationFrame(g);
+        const layer = document.createElement("div");
+        layer.className = "confetti"; s.appendChild(layer);
+        const W = s.clientWidth, H = s.clientHeight, COL = ["#e5383b", "#e5383b", "#c5f82a", "#0b0b0c", "#f2b705", "#ffffff"];
+        const piece = (x0, y0, ang, spd, delay) => {
+          const r = Math.random(), el = document.createElement(r < 0.18 ? "b" : "i");
+          if (r < 0.18) { el.textContent = "$"; el.style.fontSize = 34 + Math.random() * 30 + "px"; el.style.color = Math.random() < 0.7 ? "#e5383b" : "#0b0b0c"; }
+          else if (r < 0.38) { el.className = "coin"; const d = 18 + Math.random() * 14; el.style.width = el.style.height = d + "px"; el.style.background = "#f2b705"; el.style.boxShadow = "inset 0 0 0 4px #d99a00"; }
+          else { el.style.width = 10 + Math.random() * 10 + "px"; el.style.height = 16 + Math.random() * 14 + "px"; el.style.background = COL[(Math.random() * COL.length) | 0]; }
+          layer.appendChild(el);
+          const vx = Math.cos(ang) * spd, vy = Math.sin(ang) * spd, T = 2.2 + Math.random() * 0.9, G = 1500, spin = (Math.random() - 0.5) * 1440, frames = [];
+          for (let k = 0; k <= 12; k++) {
+            const t = (k / 12) * T, x = x0 + vx * t * (1 - t / (T * 2.2)), y = y0 + vy * t + 0.5 * G * t * t;
+            frames.push({ transform: `translate(${x}px, ${y}px) rotate(${spin * t * (r < 0.18 ? 0.25 : 1)}deg)${r < 0.18 ? "" : ` rotateX(${t * 720}deg)`}`, opacity: k > 9 ? 0 : 1 });
+          }
+          el.animate(frames, { duration: T * 1000, delay, easing: "linear", fill: "both" }).onfinish = () => el.remove();
+        };
+        // two cannons from the bottom corners
+        for (let i = 0; i < 70; i++) {
+          piece(-20, H * 0.9, -Math.PI * (0.22 + Math.random() * 0.16), 1100 + Math.random() * 700, Math.random() * 180);
+          piece(W + 20, H * 0.9, -Math.PI * (0.62 + Math.random() * 0.16), 1100 + Math.random() * 700, Math.random() * 180);
+        }
+        // a burst out of the word
+        const sr = stolen.getBoundingClientRect(), lr = s.getBoundingClientRect(), cx = sr.left - lr.left + sr.width / 2, cy = sr.top - lr.top + sr.height / 2;
+        for (let i = 0; i < 50; i++) piece(cx + (Math.random() - 0.5) * sr.width * 0.8, cy, -Math.PI / 2 + (Math.random() - 0.5) * 2.6, 500 + Math.random() * 700, 60 + Math.random() * 120);
+        timers.push(setTimeout(() => layer.remove(), 4000));
+      };
+      odo.querySelectorAll(".strip").forEach((x) => (x.style.transition = "none"));
+      setOdo(odo, 0);
+      requestAnimationFrame(() => odo.querySelectorAll(".strip").forEach((x) => (x.style.transition = "")));
+      seg.style.transform = "scaleX(0)";
+      mk.forEach((m) => m.classList.remove("on"));
+      show(-1);
+      odo.classList.add("hot");
+      odo.classList.remove("beat");
+      const BEAT_LEAD = 150;   // ms the clock beat leads its marker on the track
+      let beatLead = s._beatLead ?? BEAT_LEAD;   // productx:tune (s._beatLead keeps the slider value across replays; bake back to BEAT_LEAD)
+      const untune = window.__productx?.tune?.("p2-beat", "Clock beat", { lead: { type: "number", value: beatLead, min: -200, max: 500, step: 10, unit: "ms" } }, (v) => { if (v.lead !== undefined) beatLead = s._beatLead = v.lead; }, () => { location.hash = "#1"; setTimeout(() => (location.hash = "#2"), 50); });   // productx:tune
+      timers.push(setTimeout(() => {
+        const t0 = performance.now(), dur = 6500;
+        let prev = 0;
+        const f = (t) => {
+          const p = Math.min(1, (t - t0) / dur), k = Math.min(4, Math.floor(p * 4 + 0.001));
+          // the beat fires a touch ahead of the marker so the two land together
+          const kb = Math.min(4, Math.floor((p + beatLead / dur) * 4 + 0.001));
+          setOdo(odo, 12 * p);
+          if (kb !== prev && kb <= 3) { odo.classList.remove("beat"); void odo.offsetWidth; odo.classList.add("beat"); }
+          prev = kb;
+          seg.style.transform = `scaleX(${p})`;
+          show(k);
+          mk.forEach((m, i) => m.classList.toggle("on", i <= k));
+          if (p < 1) raf = requestAnimationFrame(f);
+          else jackpot();
+        };
+        raf = requestAnimationFrame(f);
+      }, 1200));
+      return () => { timers.forEach(clearTimeout); cancelAnimationFrame(raf); untune?.(); };   // productx:tune (untune)
+    },
+    // 6 · attack(): chain up, deploy, three waves of sources, the count climbs to 4 and the ring is scored.
+    //     fix(): one fix round and one re-attack, as in the recorded runs: the findings move from the red band to the green one.
+    stage(s) {
+      const sg = s.querySelector("#sg"), svg = s.querySelector("#sgSvg"), fxG = svg.querySelector("#sgFx"), dotsG = svg.querySelector("#sgDots");
+      const src = [...svg.querySelectorAll(".sg-src")], dots = [...s.querySelectorAll(".sg-dot")], names = [...s.querySelectorAll(".sg-name")];
+      const segs = [...svg.querySelectorAll(".sg-seg")], bandO = svg.querySelector("#sgBandO"), bandF = svg.querySelector("#sgBandF");
+      const fig = s.querySelector("#sgFig"), ver = s.querySelector("#sgVer"), nO = s.querySelector("#sgOpen"), nF = s.querySelector("#sgFixed");
+      const st = [...s.querySelectorAll(".st")], timers = [], rafs = [], NS = "http://www.w3.org/2000/svg", RED = "#e5383b", OK = "#15803d", FAILED = [1, 3, 4, 6];
+      let open = 0, fixed = 0;
+      const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+      const clear = () => { timers.forEach(clearTimeout); timers.length = 0; rafs.forEach(cancelAnimationFrame); rafs.length = 0; };
+      const show = (i) => st.forEach((el, k) => el.classList.toggle("on", k === i));
+      const band = (n) => (n ? Math.min(14 + n * 13, 110) : 0);
+      const paint = () => {
+        bandO.style.strokeWidth = band(open); bandF.style.strokeWidth = band(fixed);
+        sg.classList.toggle("hasO", open > 0); sg.classList.toggle("hasF", fixed > 0);
+        nO.textContent = open; nF.textContent = fixed;
+        fig.dataset.tone = open ? "bad" : fixed ? "ok" : "";
+      };
+      const roll = (n) => {
+        const old = fig.lastElementChild, nu = document.createElement("span");
+        nu.textContent = n;
+        fig.appendChild(nu);
+        if (old) old.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(-0.9em)", opacity: 0 }], { duration: 280, easing: "ease-out", fill: "forwards" }).onfinish = () => old.remove();
+        nu.animate([{ transform: "translateY(0.9em)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }], { duration: 280, easing: "ease-out" });
+      };
+      const run = (k, on) => {
+        const g = src[k], was = g.classList.contains("run");
+        [g, dots[k], names[k]].forEach((el) => { el.classList.toggle("run", on); if (was && !on) el.classList.add("done"); });
+        g.querySelectorAll("circle").forEach((c) => c.remove());
+        if (!on) return;
+        const d = g.querySelector(".ln").getAttribute("d");
+        [0, 0.3, 0.6].forEach((b) => {
+          const c = document.createElementNS(NS, "circle");
+          c.setAttribute("r", 6); c.setAttribute("fill", RED);
+          c.innerHTML = `<animateMotion dur="0.9s" begin="${b}s" repeatCount="indefinite" path="${d}"/>`;
+          g.appendChild(c);
+        });
+      };
+      const pulse = (color, w) => {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", SG.cx); c.setAttribute("cy", SG.cy); c.setAttribute("r", SG.R);
+        c.setAttribute("fill", "none"); c.setAttribute("stroke", color); c.setAttribute("stroke-width", w);
+        c.style.transformOrigin = `${SG.cx}px ${SG.cy}px`;
+        fxG.appendChild(c);
+        c.animate([{ transform: "scale(1)", opacity: 0.85 }, { transform: "scale(1.45)", opacity: 0 }], { duration: 1100, easing: "ease-out", fill: "forwards" }).onfinish = () => c.remove();
+      };
+      const travel = (path, color) => {
+        const len = path.getTotalLength(), c = document.createElementNS(NS, "circle"), t1 = performance.now();
+        c.setAttribute("r", 10); c.setAttribute("fill", color); c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", 3.5);
+        dotsG.appendChild(c);
+        const f = (t) => {
+          const p = Math.min(1, (t - t1) / 800), pt = path.getPointAtLength(len * p * p);
+          c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y);
+          if (p < 1) rafs.push(requestAnimationFrame(f)); else c.remove();
+        };
+        rafs.push(requestAnimationFrame(f));
+      };
+      const hit = () => { open++; roll(open); paint(); pulse(RED, 4.5); travel(bandO, RED); };
+      const heal = () => { open--; fixed++; roll(open); paint(); pulse(OK, 3.5); travel(bandF, OK); };
+      const score = (failed) => segs.forEach((el, i) => { el.classList.toggle("bad", failed.includes(i)); el.classList.toggle("good", !failed.includes(i)); });
+      // the state before anything happened, or the state right after the attack
+      const base = (attacked) => {
+        clear();
+        fxG.innerHTML = ""; dotsG.innerHTML = "";
+        src.forEach((g, k) => { run(k, false); [g, dots[k], names[k]].forEach((el) => el.classList.toggle("done", attacked)); });
+        sg.classList.remove("scan", "ok", "fixing");
+        sg.classList.toggle("dep", attacked);
+        segs.forEach((el) => el.classList.remove("bad", "good"));
+        if (attacked) score(FAILED);
+        open = attacked ? 4 : 0; fixed = 0;
+        fig.innerHTML = `<span>${open}</span>`;
+        ver.textContent = "v0";
+        paint();
+      };
+      s._stage = {
+        attack() {
+          base(false); show(-1);
+          at(300, () => { show(0); sg.classList.add("scan"); });
+          at(1900, () => { show(1); sg.classList.add("dep"); });
+          at(3300, () => { show(2); run(0, true); run(1, true); });
+          at(4200, hit);
+          at(4700, () => { run(0, false); run(1, false); show(3); run(2, true); run(3, true); run(4, true); });
+          at(5600, hit);
+          at(6100, () => { run(2, false); run(3, false); run(4, false); show(4); run(5, true); });
+          at(6900, hit);
+          at(7600, hit);
+          at(8300, () => { run(5, false); sg.classList.remove("scan"); score(FAILED); show(5); });
+        },
+        fix(instant) {
+          base(true);
+          if (instant) { open = 0; fixed = 4; fig.innerHTML = "<span>0</span>"; ver.textContent = "v1"; paint(); score([]); sg.classList.add("ok"); return show(8); }
+          show(5);
+          at(250, () => { show(6); sg.classList.add("fixing"); });
+          [0, 1, 2, 3].forEach((k) => at(700 + k * 380, heal));
+          at(2000, () => { ver.textContent = "v1"; });
+          at(2500, () => { sg.classList.remove("fixing"); show(7); sg.classList.add("scan"); src.forEach((_, k) => run(k, true)); });
+          at(3700, () => { src.forEach((_, k) => run(k, false)); sg.classList.remove("scan"); score([]); });
+          at(4300, () => { sg.classList.add("ok"); show(8); });
+        },
+      };
+      base(false); show(-1);
+      return clear;
+    },
+    // 8, 9 · a stream of particles along one lane, drawn on a canvas. On the web slide the red ones burst on Cloudflare. On the chain
+    // slide they reach the contract and drain it until the Guard drops in (step 1); its shockwave clears what had already got past.
+    lanes(s) {
+      const el = s.querySelector(".lane"), chain = el.classList.contains("b"), cv = el.querySelector("canvas"), H = el.offsetHeight || 760, DPR = 2;
+      const X0 = 306, XM = 860, XT = 1510, X2 = 1414, RM = 92, cy = H / 2, RED = "#e5383b", LIME = "#c5f82a", GOOD = chain ? "#a3a8b0" : "#15803d", GOOD0 = chain ? "rgba(163,168,176,0)" : "rgba(21,128,61,0)";
+      cv.width = 1720 * DPR; cv.height = H * DPR;
+      const ctx = cv.getContext("2d");
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const tgt = s.querySelector(".node.tg"), tvlEl = s.querySelector("#tvl");
+      let parts = [], fx = [], next = 0.4, tagAt = -9, tvl = 1240, raf = 0, last = performance.now(), t = 0, guardAt = -1;
+      if (chain) { tvlEl.textContent = fmt(tvl) + " ETH"; tvlEl.classList.remove("hurt"); tgt.classList.remove("hurt", "shake"); }
+      const sparks = (x, y, color, n, dir) => { for (let i = 0; i < n; i++) { const a = dir + (Math.random() - 0.5) * 2.4, v = 180 + Math.random() * 380; fx.push({ k: "s", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, life: 0.4 + Math.random() * 0.4, color }); } };
+      const ring = (x, color, r0, r1, life, w) => fx.push({ k: "r", x, y: cy, color, r0, r1, t: 0, life, w });
+      const label = (x, y, text, bg, fg) => fx.push({ k: "t", x, y, text, bg, fg, t: 0, life: 1 });
+      // The simulation advances in fixed steps of at most 1/60 s, so it keeps real time when frames are slow.
+      function update(dt) {
+        t += dt;
+        const guard = chain && s.classList.contains("st1"), shield = !chain || guard;
+        if (guard && guardAt < 0) { guardAt = t; ring(XM, LIME, 90, 900, 0.7, 6); }
+        if (!guard) guardAt = -1;
+        next -= dt;
+        if (next <= 0) { parts.push({ x: X0, y: cy, v: 620 + Math.random() * 220, bad: Math.random() < 0.26, ph: Math.random() * 6.28 }); next = 0.13 + Math.random() * 0.22; }
+        parts = parts.filter((p) => {
+          p.x += p.v * dt;
+          const y = (p.y = cy + Math.sin(p.ph + p.x * 0.01) * 10);
+          if (p.bad && shield && p.x >= XM - RM - 10 && p.x <= XM) {
+            sparks(XM - RM - 10, y, RED, 16, Math.PI);
+            ring(XM, chain ? LIME : "#f38020", RM, RM + 46, 0.45, 4);
+            if (t - tagAt > 0.55) { label(XM, cy - 142, chain ? "REVERT" : "403", RED, "#fff"); tagAt = t; }
+            return false;
+          }
+          if (p.bad && guard && p.x > XM && p.x - XM < (t - guardAt) * 1500) { sparks(p.x, y, LIME, 10, 0); return false; }
+          if (p.x < X2) return true;
+          if (p.bad) {
+            sparks(X2, y, RED, 20, Math.PI);
+            ring(XT, RED, 88, 170, 0.5, 5);
+            const loss = Math.round(tvl * 0.12);
+            tvl -= loss;
+            tvlEl.textContent = fmt(tvl) + " ETH";
+            tvlEl.classList.add("hurt"); tgt.classList.add("hurt");
+            tgt.classList.remove("shake"); void tgt.offsetWidth; tgt.classList.add("shake");
+            label(XT, cy - 128, "−" + fmt(loss) + " ETH", null, RED);
+          }
+          return false;
+        });
+        fx = fx.filter((f) => {
+          f.t += dt;
+          if (f.k === "s") { f.x += f.vx * dt; f.y += f.vy * dt; const d = Math.pow(0.012, dt); f.vx *= d; f.vy *= d; }
+          return f.t < f.life;
+        });
+      }
+      function draw() {
+        ctx.clearRect(0, 0, 1720, H);
+        parts.forEach((p) => {
+          const len = p.bad ? 90 : 46, r = p.bad ? 12.5 : 8;
+          const g = ctx.createLinearGradient(p.x - len, p.y, p.x, p.y);
+          g.addColorStop(0, p.bad ? "rgba(229,56,59,0)" : GOOD0); g.addColorStop(1, p.bad ? RED : GOOD);
+          ctx.strokeStyle = g; ctx.lineWidth = r * 1.3; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(p.x - len, p.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+          ctx.fillStyle = p.bad ? RED : GOOD;
+          ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.3); ctx.fill();
+        });
+        fx.forEach((f) => {
+          const q = f.t / f.life;
+          if (f.k === "s") {
+            ctx.globalAlpha = 1 - q; ctx.fillStyle = f.color;
+            ctx.beginPath(); ctx.arc(f.x, f.y, 5 * (1 - q * 0.6), 0, 6.3); ctx.fill();
+          } else if (f.k === "r") {
+            ctx.globalAlpha = (1 - q) * 0.9; ctx.strokeStyle = f.color; ctx.lineWidth = f.w;
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r0 + (f.r1 - f.r0) * (1 - Math.pow(1 - q, 3)), 0, 6.3); ctx.stroke();
+          } else {
+            const yy = f.y - q * 30;
+            ctx.globalAlpha = q < 0.12 ? q / 0.12 : q > 0.7 ? (1 - q) / 0.3 : 1;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            if (f.bg) {
+              ctx.font = '700 24px "JetBrains", monospace';
+              const w = ctx.measureText(f.text).width + 38;
+              ctx.fillStyle = f.bg;
+              ctx.beginPath();
+              if (ctx.roundRect) ctx.roundRect(f.x - w / 2, yy - 26, w, 52, 12); else ctx.rect(f.x - w / 2, yy - 26, w, 52);
+              ctx.fill();
+              ctx.fillStyle = f.fg; ctx.fillText(f.text, f.x, yy + 1);
+            } else {
+              ctx.font = '700 46px "Bricolage", sans-serif';
+              ctx.fillStyle = f.fg; ctx.fillText(f.text, f.x, yy);
+            }
+          }
+          ctx.globalAlpha = 1;
+        });
+      }
+      function frame(now) {
+        let acc = Math.min(0.5, (now - last) / 1000);
+        last = now;
+        while (acc > 0) { const dt = Math.min(1 / 60, acc); update(dt); acc -= dt; }
+        draw();
+        raf = requestAnimationFrame(frame);
+      }
+      raf = requestAnimationFrame(frame);
+      return () => cancelAnimationFrame(raf);
+    },
+    // 10 · the Guard. Enter: the audit's four calls come in red, turn into the rule (lime outline) and the wire carries it into the contract,
+    // which gets its shield. Step 1 (STEP.guard): the bracket of one transaction, the same four calls light up one by one along the line, each
+    // matching its column of the rule; at withdraw() money starts to leave, then the check at the end reverts it all: stamp, shockwave, the
+    // calls struck out right to left, the line rewinds and the balance is back.
+    guard(s) {
+      const st = s.querySelector(".gd"), exC = st.querySelector(".gd-ex"), ex = [...exC.querySelectorAll(".gd-r")], tx = [...st.querySelectorAll(".gd-tx .gd-r")], k = st.querySelector(".gd-k");
+      let timers = [];
+      const T = (ms, fn) => timers.push(setTimeout(fn, ms));
+      const stop = () => { timers.forEach(clearTimeout); timers = []; };
+      const snap = (fn) => { st.classList.add("snap"); fn(); void st.offsetWidth; st.classList.remove("snap"); };
+      const clearTx = () => { st.classList.remove("tx", "rev"); tx.forEach((r) => r.classList.remove("on")); ex.forEach((r) => r.classList.remove("hit")); k.classList.remove("shake"); };
+      const learned = () => { st.classList.add("rule"); exC.classList.add("on"); ex.forEach((r) => r.classList.add("on")); };
+      const call = (i) => { tx[i].classList.add("on"); ex[i].classList.add("hit"); };
+      // step 0: the exploit card appears, its calls land one by one, then it becomes the rule and moves into the contract
+      const learn = () => {
+        stop(); snap(() => { clearTx(); st.classList.remove("rule"); exC.classList.remove("on"); ex.forEach((r) => r.classList.remove("on")); });
+        T(400, () => exC.classList.add("on"));
+        ex.forEach((r, i) => T(700 + i * 260, () => r.classList.add("on")));
+        T(2200, () => st.classList.add("rule"));
+      };
+      // step 1: the attack card slides in, each call lights its twin in the rule, then the contract reverts it all
+      const attack = (instant) => {
+        stop();
+        snap(() => { clearTx(); learned(); });
+        if (instant) { snap(() => { st.classList.add("tx", "rev"); tx.forEach((_, i) => call(i)); }); return; }
+        T(50, () => st.classList.add("tx"));
+        tx.forEach((_, i) => T(1000 + i * 420, () => call(i)));
+        T(2900, () => { st.classList.add("rev"); k.classList.add("shake"); });
+      };
+      s._gd = { fresh: true, learn, back() { stop(); snap(() => { clearTx(); learned(); }); }, attack };
+      learn();
+      return stop;
+    },
+    // 12 · team: both photos rise in colour, then Blaž greys out a beat later so Oliver has the focus. STEP.team swaps it on the click.
+    team(s) {
+      s.classList.add("snap");
+      s.querySelectorAll(".person").forEach((p) => p.classList.remove("off"));
+      void s.offsetWidth;
+      s.classList.remove("snap");
+      s._intro = true;
+    },
+    // 7 · the turn: when "Sad kreće belaj." lands, one crack runs from the text up and down through the middle of the screen.
+    // Seeded, so it is the same crack on every run. The line and the crack are drawn twice, each clipped to its side of the crack, so EXIT.crack can split them.
+    crack(s) {
+      clearTimeout(s._splitT);
+      s.classList.remove("splitting");
+      s.querySelector(".split")?.remove();
+      const src = s.querySelector(".tr-q");
+      src.classList.add("src");
+
+      let seed = 11;
+      const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const pts = [];   // the crack, top edge to bottom edge, wandering round the centre line
+      let x = 960 + (rnd() - 0.5) * 40, y = -70;
+      while (y < 1150) { pts.push([x, y]); y += 18 + rnd() * 34; x += (rnd() - 0.5) * 46; x = 960 + (x - 960) * 0.8; }
+      pts.push([x, 1150]);
+
+      // it starts where it crosses the line of text and runs both ways fast; thin branches follow, slower, away from the text
+      const T0 = 2.5, FAST = 2400, SLOW = 700;
+      const mid = pts.reduce((b, p, i) => (Math.abs(p[1] - 540) < Math.abs(pts[b][1] - 540) ? i : b), 0);
+      const dist = [0];
+      for (let i = 1; i < pts.length; i++) dist.push(dist[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+      const segs = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const up = i < mid, from = pts[up ? i + 1 : i], to = pts[up ? i : i + 1];
+        const d = Math.abs(dist[up ? i + 1 : i] - dist[mid]), t = Math.min(1, d / 620);
+        segs.push({ x: from[0], y: from[1], nx: to[0], ny: to[1], w: 2.2 - 1.1 * t, o: 0.9 - 0.3 * t, at: T0 + d / FAST, dur: (dist[i + 1] - dist[i]) / FAST });
+      }
+      for (let n = 0; n < 7; n++) {
+        const i = 2 + Math.floor(rnd() * (pts.length - 4)), side = rnd() < 0.5 ? -1 : 1, dl = 0.35 + rnd() * 0.5, L = 30 + rnd() * 90;
+        if (Math.abs(pts[i][1] - 540) < 150) continue;
+        const up = i < mid;
+        let [bx, by] = pts[i], ang = side > 0 ? (up ? -dl : dl) : (up ? Math.PI + dl : Math.PI - dl), run = 0;
+        const t0 = T0 + Math.abs(dist[i] - dist[mid]) / FAST + 0.05;
+        while (run < L) {
+          const st = 10 + rnd() * 16;
+          ang += (rnd() - 0.5) * 0.6;
+          const nx = bx + Math.cos(ang) * st, ny = by + Math.sin(ang) * st;
+          segs.push({ x: bx, y: by, nx, ny, w: 0.9 * (1 - (0.5 * run) / L), o: 0.55 * (1 - (0.4 * run) / L), at: t0 + run / SLOW, dur: st / SLOW });
+          bx = nx; by = ny; run += st;
+        }
+      }
+
+      const line = (g, w, o) => `<line x1="${g.x.toFixed(1)}" y1="${g.y.toFixed(1)}" x2="${g.nx.toFixed(1)}" y2="${g.ny.toFixed(1)}" pathLength="1" stroke-width="${w.toFixed(2)}" stroke-opacity="${o.toFixed(3)}" style="animation-delay:${g.at.toFixed(3)}s;animation-duration:${Math.max(0.004, g.dur).toFixed(3)}s"/>`;
+      const svg = `<svg class="crack" viewBox="0 0 1920 1080"><g>${segs.map((g) => line(g, g.w * 4, g.o * 0.08)).join("")}</g><g>${segs.map((g) => line(g, g.w, g.o)).join("")}</g></svg>`;
+      const edge = pts.map((p) => `${(p[0] + 60).toFixed(1)}px ${(p[1] + 60).toFixed(1)}px`).join(", ");   // pane coordinates: the pane bleeds 60px
+      const clip = { l: `polygon(0px 0px, ${edge}, 0px 1200px)`, r: `polygon(2040px 0px, ${edge}, 2040px 1200px)` };
+      const split = document.createElement("div");
+      split.className = "split";
+      for (const side of ["l", "r"]) {
+        const half = document.createElement("div"), pane = document.createElement("div"), q = src.cloneNode(true);
+        half.className = "half half-" + side;
+        pane.className = "pane";
+        pane.style.clipPath = clip[side];
+        q.classList.remove("src");
+        pane.append(q);
+        pane.insertAdjacentHTML("beforeend", svg);
+        half.append(pane);
+        split.append(half);
+      }
+      s.append(split);
+    },
+  };
+  // run when the click leaves a slide forwards, right after the next slide is shown
+  const EXIT = {
+    // 7 → 8: the screen splits along the crack and the two halves fall apart over the next slide
+    crack(s) {
+      if (!s.querySelector(".split")) return;
+      s.classList.add("splitting");
+      clearTimeout(s._splitT);
+      s._splitT = setTimeout(() => { s.style.transition = "none"; s.classList.remove("splitting"); void s.offsetWidth; s.style.transition = ""; }, 1000);
+    },
+  };
+  const STEP = {
+    hook(s, step, entered) { const h = s._hook; if (step === 0) h.reset(); else h.run(entered); h.eur(step >= 2, entered); },
+    stage(s, step, entered) { step === 0 ? s._stage.attack() : s._stage.fix(entered); },
+    guard(s, step, entered) { const g = s._gd; if (step === 0) { if (g.fresh) g.fresh = false; else g.back(); } else { g.fresh = false; g.attack(entered); } },
+    team(s, step, entered) {
+      const [oliver, blaz] = s.querySelectorAll(".person");
+      s.classList.toggle("snap", entered);
+      s.classList.toggle("intro", !!s._intro && step === 0);
+      s._intro = false;
+      oliver.classList.toggle("off", step >= 1);
+      blaz.classList.toggle("off", step < 1);
+    },
+  };
+  let stopEnter = null;
+
+  /* ---------------------------------------------------------------- navigation */
+  let cur = 0, step = 0, t0 = null;
+  const maxStep = (i) => +(slides[i].dataset.steps || 0);
+
+  function render(slideChanged) {
+    const s = slides[cur];
+    all.forEach((o) => o.classList.toggle("active", o === s));
+    for (let n = 1; n <= 3; n++) s.classList.toggle("st" + n, step >= n);
+    s.querySelectorAll("[data-step]").forEach((el) => el.classList.toggle("shown", +el.dataset.step <= step));
+
+    if (slideChanged) {
+      all.forEach((o) => {
+        if (o === s) return;
+        for (let n = 1; n <= 3; n++) o.classList.remove("st" + n);
+        o.querySelectorAll("[data-count]").forEach((el) => (el._done = false));
+      });
+      if (stopEnter) { stopEnter(); stopEnter = null; }
+      if (ENTER[s.dataset.enter]) stopEnter = ENTER[s.dataset.enter](s);
+      history.replaceState(null, "", location.pathname + location.search + "#" + (cur + 1));
+      if (cur === 0) t0 = null; else if (t0 === null && !s.classList.contains("apx")) t0 = performance.now();
+    }
+    if (STEP[s.dataset.enter]) STEP[s.dataset.enter](s, step, slideChanged && step > 0);
+    s.querySelectorAll("[data-count]").forEach((el) => {
+      const host = el.closest("[data-step]");
+      if ((!host || host.matches(".shown")) && !el._done) { el._done = true; countUp(el); }
+    });
+    showNotes();
+    tick();
+  }
+
+  function go(i, st = 0) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    const changed = slides[i] !== document.querySelector(".slide.active");
+    cur = i; step = Math.max(0, Math.min(maxStep(i), st));
+    render(changed);
+  }
+  const next = () => {
+    if (step < maxStep(cur)) { step++; render(false); return; }
+    if (cur >= slides.length - 1) return;
+    const s = slides[cur];
+    go(cur + 1, 0);
+    if (EXIT[s.dataset.enter]) EXIT[s.dataset.enter](s);
+  };
+  const prev = () => { if (step > 0) { step--; render(false); } else if (cur > 0) go(cur - 1, maxStep(cur - 1)); };
+
+  /* ---------------------------------------------------------------- rehearsal aids: T timer, N notes, L language, O optional slide, Q or 1 to 7 questions */
+  const hud = document.getElementById("hud"), notes = document.getElementById("notes"), toastEl = document.getElementById("toast");
+  const mmss = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+  function tick() {
+    if (!document.body.classList.contains("hud")) return;
+    const main = slides.filter((s) => !s.classList.contains("apx"));
+    const total = main.reduce((a, s) => a + +(s.dataset.t || 0), 0);
+    const idx = main.indexOf(slides[cur]);
+    const plan = idx < 0 ? total : main.slice(0, idx + 1).reduce((a, s) => a + +(s.dataset.t || 0), 0);
+    const el = t0 === null ? 0 : (performance.now() - t0) / 1000;
+    hud.textContent = `${mmss(el)} · ${tr("plan do kraja slajda", "plan by end of slide")} ${mmss(plan)} · ${tr("ukupno", "total")} ${mmss(total)}`;
+    hud.classList.toggle("late", el > plan + 2);
+  }
+  setInterval(tick, 250);
+  function showNotes() {
+    const n = slides[cur].querySelector(".note");
+    notes.innerHTML = (n ? n.innerHTML : "") + `<small>${tr("→ dalje · ← natrag · T sat · N bilješke · L jezik · O community slajd · Q ili 1–7 pitanja · F cijeli ekran", "→ next · ← back · T timer · N notes · L language · O community slide · Q or 1–7 questions · F fullscreen")}</small>`;
+  }
+  let toastTimer;
+  function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("on"), 1600); }
+
+  /* ---------------------------------------------------------------- input: click, wheel, keys */
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key, apx = slides.filter((s) => s.classList.contains("apx"));
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === "Home") go(0, 0);
+    else if (k === "End") go(slides.length - 1, maxStep(slides.length - 1));
+    else if (k === "f" || k === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+    else if (k === "t" || k === "T") { document.body.classList.toggle("hud"); tick(); }
+    else if (k === "n" || k === "N") { document.body.classList.toggle("notes"); }
+    else if (k === "q" || k === "Q") { go(slides.indexOf(apx[0]), 0); }
+    else if (/^[1-9]$/.test(k) && apx[+k - 1]) { go(slides.indexOf(apx[+k - 1]), 0); }
+    else if (k === "l" || k === "L") {
+      lang = lang === "en" ? "hr" : "en"; store.set("bz2.lang", lang); applyLang();
+      const s = slides[cur];
+      if (stopEnter) { stopEnter(); stopEnter = null; }
+      if (ENTER[s.dataset.enter]) stopEnter = ENTER[s.dataset.enter](s);
+      if (STEP[s.dataset.enter]) STEP[s.dataset.enter](s, step, true);
+      s.querySelectorAll("[data-count]").forEach((el) => (el.textContent = fmt(+el.dataset.count)));
+      showNotes(); toast(lang === "en" ? "English" : "Hrvatski");
+    }
+    else if (k === "o" || k === "O") {
+      const s = slides[cur];
+      optOn = !optOn; store.set("bz2.opt", optOn ? "1" : "0"); rebuild();
+      go(Math.max(0, slides.indexOf(s) < 0 ? cur : slides.indexOf(s)), step);
+      toast(tr("Community slajd: ", "Community slide: ") + (optOn ? tr("uključen", "on") : tr("isključen", "off")));
+    }
+  });
+  document.addEventListener("click", (e) => { if (e.button === 0) next(); });
+  document.addEventListener("contextmenu", (e) => { e.preventDefault(); prev(); });
+  let wheelLock = 0, wheelSum = 0;
+  addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const now = performance.now();
+    if (now < wheelLock) { wheelLock = Math.max(wheelLock, now + 250); wheelSum = 0; return; }
+    wheelSum += e.deltaY || e.deltaX;
+    if (Math.abs(wheelSum) < 30) return;
+    wheelSum > 0 ? next() : prev();
+    wheelSum = 0;
+    wheelLock = now + 650;
+  }, { passive: false });
+  let idleTimer;
+  addEventListener("mousemove", () => {
+    document.body.classList.remove("idle");
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => document.body.classList.add("idle"), 2000);
+  });
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    document.getElementById("stage").style.setProperty("--s", s);
+  }
+  addEventListener("resize", fit);
+  fit();
+
+  // Editing the slide number in the address bar jumps there.
+  addEventListener("hashchange", () => { const n = parseInt(location.hash.slice(1), 10); if (Number.isFinite(n) && n - 1 !== cur) go(n - 1, 0); });
+
+  if (qs.get("notes") === "1") document.body.classList.add("notes");
+  if (qs.get("timer") === "1") document.body.classList.add("hud");
+  const start = parseInt(location.hash.slice(1), 10);
+  go(Number.isFinite(start) ? start - 1 : 0, 0);
+})();
+</script>
+<script src="present.js" defer></script>
+</body>
+</html>
